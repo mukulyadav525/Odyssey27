@@ -13,17 +13,24 @@ Then open http://localhost:3000. `npm run build` makes the production version an
 
 ## Change the words
 
-All the wording lives in `src/content`, one file per section:
+The wording lives in `src/content`:
 
-| File | Pages |
+| File | What it holds |
 | --- | --- |
+| `events.ts` | Every event: day, time, venue, club, description and prize pool. Schedule, Competitions, the event pages and the map all read this |
 | `site.ts` | Dates, email, menu, footer and the pop-up card |
-| `fest.ts` | Home, About, Past Editions, Aftermovies, Gallery, Announcements |
-| `functions.ts` | Schedule, Events, Competitions, Workshops, Artists, Guests |
-| `getting-here.ts` | Passes, My Passes, Registrations, Accommodation, Travel, Map |
+| `fest.ts` | About, Past Editions, Aftermovies, Gallery, Announcements |
+| `functions.ts` | Workshops, Artists, Guests |
+| `getting-here.ts`, `campus.ts` | Passes, My Passes, Registrations, Accommodation, Travel, Map |
 | `play.ts` | Treasure Hunt, Guestbook, Leaderboard, Merchandise, Live Updates |
 | `family.ts` | Team, Ambassador, Sponsors, Press, Shagun |
 | `help.ts` | Contact, FAQs, Feedback, Lost & Found, Emergency and the policies |
+
+## Layout
+
+The Figma frames are 1920 wide, and every position and size in the code is copied from them. `src/components/design.tsx` has the building blocks. `at={[x, y, width, height]}` is the same numbers Figma shows, and the whole page scales with the window, so it keeps the design's proportions on any laptop.
+
+Phones (under 900px) get one column. Those rules are in `src/app/phone.css`. Drawings with the class `keep` shrink as a whole.
 
 ## Change the pictures
 
@@ -31,7 +38,7 @@ Pictures are in `public/img`. Keep the file name to replace one everywhere. Team
 
 ## The titles
 
-Titles are drawn from outlines of the team's lettering (`src/lib/glyphs.ts`), so no font file is needed. The letters j, x and z were never drawn. A word that uses them falls back to DM Sans.
+Titles are drawn from outlines of the team's lettering (`src/lib/glyphs.ts`), so no font file is needed. The letters j, x and z and the numbers were never drawn. A line that uses them falls back to DM Sans.
 
 ## Not connected yet
 

@@ -3,12 +3,12 @@
 
 export const site = {
   name: "Band Baaja Odyssey",
-  dates: "29 and 30 January 2027",
+  dates: "30 and 31 January 2027",
   place: "IIIT-Delhi, Okhla Phase III, New Delhi",
   email: "odyssey@iiitd.ac.in",
   instagram: "https://instagram.com/iiitdodyssey",
   handle: "@iiitdodyssey",
-  startsAt: "2027-01-29T09:00:00+05:30",
+  startsAt: "2027-01-30T09:00:00+05:30",
   maps: "https://www.google.com/maps/search/?api=1&query=IIIT-Delhi+Okhla+Phase+III",
 };
 
@@ -24,21 +24,21 @@ export const mainNav = [
 export type Room = {
   name: string;
   line: string;
-  /** Left wall, right wall, right wall text and floor colours of the pop-up card room. */
-  wall: string;
-  side: string;
-  sideInk: string;
+  /** Pop-up card colours: left wall and its top edge, right wall and its top edge, page buttons, floor. */
+  wall: [colour: string, edge: string, ink: string];
+  side: [colour: string, edge: string];
+  button: [colour: string, ink: string];
   floor: string;
-  picture: string;
-  pages: { name: string; href: string }[];
+  stand: "elephant" | "dancer" | "baraat" | "juti" | "dholak" | "bell";
+  pages: { name: string; href: string; footer?: string }[];
 };
 
 export const rooms: Room[] = [
   {
     name: "The fest",
     line: "How it began, and what’s new.",
-    wall: "#a6133a", side: "#f0a93b", sideInk: "#5d1004", floor: "#7d1f2a",
-    picture: "/img/elephant.webp",
+    wall: ["#a6133a", "#f0a93b", "#fff3dc"], side: ["#f0a93b", "#5d1004"], button: ["#5d1004", "#fff3dc"], floor: "#f6dcb4",
+    stand: "elephant",
     pages: [
       { name: "Home", href: "/" },
       { name: "About Odyssey", href: "/about" },
@@ -51,8 +51,8 @@ export const rooms: Room[] = [
   {
     name: "The functions",
     line: "On stage and off it.",
-    wall: "#2a1650", side: "#a6133a", sideInk: "#fbe8cf", floor: "#f6d9b2",
-    picture: "/img/dancer.webp",
+    wall: ["#2a1650", "#f0a93b", "#fff3dc"], side: ["#a6133a", "#f0a93b"], button: ["#fbe8cf", "#5d1004"], floor: "#f0c987",
+    stand: "dancer",
     pages: [
       { name: "Schedule", href: "/schedule" },
       { name: "Events", href: "/events" },
@@ -65,8 +65,8 @@ export const rooms: Room[] = [
   {
     name: "Getting here",
     line: "Get in, get around, stay over.",
-    wall: "#5d1004", side: "#f0a93b", sideInk: "#5d1004", floor: "#f6d9b2",
-    picture: "/img/baraat.webp",
+    wall: ["#f0a93b", "#5d1004", "#5d1004"], side: ["#302849", "#f0a93b"], button: ["#fbe8cf", "#5d1004"], floor: "#f6dcb4",
+    stand: "baraat",
     pages: [
       { name: "Passes", href: "/passes" },
       { name: "My Passes", href: "/my-passes" },
@@ -79,8 +79,8 @@ export const rooms: Room[] = [
   {
     name: "Play along",
     line: "Games, photos and bragging rights.",
-    wall: "#f0a93b", side: "#2a1650", sideInk: "#fbe8cf", floor: "#5d1004",
-    picture: "/img/juti.svg",
+    wall: ["#b5527c", "#f0a93b", "#fff3dc"], side: ["#2a1650", "#f0a93b"], button: ["#fbe8cf", "#5d1004"], floor: "#f0c987",
+    stand: "juti",
     pages: [
       { name: "Treasure Hunt", href: "/treasure-hunt" },
       { name: "Digital Photo Booth", href: "/photo-booth" },
@@ -93,13 +93,13 @@ export const rooms: Room[] = [
   {
     name: "The family",
     line: "The people paying for and planning it.",
-    wall: "#a6133a", side: "#fbe8cf", sideInk: "#5d1004", floor: "#fbe8cf",
-    picture: "/img/emblem.webp",
+    wall: ["#5d1004", "#f0a93b", "#fff3dc"], side: ["#f0a93b", "#5d1004"], button: ["#5d1004", "#fff3dc"], floor: "#f4b5a6",
+    stand: "dholak",
     pages: [
       { name: "Organising Team", href: "/team" },
       { name: "Campus Ambassador", href: "/campus-ambassador" },
       { name: "Sponsors", href: "/sponsors" },
-      { name: "Sponsor Odyssey", href: "/sponsor-us" },
+      { name: "Sponsorship Opportunities", footer: "Sponsor Odyssey", href: "/sponsor-us" },
       { name: "Media & Press", href: "/press" },
       { name: "Shagun", href: "/shagun" },
     ],
@@ -107,8 +107,8 @@ export const rooms: Room[] = [
   {
     name: "Help",
     line: "Rules, answers and numbers to call.",
-    wall: "#2a1650", side: "#f0a93b", sideInk: "#5d1004", floor: "#5d1004",
-    picture: "/img/elephant.webp",
+    wall: ["#302849", "#f0a93b", "#fff3dc"], side: ["#d98a94", "#f0a93b"], button: ["#5d1004", "#fff3dc"], floor: "#f6dcb4",
+    stand: "bell",
     pages: [
       { name: "Contact Us", href: "/contact" },
       { name: "FAQs", href: "/faqs" },

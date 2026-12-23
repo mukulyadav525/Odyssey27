@@ -1,9 +1,9 @@
-// Passes, My Passes, My Registrations, Accommodation, Travel Guide and Campus Map.
+// Passes, My Registrations, Accommodation and Travel Guide. The campus model is in campus.ts.
 
 export const passes = [
-  { slug: "baraati", name: "baraati", days: "One day", text: "Entry on the day you choose, with all daytime events.", price: "Price to be announced", picture: "/img/elephant.webp", fit: "contain" },
-  { slug: "sangeet", name: "sangeet", days: "Both days", text: "Entry on both days, with all daytime events.", price: "Price to be announced", picture: "/img/folk.webp", fit: "cover" },
-  { slug: "shaadi", name: "shaadi", days: "Both days and Reception night", text: "Everything, including the closing night.", price: "Price to be announced", picture: "/img/dancer.webp", fit: "contain" },
+  { slug: "baraati", name: "baraati", days: "One day", text: "Entry on the day you choose,\nwith all daytime events", price: "Price to be announced" },
+  { slug: "sangeet", name: "sangeet", days: "Both days", text: "Entry on both days,\nwith all daytime events", price: "Price to be announced" },
+  { slug: "shaadi", name: "shaadi", days: "Both days and Reception night", text: "Everything, including the\nclosing night", price: "Price to be announced" },
 ];
 
 export const passSteps = [
@@ -39,36 +39,4 @@ export const routes = [
     "Another 300 m, take the left at the fork.",
     "Follow the IIIT-D signs. The gate is 500 m ahead.",
   ] },
-];
-
-export type MapStop = { id: string; name: string; short: string; text: string; at: [number, number]; now: Record<"fri" | "sat", { label: string; title: string; note: string }[]> };
-
-const tba = "Time to be announced";
-/** Stops on the 3D map. `at` is the position on the sketch, in map units from the centre. */
-export const stops: MapStop[] = [
-  { id: "swagat", name: "swagat dwaar", short: "Swagat Dwaar", text: "The wedding gate. Come in under the marigolds, collect your band and follow the dhol.", at: [12.6, 4.5], now: {
-    fri: [{ label: "All day", title: "Entry and pass check", note: "Bring your photo ID" }, { label: "Next up", title: "Dhol welcome", note: tba }],
-    sat: [{ label: "All day", title: "Entry and pass check", note: "Bring your photo ID" }, { label: "Next up", title: "Dhol welcome", note: tba }] } },
-  { id: "mandap", name: "the mandap", short: "The Mandap", text: "The main stage on the ground. Flagship competitions by day, The Reception by night.", at: [-10, 8.8], now: {
-    fri: [{ label: "Next up", title: "Street dance", note: tba }, { label: "Later", title: "Stage play", note: tba }],
-    sat: [{ label: "Next up", title: "Stage play", note: tba }, { label: "Finale", title: "Nirvana Night", note: "Saturday, to be confirmed" }] } },
-  { id: "sangeet", name: "sangeet stage", short: "Sangeet Stage", text: "The open stage at the OAT. Put your name on the list and get up.", at: [-2.8, 9.8], now: {
-    fri: [{ label: "Next up", title: "Open mic", note: tba }, { label: "Later", title: "Sangeet Night", note: tba }],
-    sat: [{ label: "Next up", title: "Dance off", note: tba }, { label: "Later", title: "Open mic", note: tba }] } },
-  { id: "halwai", name: "halwai gali", short: "Halwai Gali", text: "The food street. Chaat, regional plates and dessert, laid out like a wedding buffet.", at: [3.8, 9], now: {
-    fri: [{ label: "All day", title: "Food stalls", note: "Hours to be announced" }],
-    sat: [{ label: "All day", title: "Food stalls", note: "Hours to be announced" }, { label: "Also", title: "The Art Market", note: "10 to 11 am" }] } },
-];
-
-/** Buildings on the 3D sketch: name, centre x and z, width, depth, height. Check against the official campus plan. */
-export const buildings: [string, number, number, number, number, number][] = [
-  ["Hostel H1", -11.5, -10.8, 4, 4, 5.6],
-  ["Hostel H2", -11.8, -5, 3.6, 3.6, 4.4],
-  ["Faculty", -6.4, -10.8, 3, 3.4, 4.6],
-  ["Lecture halls", -5.2, -3.8, 5, 4, 3],
-  ["Library", 0.8, -1.4, 4, 3.4, 2.4],
-  ["Academic block", 8, -2.4, 6.5, 4, 3.6],
-  ["Sports", 2.4, -9.6, 6.4, 4.6, 1.5],
-  ["Dining", 7.8, 11.6, 2.8, 2.8, 1.6],
-  ["R&D block", 11.7, 10.4, 3.6, 4, 4.6],
 ];

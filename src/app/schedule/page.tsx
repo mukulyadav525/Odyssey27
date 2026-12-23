@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
-import { Page, PageHead } from "@/components/Page";
-import { DaySchedule } from "@/components/pages/DaySchedule";
+import { Schedule } from "@/components/Schedule";
 
 export const metadata: Metadata = { title: "Schedule" };
 
-export default function Schedule() {
-  return (
-    <Page tint="red">
-      <PageHead title="schedule" flank="elephants" sub="Two days, one very long wedding." />
-      <DaySchedule />
-    </Page>
-  );
+export default function SchedulePage() {
+  return <Schedule />;
 }
