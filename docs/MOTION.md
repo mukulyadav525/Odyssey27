@@ -19,6 +19,7 @@ Movement should feel like a well-run wedding: lively, never clumsy. It comes fro
 
 | Movement | Where |
 | --- | --- |
+| Marigold curtain parts and we walk through the mandap to Home, once per visit | `src/components/home/Opening.tsx`, `opening-scene.ts` |
 | Home opening: 3D sunset to night, lanterns rise, invitation and countdown | `src/components/home/Hero.tsx`, `hero-scene.ts` |
 | Past artists' names slide sideways, photos dealt like cards | `src/components/home/PastNames.tsx`, `motion.css` |
 | Sideways walk past the seven event windows | `src/components/home/EventsWalk.tsx` |

@@ -12,7 +12,7 @@ What was decided, why, and what was tried and dropped. The newest decision wins.
 | The fest is on **30 and 31 January 2027** (Saturday and Sunday) | Confirmed by the team. Some older documents say 29 and 30 | 23 Dec 2026 |
 | All 42 sessions, venues and prize pools come from the team's plan and live in `src/content/events.ts` | One place to change them, used by Schedule, Events, Competitions and the Map | 23 Dec 2026 |
 | Small colour changes, animations and additions are welcome if they fit the theme | The site should feel alive | 24 Dec 2026 |
-| Home opens straight on the sunset | A fort-gate intro was built and removed | 24 Dec 2026 |
+| Home opens with a short marigold curtain and mandap that play by themselves, then the sunset. Replaces "Home opens straight on the sunset" | Asked for as a wedding opening. Unlike the fort gate it adds no scrolling, can be skipped and plays once per visit. Details in [decision.md](../decision.md) | 24 Dec 2026 |
 | 39 pages in six groups, all reachable from the "All pages" pop-up card | Too many for a menu; the card makes finding them fun | 23 Dec 2026 |
 | Menu: Schedule, Events, Spons, Team, Contact, Donate, Passes | The design team's list | 23 Dec 2026 |
 | Laptop first, phones get one column | Asked for at the start | 23 Dec 2026 |

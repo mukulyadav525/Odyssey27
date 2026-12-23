@@ -39,6 +39,7 @@ All the wording lives in `src/content`, one file per section:
 
 ## Movement
 
+- `src/components/home/Opening.tsx` and `opening-scene.ts` are the marigold curtain and the mandap that open onto Home. They play once per visit, only when it starts on Home. The timings are at the top of `opening-scene.ts`.
 - `src/components/home/hero-scene.ts` is the 3D opening of Home, where sunset turns to night and the lanterns rise. `campus-scene.ts` is the 3D map.
 - `src/app/motion.css` holds the entrances, hover effects and scroll effects. `Entrances.tsx` decides when they start; its list of pieces must match the one in `motion.css`.
 - `Motion.tsx` has the arch that opens between pages, the cards that lean towards the pointer and the petals.

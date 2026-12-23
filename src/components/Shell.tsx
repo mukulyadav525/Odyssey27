@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { mainNav, rooms, site } from "@/content/site";
-import { prefersStill } from "@/lib/hooks";
+import { prefersStill, visit } from "@/lib/hooks";
 import { Entrances } from "./Entrances";
 import { Motion } from "./Motion";
 import { PopupCard } from "./PopupCard";
@@ -55,6 +55,7 @@ export function Shell({ children }: { children: ReactNode }) {
   // Next.js decides where the new page starts, so the Back button returns to the same spot.
   useEffect(() => {
     setOpen(false);
+    if (pathname !== "/") visit.opened = true;
     lenis.current?.stop();
     lenis.current?.start();
   }, [pathname]);

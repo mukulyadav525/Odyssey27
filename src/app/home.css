@@ -1,3 +1,21 @@
+/* The marigold curtain and the mandap, over everything until they have opened */
+.opening { display: none; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* If the page's script never arrives, the last animation takes the cover away. */
+  .opening { display: block; position: fixed; z-index: 80; inset: 0; overflow: hidden; touch-action: none; cursor: pointer; animation: opening-gone .4s 12s forwards; }
+  .opening::before { content: ""; position: absolute; inset: 0; background: var(--night); transition: opacity .5s ease-out; }
+  .opening.hung::before { opacity: 0; }
+  .opening canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s ease-out; }
+  .opening.hung canvas { opacity: 1; }
+  .opening-skip { position: absolute; right: 2rem; bottom: 2rem; min-height: 44px; background: var(--night); color: var(--cream); transition: opacity .3s, transform .16s var(--out); }
+  .opened .opening-skip { opacity: 0; }
+  /* Home's title and the menu wait for the mandap to open. */
+  .nav { transition: transform .35s var(--out), opacity .6s ease-out; }
+  body:has(.opening:not(.opened)) .nav { opacity: 0; }
+  body:has(.opening:not(.opened)) :is(.hero-mark .wm-top, .hero-mark .wm-bottom, .hero-base) { animation-play-state: paused; }
+}
+@keyframes opening-gone { to { opacity: 0; visibility: hidden; } }
+
 /* Opening */
 .hero { position: relative; height: 250vh; background: #241045; }
 .hero-stage { position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; }

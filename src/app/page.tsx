@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EventsWalk } from "@/components/home/EventsWalk";
 import { Hero } from "@/components/home/Hero";
+import { Opening } from "@/components/home/Opening";
 import { PastNames } from "@/components/home/PastNames";
 import { Heading } from "@/components/Heading";
 import { Rooftops } from "@/components/Page";
@@ -12,6 +13,7 @@ import { about } from "@/content/fest";
 export default function Home() {
   return (
     <main className="home">
+      <Opening />
       <Hero />
 
       <section className="h-about">

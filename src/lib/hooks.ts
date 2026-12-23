@@ -57,3 +57,6 @@ export function useScrollProgress<T extends HTMLElement>(onProgress: (progress: 
   }, []);
   return ref;
 }
+
+/** What has happened since the browser loaded the site. The opening plays only for a visit that starts on Home. */
+export const visit = { opened: false };
