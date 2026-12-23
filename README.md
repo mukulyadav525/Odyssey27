@@ -23,6 +23,22 @@ npm run dev
 
 Then open http://localhost:3000. `npm run build` makes the production version and `npm run typecheck` checks the types.
 
+## Test it before you push
+
+```
+npm test
+```
+
+It needs Node 22.18 or newer and installs nothing extra. It makes a fresh build, checks the types, then checks that:
+
+- every link inside the site leads to a page and section that exist
+- every picture exists, is added to git and has the same capital letters
+- the "All pages" card lists every page, and only real pages
+- no two events share an address, and every event time makes sense
+- the lists of moving pieces in `Entrances.tsx` and `motion.css` match
+
+A failure names the page or file to fix. The checks are in `tests/site.test.mjs`. They don't open a browser, so look at layout, phones, forms and movement yourself.
+
 ## Change the words
 
 All the wording lives in `src/content`, one file per section:

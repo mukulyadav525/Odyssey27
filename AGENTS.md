@@ -13,7 +13,7 @@ The short version:
 - Animate only transform, opacity and clip-path, with ease-out entrances. Support reduced motion.
 - Don't invent facts. Mark anything unconfirmed with `<Draft>`.
 - The repository is public. Keep budgets, prize splits, personal numbers and internal notes out of it.
-- `main` must always build: run `npm run typecheck` and `npm run build` before pushing.
+- `main` must always build: run `npm test` before pushing. It builds the site, checks the types, then checks links, pictures, the page list, event times and the entrance lists.
 - When a design decision changes, update the docs in the same commit.
 
 <!-- BEGIN:nextjs-agent-rules -->

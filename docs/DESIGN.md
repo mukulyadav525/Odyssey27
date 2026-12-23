@@ -143,4 +143,4 @@ All of it is in `public/img`: rooftops, sky, mandala, rosettes, arch, elephants,
 - [ ] Pictures are sharp and cutouts are clean
 - [ ] Follows [MOTION.md](MOTION.md), and works with reduced motion on
 - [ ] No invented facts, and nothing private (see [DECISIONS.md](DECISIONS.md))
-- [ ] `npm run typecheck` and `npm run build` pass
+- [ ] `npm test` passes
