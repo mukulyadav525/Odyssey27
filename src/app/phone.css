@@ -64,10 +64,6 @@
   .hero .flank { width: 46vw; height: auto; top: auto; bottom: 2%; }
   .hero .flank-elephants.flip { left: calc(50% - 53vw); }
   .hero .flank-elephants:not(.flip) { left: calc(50% + 7vw); }
-  .gate-home .laptop-only { display: none; }
-  .gate-words p { font-size: 1.1rem; }
-  .gate-words button { font-size: 1.05rem; }
-  .gate-words .title { font-size: 3.4rem; }
   .home .content { overflow: clip; }
   .content .about-title { color: var(--ink) !important; }
   .typewriter { text-align: left; }

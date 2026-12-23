@@ -3,7 +3,6 @@ import { Entrances } from "@/components/Entrances";
 import { Menu, Footer } from "@/components/Frame";
 import { Typed } from "@/components/Typed";
 import { Hero } from "@/components/Hero";
-import { Gate } from "@/components/gate/Gate";
 import { StepInside } from "@/components/StepInside";
 import { Box, Button, Picture, Text, Title, Window, place } from "@/components/design";
 import "./home.css";
@@ -18,8 +17,6 @@ const doors = [
 
 export default function Home() {
   return (
-    <>
-    <Gate />
     <div className="page home">
       <main id="content" className="content" style={{ "--end": 5750 } as React.CSSProperties}>
         <Hero />
@@ -72,6 +69,5 @@ export default function Home() {
       <Footer />
       <Entrances />
     </div>
-    </>
   );
 }

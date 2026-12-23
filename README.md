@@ -34,9 +34,8 @@ Phones (under 900px) get one column. Those rules are in `src/app/phone.css`. Dra
 
 ## Movement
 
-- `src/components/gate` is the fort in front of Home, a three.js model made with the design's artwork. The length of the walk is the height of `.gate` in `home.css`. Coming back to Home from another page skips it.
 - `src/app/motion.css` holds the entrances, hover effects and scroll effects for every page. `Entrances.tsx` decides when they start, and `Motion.tsx` has the arch between pages, the menu that follows the scroll and the petals.
-- A visitor whose computer asks for reduced motion sees a still site without the fort.
+- A visitor whose computer asks for reduced motion sees a still site.
 
 ## Change the pictures
 
