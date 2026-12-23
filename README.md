@@ -2,6 +2,17 @@
 
 The website for Odyssey'27, IIIT-Delhi's cultural festival. Next.js, TypeScript and plain CSS. Built for laptops first; it also works on phones.
 
+## Design and decisions
+
+Read these before changing how anything looks, so the site stays consistent:
+
+- [Design guide](docs/DESIGN.md): theme, colours, type, layout, components, wording
+- [Motion guide](docs/MOTION.md): how things move and where the code is
+- [Decisions](docs/DECISIONS.md): what was chosen, what was dropped and why
+- [Figma file](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2430-30692)
+
+`AGENTS.md` and `CLAUDE.md` give AI coding tools the same rules.
+
 ## Run it
 
 ```
