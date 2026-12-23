@@ -9,7 +9,7 @@ import { buildings, stops } from "@/content/getting-here";
 export type CampusScene = { select(id: string): void; walk(id: string): void; zoom(by: number): void; turn(): void; reset(): void; dispose(): void };
 
 const ROAD_Z = 4.5;
-const HOME = new Vector3(38, 34, 38);
+const HOME = new Vector3(40, 36, 40);
 
 function windowTexture(wall: string) {
   const canvas = document.createElement("canvas");
@@ -187,7 +187,7 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
   const wanted = HOME.clone();
   let moving = false, frame = 0, last = 0, time = 0, visible = true;
   camera.position.copy(HOME);
-  controls.target.set(0, -0.6, 0);
+  controls.target.set(0, -1.3, 0);
   controls.addEventListener("start", () => { moving = false; });
 
   const point = new Vector3();
