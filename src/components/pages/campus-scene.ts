@@ -187,7 +187,7 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
   const wanted = HOME.clone();
   let moving = false, frame = 0, last = 0, time = 0, visible = true;
   camera.position.copy(HOME);
-  controls.target.set(0, -2, 0);
+  controls.target.set(0, -2.6, 0);
   controls.addEventListener("start", () => { moving = false; });
 
   const point = new Vector3();
