@@ -16,7 +16,7 @@ export default function Passes() {
       <Title as="h1" write text="passes" at={[657.5, 196]} size={200} />
       <Text at={[560, 452, 800]} size={30} line={140} weight={500} align="center">One pass opens the gates for the whole wedding. Pick the guest you are.</Text>
       {passes.map((pass, i) => (
-        <Box as="article" key={pass.slug} at={[163 + i * 542, 580, 510, 1050]} className="on-sheet" style={{ "--sheet": "#fbe8cf" }} rise>
+        <Box as="article" key={pass.slug} at={[163 + i * 542, 580, 510, 1050]} className="on-sheet tilt" style={{ "--sheet": "#fbe8cf" }} rise>
           <Box at={[0, 0, 510, 720]} bg="#fbe8cf" round={54} /><Box at={[0, 722, 510, 328]} bg="#fbe8cf" round={54} />
           <Box at={[28, 28, 454, 330]} round={36} className="pass-art">
             {i === 0 && <Picture at={[48, 40, 362.3, 283.5]} src="/img/elephant.webp" className="flip" />}
@@ -35,7 +35,7 @@ export default function Passes() {
       <Text as="h2" at={[163, 1720]} size={52} line={130} weight={700} className="nowrap">Three steps to the gate</Text>
       <ol>
         {passSteps.map((step, i) => (
-          <Box as="li" key={step.title} at={[163 + i * 542, 1810, 510, 230]} round={40} className="step" rise>
+          <Box as="li" key={step.title} at={[163 + i * 542, 1810, 510, 230]} round={40} className="step from-left" rise>
             <Text as="span" at={[36, 32]} size={64} line={130} weight={700} color="#f0a93b">{i + 1}</Text>
             <Text as="h3" at={[110, 36, 370]} size={32} line={130} weight={700}>{step.title}</Text>
             <Text at={[110, 86, 360]} size={26} line={140}>{step.text}</Text>

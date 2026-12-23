@@ -32,6 +32,12 @@ The Figma frames are 1920 wide, and every position and size in the code is copie
 
 Phones (under 900px) get one column. Those rules are in `src/app/phone.css`. Drawings with the class `keep` shrink as a whole.
 
+## Movement
+
+- `src/components/gate` is the fort in front of Home, a three.js model made with the design's artwork. The length of the walk is the height of `.gate` in `home.css`. Coming back to Home from another page skips it.
+- `src/app/motion.css` holds the entrances, hover effects and scroll effects for every page. `Entrances.tsx` decides when they start, and `Motion.tsx` has the arch between pages, the menu that follows the scroll and the petals.
+- A visitor whose computer asks for reduced motion sees a still site without the fort.
+
 ## Change the pictures
 
 Pictures are in `public/img`. Keep the file name to replace one everywhere. Team photos and sponsor logos are added in `family.ts`.
@@ -44,5 +50,5 @@ Titles are drawn from outlines of the team's lettering (`src/lib/glyphs.ts`), so
 
 - Every form checks its fields, then says that nothing was sent. The place to connect a service is `submit` in `src/components/Form.tsx`.
 - No payments, sign-in or real passes. The QR code is a sample.
-- Guestbook notes and treasure hunt progress disappear on reload. Booth photos stay in the browser.
+- A guestbook note is kept only in the browser that wrote it, and treasure hunt progress is a sample. Booth photos stay in the browser.
 - Anything labelled draft or sample on a page needs the team's facts.

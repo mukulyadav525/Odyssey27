@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { site } from "@/content/site";
+import { Motion } from "./Motion";
 import { PagesCard } from "./PagesCard";
 
 const OpenPages = createContext<() => void>(() => {});
@@ -45,6 +46,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <OpenPages.Provider value={openPages}>
       <Tell.Provider value={tell}>
         {children}
+        <Motion />
         <dialog ref={dialog} className="pages-dialog" aria-label="All pages" onClose={() => setOpen(false)}>
           {open && <PagesCard onLeave={() => setOpen(false)} />}
         </dialog>

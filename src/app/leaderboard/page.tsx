@@ -20,8 +20,8 @@ export default function Leaderboard() {
         <section key={name} aria-label={`Place ${place}`}>
           <Window at={[x, y, w, h]} src={src} rise />
           <Text as="h2" at={[x, y + h + 6, w]} size={40} weight={800} track={-2} align="center" color="#fff3dc">{name}</Text>
-          <Text at={[x, y + h + 62, w]} size={26} weight={500} align="center" color="#f0a93b">{points(score)} points</Text>
-          <Box at={[stepX, stepY, 340, stepH]} bg={color} />
+          <Text at={[x, y + h + 62, w]} size={26} weight={500} align="center" color="#f0a93b" className="count">{points(score)} points</Text>
+          <Box at={[stepX, stepY, 340, stepH]} bg={color} className="raise" rise />
           <Text at={[stepX + 20, numeralY, 300]} size={numeral} weight={900} tight align="center" color="#5d1004">{place}</Text>
         </section>
       ))}

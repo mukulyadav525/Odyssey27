@@ -1,5 +1,5 @@
 .home { background: #fae0bb; }
-.hero { overflow: clip; }
+.hero { overflow: clip; view-timeline: --hero; }
 .hero-sky, .mirror, .photo { object-fit: cover; }
 .hero-title .wordmark { overflow: visible; filter: drop-shadow(0 .25rem .125rem rgb(0 0 0 / .3)); }
 .mirror { object-fit: fill; }
@@ -25,11 +25,70 @@
   .hero-title .wm-bottom { animation: lift 1s var(--out) both .22s; }
   /* Scrolling: the sky moves slowest and the name sinks behind the rooftops. */
   @supports (animation-timeline: scroll()) {
-    .hero-sky { animation: sink-sky linear both; animation-timeline: scroll(root); animation-range: 0 67.5rem; }
-    .hero-title { animation: sink-title linear both; animation-timeline: scroll(root); animation-range: 0 67.5rem; }
+    .hero-sky { animation: sink-sky linear both; animation-timeline: --hero; animation-range: exit-crossing 0% exit-crossing 100%; }
+    .hero-title { animation: sink-title linear both; animation-timeline: --hero; animation-range: exit-crossing 0% exit-crossing 100%; }
   }
 }
 @keyframes fall { from { transform: translateY(-67.5rem); } to { transform: none; } }
 @keyframes lift { from { opacity: 0; transform: translateY(40px); } }
 @keyframes sink-sky { to { transform: translateY(14rem); } }
 @keyframes sink-title { to { transform: translateY(20rem); } }
+
+/* The fort gate. Home lies under it: the page starts one window before the gate's scroll ends, exactly where its copy stands in the frame. */
+.gate { position: relative; z-index: 20; height: 460vh; background: #1d1038; }
+.gate + .page { margin-top: -100vh; }
+.gate-frame { position: sticky; top: 0; height: 100vh; overflow: clip; background: #1d1038; }
+.gate.is-inside { visibility: hidden; }
+.gate-home { position: absolute; inset: 0; overflow: clip; background: #fae0bb; transform: scale(var(--grow, .74)); transform-origin: 50% 46%; will-change: transform; }
+.gate-home .flank { filter: none; }
+.gate-home :is(.hero-sky, .hero-title) { animation: none; }
+.gate-home .hero-title { opacity: 0; transition: opacity .6s ease; }
+.gate-home .hero-title path { transform: translateY(90px); transition: transform .9s var(--out); }
+.gate-home .hero-title .wm-bottom { transition-delay: .08s; }
+.is-near .gate-home .hero-title { opacity: 1; }
+.is-near .gate-home .hero-title path { transform: none; }
+.gate-haze { position: absolute; inset: 0; background: radial-gradient(60% 70% at 50% 58%, #ffe9bd, #f7b565 60%, #e8743b); opacity: calc(1 - var(--near, 0) * 1.15); }
+.gate-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.1s ease; }
+.is-lit .gate-canvas { opacity: 1; }
+.gate:not(.is-lit) :is(.gate-home, .gate-haze) { visibility: hidden; }
+.gate-words { position: absolute; left: 0; right: 0; bottom: clamp(.5rem, 2vh, 2rem); display: grid; justify-items: center; gap: .1rem; text-align: center; color: var(--ivory); opacity: calc(1 - var(--walk, 0) * 9); }
+.gate-words::before { content: ""; position: absolute; z-index: -1; inset: -5rem 22% -6rem; background: radial-gradient(closest-side, rgb(24 10 52 / .82), transparent); }
+.gate-words p { font-size: 1.5rem; font-weight: 500; }
+.gate-words button { display: grid; justify-items: center; gap: .1rem; min-height: 44px; padding: .5rem 1.5rem; font-size: 1.375rem; font-weight: 700; color: var(--gold); }
+.gate-words svg:not(.title svg) { width: 2.25rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: beckon 1.8s var(--in-out) infinite; }
+.gate-words .title svg { filter: drop-shadow(0 .25rem .5rem rgb(20 6 38 / .7)); }
+@keyframes beckon { 0%, 100% { transform: none; } 50% { transform: translateY(.5rem); } }
+.home .menu, .home .petals { transition: opacity .7s ease .1s; }
+.at-gate .home :is(.menu, .petals) { opacity: 0; visibility: hidden; }
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  .gate { display: none; }
+  .gate + .page { margin-top: 0; }
+}
+
+/* Home, below the opening */
+.umbrella-left { transform: scaleX(-1); }
+.past .photo { width: 100%; height: 100%; }
+.typewriter { --come: none; }
+@media (hover: hover) and (pointer: fine) {
+  .past { transition: translate .3s var(--out); }
+  .past:hover { translate: 0 -.9rem; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .past { --come: fan-out; --come-for: 1.1s; }
+  .dancer-place { --come: come-right; --come-for: 1.2s; }
+  .typewriter:not([data-seen]) .typed-word { opacity: 0; }
+  .typewriter[data-seen] .typed-word { animation: appear .01s linear calc(var(--n) * 24ms) backwards; }
+  @supports (animation-timeline: view()) {
+    .dancer { animation: rise-past linear both; animation-timeline: view(); }
+    .umbrella { animation: open-out linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+    .umbrella-left { animation-name: open-out-left; }
+    .band { animation: march linear both; animation-timeline: view(); }
+    .home .mirror { animation: ripple linear both; animation-timeline: view(); animation-range: exit-crossing 0% exit-crossing 100%; }
+  }
+}
+@keyframes fan-out { from { opacity: 0; translate: calc(var(--fan) * var(--u)) 5rem; rotate: var(--tilt); } }
+@keyframes rise-past { from { translate: 0 3.5rem; } to { translate: 0 -3.5rem; } }
+@keyframes open-out { from { transform: translateX(9rem) rotate(24deg); } }
+@keyframes open-out-left { from { transform: translateX(-9rem) rotate(-24deg) scaleX(-1); } to { transform: scaleX(-1); } }
+@keyframes march { from { translate: -5rem 0; } to { translate: 5rem 0; } }
+@keyframes ripple { to { translate: 0 3rem; } }

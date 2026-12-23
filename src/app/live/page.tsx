@@ -10,7 +10,7 @@ export default function Live() {
   return (
     <Page tint="indigo" end={2250} sky={2780} mandala={-920} rosettes={[1500]}>
       <Title as="h1" write text="live updates" at={[150, 230.2]} size={190} />
-      <Tag at={[1480, 270, 118, 71]} size={34} bg="#a6133a" color="#fff3dc">Live</Tag>
+      <Tag at={[1480, 270, 118, 71]} size={34} bg="#a6133a" color="#fff3dc" className="live-dot">Live</Tag>
       <Text at={[1480, 350, 300]} size={28} weight={500}>{live.clock}</Text>
       <Box as="section" label="On now" at={[163, 480, 1594, 620]} bg="#000" round={32} className="clip">
         <Picture at={[0, 0, 1594, 620]} src="/img/past2.webp" className="cover-fit" eager />

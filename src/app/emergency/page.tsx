@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Emergency Contacts" };
 
 export default function Emergency() {
   return (
-    <Page tint="red" end={2400} sky={2930} mandala={-845}>
+    <Page tint="red" end={2400} sky={2930} mandala={-845} className="calm">
       <Box as="section" at={[0, 0, 1920, 1010]} bg="#a6133a" label="Call 112">
         <Box at={[0, 0, 1920, 140]} bg="#5d1004" />
         <Text as="h1" at={[163, 220, 1200]} size={64} weight={900} tight color="#fff3dc">Someone in danger? Call now.</Text>

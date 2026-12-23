@@ -19,7 +19,7 @@ export default function About() {
       <Box at={[0, 1130, 1920, 330]} bg="#5d1004" />
       {about.numbers.map((item, i) => (
         <Box key={item.label} at={[[163, 803, 1223][i], 1185, 560, 206]} rise>
-          <Text tight at={[0, 0]} size={132} weight={900} color="#f0a93b">{item.value}</Text>
+          <Text tight className="count" at={[0, 0]} size={132} weight={900} color="#f0a93b">{item.value}</Text>
           <Text at={[6, 165, 440]} size={30} weight={500}>{item.label}</Text>
         </Box>
       ))}

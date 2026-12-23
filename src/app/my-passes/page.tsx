@@ -15,7 +15,7 @@ export default function MyPasses() {
     <Page tint="red" end={1500} sky={2232} mandala={-1210} rosettes={[800]} out={480} flank="elephants">
       <Title as="h1" write text="my pass" at={[601, 196]} size={200} />
       <Text at={[460, 482, 1000]} size={32} line={130} weight={500} align="center">You are on the guest list. Show this at the gate.</Text>
-      <Box at={[263, 580, 960, 620]} bg="#fbe8cf" round={54}>
+      <Box at={[263, 580, 960, 620]} bg="#fbe8cf" round={54} className="from-left">
         <span className="at" style={place([60, 60, 300, 100.9], { color: "#5d1004" })}><Wordmark /></span>
         <Title text="shaadi" at={[60, 180]} size={150} color="#5d1004" />
         {FACTS.map(([label, value, x, y]) => (
@@ -25,8 +25,8 @@ export default function MyPasses() {
           </Box>
         ))}
       </Box>
-      <Box at={[1225, 580, 432, 620]} bg="#fbe8cf" round={54}>
-        <Box at={[66, 70, 300, 300]} bg="#fff" round={20}><Picture at={[18, 18, 264, 264]} src="/img/sample-code.svg" alt="Sample code. It does not scan." /></Box>
+      <Box at={[1225, 580, 432, 620]} bg="#fbe8cf" round={54} className="from-right">
+        <Box at={[66, 70, 300, 300]} bg="#fff" round={20} className="scan"><Picture at={[18, 18, 264, 264]} src="/img/sample-code.svg" alt="Sample code. It does not scan." /></Box>
         <Text at={[0, 388, 432]} size={26} line={130} weight={500} align="center" color="#5d1004">Sample code</Text>
         <Text at={[0, 430, 432]} size={24} line={130} align="center" color="#5d1004">One entry per code</Text>
       </Box>

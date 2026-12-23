@@ -23,9 +23,9 @@ export default function PastEditions() {
       <Title as="h1" write text="past editions" at={[371, 221.8]} size={210} />
       <Text at={[460, 500, 1000]} size={32} weight={500} align="center">The guest list so far.</Text>
       {pastPhotos.map((photo, i) => <Picture key={photo.src} at={PHOTOS_AT[i]} src={photo.src} alt={photo.alt} className="cover-fit round-8" eager />)}
-      <Text tight at={[440, 1070]} size={120} weight={900} color="#f0a93b">40,000+</Text>
+      <Text tight at={[440, 1070]} size={120} weight={900} color="#f0a93b" className="count">40,000+</Text>
       <Text at={[446, 1200, 480]} size={30} weight={500}>people at Odyssey 2024</Text>
-      <Text tight at={[1470, 1078]} size={108} weight={900} color="#f0a93b">3,000+</Text>
+      <Text tight at={[1470, 1078]} size={108} weight={900} color="#f0a93b" className="count">3,000+</Text>
       <Text at={[1476, 1200, 400]} size={30} weight={500}>dance and drama participants on record</Text>
 
       <Box at={[0, 1400, 1920, 1213.8]} bg="#fbe8cf" />
@@ -39,7 +39,7 @@ export default function PastEditions() {
       </div>
 
       <Title write text="how it grew" at={[163, 2723.4]} size={120} />
-      <Box at={[163, 2941.8, 1594, 4]} bg="#f0a93b" className="rule" />
+      <Box at={[163, 2941.8, 1594, 4]} bg="#f0a93b" className="rule grow" />
       {growth.map((step, i) => (
         <Box key={step.year} at={[163 + i * 540, 2929.8, 440, 290]} rise>
           <Box at={[0, 0, 28, 28]} bg="#f0a93b" round={14} className="dot" />

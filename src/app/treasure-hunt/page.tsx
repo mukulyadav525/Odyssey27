@@ -16,14 +16,14 @@ export default function TreasureHunt() {
       <Text at={[163, 660, 760]} size={32}>It’s the oldest game at any Indian wedding, played across the whole campus. Follow six clues, find the shoes, claim the ransom.</Text>
       <Button at={[163, 850, 274, 87]} size={30} bg="#f0a93b" href="#hunt">Start hunting</Button>
       <Button at={[462, 850, 294, 91]} size={30} {...OUTLINE} href="/code-of-conduct">Read the rules</Button>
-      <Picture at={[1140, 475, 630, 430]} src="/img/juti.svg" alt="The stolen shoe" eager />
+      <Picture at={[1140, 475, 630, 430]} className="juti" src="/img/juti.svg" alt="The stolen shoe" eager />
       <Box as="section" id="hunt" label="Hunt map" at={[163, 1060, 1000, 900]} bg="#e9cfa3" round={32} className="clip keep">
         <Picture at={[-200, 676.4, 1400, 383.6]} src="/img/roofs.webp" style={{ opacity: 0.18 }} />
-        <Picture at={[0, 0, 1000, 900]} src="/img/trail.svg" />
+        <Picture at={[0, 0, 1000, 900]} className="trail" src="/img/trail.svg" />
         <ol>
           {hunt.stops.map((stop, i) => (
             <li key={i}>
-              <Box at={[stop.x, stop.y, 84, 84]} bg={COLOURS[stop.state]} className="stop">
+              <Box at={[stop.x, stop.y, 84, 84]} bg={COLOURS[stop.state]} className="stop" style={{ "--n": i }}>
                 {stop.state === "found" ? <svg viewBox="0 0 32 22" aria-label="Found"><path d="M0 11 11 22 32 0" /></svg> : i + 1}
               </Box>
               <Text as="span" at={[stop.labelX, stop.labelY, 180]} size={24} weight={700} align="center" color="#5d1004">{stop.name}</Text>

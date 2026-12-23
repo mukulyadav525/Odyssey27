@@ -53,7 +53,7 @@ export default function Merchandise() {
 
 function Item({ at, bg, color = CREAM, name, text, children }: { at: [number, number, number, number]; bg: string; color?: string; name: string; text: string; children: React.ReactNode }) {
   return (
-    <Box as="article" at={at} bg={bg} round={28} className="clip" rise>
+    <Box as="article" at={at} bg={bg} round={28} className="clip tilt" rise>
       {children}
       <Text as="h3" at={[32, at[3] - 112]} size={40} weight={800} track={-2} color={color}>{name}</Text>
       <Text at={[33, at[3] - 58]} size={24} weight={500} color={color} className="nowrap">{text}</Text>

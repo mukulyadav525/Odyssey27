@@ -46,7 +46,7 @@ export default async function EventPage({ params }: Props) {
       <Text as="div" at={[860, 196]} size={26} line={130} weight={500} color="#f0c987" className="nowrap crumbs">
         <Link href="/events">Events</Link>{"\u00a0 / \u00a0"}<Link href={`/competitions#${category?.word}`}>{event.kind}</Link>{"\u00a0 / \u00a0"}{event.club}
       </Text>
-      <Window at={[163, 196, 620, 826.7]} src={picture(event)} />
+      <Window className="tilt from-left" at={[163, 196, 620, 826.7]} src={picture(event)} />
       <Box at={[860, 232, 897, 191.6]} className="to-middle"><Title as="h1" write text={name} size={fit(name, 147.4, 890)} /></Box>
       <Text at={[860, 452, 880]} size={32} line={145}>{text}</Text>
       <dl>

@@ -2,20 +2,25 @@
 
 import { useId, useRef, type ReactNode } from "react";
 import { Box, place, Text, type At } from "./design";
+import { showerFrom } from "./Motion";
 import { NOT_CONNECTED, useTell } from "./Shell";
 
 /**
  * A form that checks its answers but has nowhere to send them yet.
  * When a service is chosen, send the answers from `submit` and change the message.
  */
-export function Form({ at, children, done = NOT_CONNECTED, className, label }: { at: At; children: ReactNode; done?: string; className?: string; label?: string }) {
+export function Form({ at, children, done = NOT_CONNECTED, onDone, className, label }: { at: At; children: ReactNode; done?: string; onDone?: (answers: FormData) => void; className?: string; label?: string }) {
   const tell = useTell();
   const form = useRef<HTMLFormElement>(null);
   const submit = () => {
     const fields = [...(form.current?.elements ?? [])].filter((item): item is HTMLInputElement => "checkValidity" in item && "name" in item && Boolean(item.name));
     fields.forEach((field) => field.setAttribute("aria-invalid", String(!field.checkValidity())));
     const first = fields.find((field) => !field.checkValidity());
-    if (!first) return tell(done);
+    if (!first) {
+      showerFrom(form.current?.querySelector("[type=submit]"));
+      if (form.current) onDone?.(new FormData(form.current));
+      return tell(done);
+    }
     first.focus();
     const name = first.labels?.[0]?.textContent ?? "";
     tell(first.validity.valueMissing ? `Please fill in: ${name}.` : `Please check: ${name}.`);

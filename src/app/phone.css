@@ -24,9 +24,9 @@
 
   /* The sky covers the page; one rosette stays at the edge */
   .backdrop .sky { top: 0; height: 100%; width: 100%; object-fit: cover; }
-  .backdrop .sky ~ .sky, .backdrop .flank, .backdrop .rosette-left { display: none; }
+  .backdrop .sky ~ .sky, .backdrop .flank, .backdrop .wheel-back { display: none; }
   .backdrop .line-mandala { left: -40vw; top: 0; width: 180vw; height: 180vw; }
-  .backdrop .rosette { left: auto; right: 0; top: 30rem; width: 7rem; height: 14rem; }
+  .backdrop .wheel { left: auto; right: -7rem; top: 30rem; width: 14rem; height: 14rem; }
 
   /* Menu */
   .menu { display: flex; align-items: center; gap: .75rem; height: 5rem; padding: 0 1.25rem; }
@@ -58,7 +58,16 @@
 
   /* Home */
   .home .content { padding-top: 0; }
-  .content .hero { --u: calc(100vw / 1200); margin: 0 0 0 calc(-30vw - 1.25rem); max-width: none; }
+  .hero.hero { position: relative; left: 0; top: 0; --u: calc(100svh / 1092); margin: 0 0 0 calc(50vw - 960 * var(--u)); max-width: none; }
+  .content .hero.hero { margin-left: calc(50vw - 1.25rem - 960 * var(--u)); }
+  .hero .hero-title { left: calc(50% - 47vw); width: 94vw; height: 32vw; top: 24%; }
+  .hero .flank { width: 46vw; height: auto; top: auto; bottom: 2%; }
+  .hero .flank-elephants.flip { left: calc(50% - 53vw); }
+  .hero .flank-elephants:not(.flip) { left: calc(50% + 7vw); }
+  .gate-home .laptop-only { display: none; }
+  .gate-words p { font-size: 1.1rem; }
+  .gate-words button { font-size: 1.05rem; }
+  .gate-words .title { font-size: 3.4rem; }
   .home .content { overflow: clip; }
   .content .about-title { color: var(--ink) !important; }
   .typewriter { text-align: left; }

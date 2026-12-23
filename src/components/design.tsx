@@ -35,7 +35,7 @@ type BoxProps = {
 
 export function Box({ at, bg, round, className = "", style, children, as: Tag = "div", rise, label, id }: BoxProps) {
   return (
-    <Tag id={id} aria-label={label} data-rise={rise || undefined} className={`at ${bg ? "filled" : ""} ${className}`} style={place(at, { background: bg, borderRadius: round ? `${round / 16}rem` : undefined, ...style })}>
+    <Tag id={id} aria-label={label} data-rise={rise || undefined} data-wide={(at[0] === 0 && at[2] === 1920) || undefined} className={`at ${bg ? "filled" : ""} ${className}`} style={place(at, { background: bg, borderRadius: round ? `${round / 16}rem` : undefined, ...style })}>
       {children}
     </Tag>
   );
@@ -173,6 +173,6 @@ export function Crop({ at, src, alt = "", crop: [x, y, w, h] }: { at: At; src: s
 export const OUTLINE = { bg: "transparent", color: "#fbe8cf", line: "#fbe8cf" };
 
 /** The small gold label on a card. */
-export function Tag({ at, size, bg = "#f0a93b", color = "#5d1004", children }: { at: At; size: number; bg?: string; color?: string; children: ReactNode }) {
-  return <Text as="span" at={at} size={size} weight={700} color={color} className="tag" style={{ "--h": at[3], background: bg }}>{children}</Text>;
+export function Tag({ at, size, bg = "#f0a93b", color = "#5d1004", className = "", children }: { at: At; size: number; bg?: string; color?: string; className?: string; children: ReactNode }) {
+  return <Text as="span" at={at} size={size} weight={700} color={color} className={`tag ${className}`} style={{ "--h": at[3], background: bg }}>{children}</Text>;
 }

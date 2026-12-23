@@ -12,6 +12,11 @@ export function GalleryWall() {
   const [kind, setKind] = useState("All");
   const [picked, setPicked] = useState<(typeof gallery)[number]>();
   const viewer = useRef<HTMLDialogElement>(null);
+  // Only the photos of the chosen kind take part.
+  const step = (way: 1 | -1) => {
+    const shown = gallery.filter((photo) => kind === "All" || photo.kinds.includes(kind) || photo === picked);
+    setPicked(shown[(shown.findIndex((photo) => photo === picked) + way + shown.length) % shown.length]);
+  };
   return (
     <>
       {PILLS.map(([name, x, w]) => (
@@ -39,9 +44,13 @@ export function GalleryWall() {
           );
         })}
       </Box>
-      <dialog ref={viewer} className="viewer" aria-label="Photo" onClick={(event) => event.target === event.currentTarget && viewer.current?.close()}>
-        {picked && <img src={picked.src} alt={picked.alt} style={{ background: picked.backing }} />}
-        <Button size={28} onClick={() => viewer.current?.close()}>Close</Button>
+      <dialog ref={viewer} className="viewer" aria-label="Photo" onKeyDown={(event) => { if (event.key === "ArrowRight") step(1); if (event.key === "ArrowLeft") step(-1); }} onClick={(event) => event.target === event.currentTarget && viewer.current?.close()}>
+        {picked && <img key={picked.src} src={picked.src} alt={picked.alt} style={{ background: picked.backing }} />}
+        <div className="viewer-buttons">
+          <Button size={28} onClick={() => step(-1)}>Previous</Button>
+          <Button size={28} bg="#f0a93b" onClick={() => viewer.current?.close()}>Close</Button>
+          <Button size={28} onClick={() => step(1)}>Next</Button>
+        </div>
       </dialog>
     </>
   );

@@ -12,13 +12,13 @@ export default function Sponsorship() {
       <Text at={[460, 470, 1000]} size={36} weight={500} align="center">Your brand, on the biggest guest list in Delhi.</Text>
       {reach.map((item, i) => (
         <div key={item.label}>
-          <Text at={[163 + i * 405, 590, 400]} size={86} weight={900} tight color="#f0a93b" className="nowrap">{item.value}</Text>
+          <Text at={[163 + i * 405, 590, 400]} size={86} weight={900} tight color="#f0a93b" className="nowrap count">{item.value}</Text>
           <Text at={[163 + i * 405, 695, 380]} size={28} weight={500}>{item.label}</Text>
         </div>
       ))}
       <Title text="choose your role" at={[163, 849.6]} size={120} />
       {roles.map((role, i) => (
-        <Box as="article" key={role.name} at={[163 + i * 322, 1830 - role.height, 306, role.height]} className="on-sheet" style={{ "--sheet": role.bg }} rise>
+        <Box as="article" key={role.name} at={[163 + i * 322, 1830 - role.height, 306, role.height]} className="on-sheet raise" style={{ "--sheet": role.bg }} rise>
           <svg className="photo-frame" viewBox={`0 0 306 ${role.height}`} fill={role.bg} stroke={role.line} aria-hidden>
             <path d={`M0 ${role.height}V110C14 104 26 92 28 76 52 78 72 66 80 46 104 48 134 34 153 0 172 34 202 48 226 46 234 66 254 78 278 76 280 92 292 104 306 110V${role.height}Z`} />
           </svg>

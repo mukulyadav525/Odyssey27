@@ -12,7 +12,7 @@ export default function Shagun() {
       <Title as="h1" write text="donate" at={[658.5, 196]} size={200} />
       <Text at={[460, 456, 1000]} size={32} line={140} weight={500} align="center">Every wedding has a shagun envelope. This one goes to people who need it.</Text>
       <Box at={[163, 600, 720, 640]} bg="#a6133a" round={54} className="clip keep">
-        <svg className="at" style={place([0, 0, 720, 332])} viewBox="0 0 720 332" aria-hidden><path d="M0 0H720L360 330Z" fill="#c22a4b" stroke="#f0a93b" strokeWidth="3" /></svg>
+        <svg className="at lid" style={place([0, 0, 720, 332])} viewBox="0 0 720 332" aria-hidden><path d="M0 0H720L360 330Z" fill="#c22a4b" stroke="#f0a93b" strokeWidth="3" /></svg>
         <Picture at={[200, 150, 160, 319.7]} src="/img/rosette-red.webp" className="round-left" />
         <Picture at={[359.8, 150, 160, 319.7]} src="/img/rosette-red.webp" className="flip round-left" />
         <Title as="span" text="shagun" at={[168.6, 470]} size={120} />

@@ -36,8 +36,8 @@ export function Page({ end, tint, sky, mandala, rosettes = [], out = 640, rosett
         <div className="at line-mandala" style={place([-993, mandala, 3905, 3905])} />
         {rosettes.map((y) => (
           <div key={y}>
-            <img className="at rosette" style={place([1920 - (960 - out), y, 480, 960])} src={`/img/rosette-${rosetteTint}.webp`} alt="" />
-            <img className="at rosette rosette-left" style={place([480 - out, y - 12, 480, 960])} src={`/img/rosette-${rosetteTint}.webp`} alt="" />
+            <Wheel at={[960 + out, y, 960, 960]} tint={rosetteTint} />
+            <Wheel at={[-out, y - 12, 960, 960]} tint={rosetteTint} back />
           </div>
         ))}
         {flank && <Flank kind={flank} />}
@@ -48,6 +48,12 @@ export function Page({ end, tint, sky, mandala, rosettes = [], out = 640, rosett
       <Entrances />
     </div>
   );
+}
+
+/** A whole rosette, made of the design's half and its mirror image. It turns slowly, half of it off the page. */
+export function Wheel({ at, tint, back = false, className = "" }: { at: At; tint: Tint | "rani"; back?: boolean; className?: string }) {
+  const src = `/img/rosette-${tint}.webp`;
+  return <div className={`at wheel ${back ? "wheel-back" : ""} ${className}`} style={place(at)} aria-hidden><img src={src} alt="" /><img src={src} alt="" /></div>;
 }
 
 /** The pair of elephants or wedding processions on either side of a page title. */

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Page } from "@/components/Page";
+import { Page, Wheel } from "@/components/Page";
 import { Box, Button, Picture, Text, Title } from "@/components/design";
 import { guests } from "@/content/functions";
 import { site } from "@/content/site";
@@ -12,7 +12,7 @@ export default function Guests() {
       <Title as="h1" write text="special guests" at={[439, 240.7]} size={165.4} />
       <Text at={[460, 480, 1000]} size={32} weight={500} align="center">The table is set. The names go down as each guest says yes.</Text>
       <Box at={[340, 710, 1240, 1240]} bg="#5d1004" round={620} />
-      <Picture at={[480, 850, 480, 960]} src="/img/rosette-red.webp" className="laptop-only" /><Picture at={[960, 850, 480, 960]} src="/img/rosette-red.webp" className="flip laptop-only" />
+      <Wheel at={[480, 850, 960, 960]} tint="red" className="laptop-only" />
       <Box at={[745, 1210, 430, 240]} bg="#fbe8cf" round={20}>
         <Title text="be our guest" at={[4.5, 64.8]} size={72.3} color="#5d1004" />
         <Text at={[0, 150, 430]} size={26} weight={700} align="center" color="#a6133a">{site.dates}</Text>
