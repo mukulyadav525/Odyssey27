@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+import { Page, PageHead } from "@/components/Page";
+import { EmailBox, News } from "@/components/pages/News";
+
+export const metadata: Metadata = { title: "Announcements" };
+
+export default function Announcements() {
+  return (
+    <Page tint="red">
+      <PageHead title="announcements" align="left" sub="Everything we announce, newest first." />
+      <News />
+      <section className="wrap card indigo strip top-gap">
+        <div><h2 className="big">Get the big ones by email</h2><p>Artist reveals, pass sales and schedule changes. Nothing else.</p></div>
+        <EmailBox button="Subscribe" />
+      </section>
+    </Page>
+  );
+}
