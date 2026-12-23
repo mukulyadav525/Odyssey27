@@ -1,70 +1,71 @@
 import type { ReactNode } from "react";
-import { Entrances } from "./Entrances";
-import { Footer, Menu } from "./Frame";
-import { place, type At } from "./design";
+import { Word } from "./Word";
 
 type Tint = "red" | "plum" | "indigo";
 
-// A page longer than the designed ones repeats the sky, turned over, so that it is never stretched until it blurs.
-const TALLEST = 5200;
-
-type PageProps = {
-  /** Where the footer begins, which is also the height of the page's own content. */
-  end: number;
-  tint: Tint;
-  /** Height of the sky and top of the line mandala, from the Figma frame. */
-  sky: number;
-  mandala: number;
-  /** Top of each pair of rosettes. `out` is how far they sit off the page (480 or 640). */
-  rosettes?: number[];
-  out?: 480 | 640;
-  rosetteTint?: Tint | "rani";
-  skyTint?: Tint | "schedule";
-  flank?: "elephants" | "baraat";
-  className?: string;
-  children: ReactNode;
-};
-
-/** The painted sky, mandalas, menu and footer that every page except Home sits on. */
-export function Page({ end, tint, sky, mandala, rosettes = [], out = 640, rosetteTint = tint, skyTint = tint, flank, className = "", children }: PageProps) {
+/** The painted sky, mandalas and rooftops that every page except Home sits on. */
+export function Page({ tint, children, className = "" }: { tint: Tint; children: ReactNode; className?: string }) {
+  const sky = { red: "sky", plum: "sky-plum", indigo: "sky-indigo" }[tint];
   return (
-    <div className={`page tint-${tint} ${className}`}>
-      <div className="backdrop" aria-hidden>
-        {Array.from({ length: Math.ceil(sky / TALLEST) }, (_, n, copies = Math.ceil(sky / TALLEST)) => (
-          <img key={n} className={`at sky ${n % 2 ? "sky-over" : ""}`} style={place([0, (n * sky) / copies, undefined, sky / copies])} src={`/img/sky-${skyTint}.webp`} alt="" />
-        ))}
-        <div className="at line-mandala" style={place([-993, mandala, 3905, 3905])} />
-        {rosettes.map((y) => (
-          <div key={y}>
-            <Wheel at={[960 + out, y, 960, 960]} tint={rosetteTint} />
-            <Wheel at={[-out, y - 12, 960, 960]} tint={rosetteTint} back />
-          </div>
-        ))}
-        {flank && <Flank kind={flank} />}
+    <main className={`page tint-${tint} ${className}`}>
+      <div className="page-bg" aria-hidden>
+        <img className="page-sky" src={`/img/${sky}.webp`} alt="" />
+        <div className="page-lines" />
+        <img className="rosette rosette-l" src={`/img/rosette-${tint}.webp`} alt="" />
+        <img className="rosette rosette-r" src={`/img/rosette-${tint}.webp`} alt="" />
       </div>
-      <Menu />
-      <main id="content" className="content" style={{ "--end": end } as React.CSSProperties}>{children}</main>
-      <Footer />
-      <Entrances />
+      {children}
+      <Rooftops />
+    </main>
+  );
+}
+
+export function Rooftops() {
+  return (
+    <div className="rooftops" aria-hidden>
+      <img src="/img/roofs.webp" alt="" loading="lazy" />
+      <div className="swirl" />
     </div>
   );
 }
 
-/** A whole rosette, made of the design's half and its mirror image. It turns slowly, half of it off the page. */
-export function Wheel({ at, tint, back = false, className = "" }: { at: At; tint: Tint | "rani"; back?: boolean; className?: string }) {
-  const src = `/img/rosette-${tint}.webp`;
-  return <div className={`at wheel ${back ? "wheel-back" : ""} ${className}`} style={place(at)} aria-hidden><img src={src} alt="" /><img src={src} alt="" /></div>;
+type HeadProps = {
+  title: string;
+  sub?: ReactNode;
+  align?: "centre" | "left";
+  flank?: "elephants" | "baraat";
+  children?: ReactNode;
+  tag?: string;
+};
+
+export function PageHead({ title, sub, align = "centre", flank, children, tag }: HeadProps) {
+  return (
+    <header className={`page-head head-${align}`}>
+      {flank && (
+        <>
+          <img className={`flank flank-l flank-${flank}`} src={`/img/${flank === "elephants" ? "elephant" : "baraat"}.webp`} alt="" />
+          <img className={`flank flank-r flank-${flank}`} src={`/img/${flank === "elephants" ? "elephant" : "baraat"}.webp`} alt="" />
+        </>
+      )}
+      <h1 className="page-title"><Word text={title} /></h1>
+      {tag && <Draft>{tag}</Draft>}
+      {sub && <p className="page-sub">{sub}</p>}
+      {children}
+    </header>
+  );
 }
 
-/** The pair of elephants or wedding processions on either side of a page title. */
-export function Flank({ kind, y }: { kind: "elephants" | "baraat"; y?: number }) {
-  const [w, left, right, top]: [number, number, number, number] = kind === "elephants" ? [345, 1, 1574, 194] : [400, -8, 1528, 190];
-  const src = `/img/${kind === "elephants" ? "elephant" : "baraat"}.webp`;
-  const box = (x: number): At => [x, y ?? top, w, 270];
+/** A small label for anything that is still a draft, a sample or waiting on the team. */
+export function Draft({ children }: { children: ReactNode }) {
+  return <p className="draft">{children}</p>;
+}
+
+/** An event picture inside the jharokha window frame. */
+export function Arch({ src, alt = "", className = "" }: { src: string; alt?: string; className?: string }) {
   return (
-    <>
-      <img className={`at flank flank-${kind} ${kind === "elephants" ? "flip" : ""}`} style={place(box(left))} src={src} alt="" draggable={false} />
-      <img className={`at flank flank-${kind} ${kind === "elephants" ? "" : "flip"}`} style={place(box(right))} src={src} alt="" draggable={false} />
-    </>
+    <div className={`arch ${className}`}>
+      <img className="arch-pic" src={src} alt={alt} loading="lazy" />
+      <img className="arch-frame" src="/img/arch.webp" alt="" loading="lazy" />
+    </div>
   );
 }

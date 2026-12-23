@@ -2,14 +2,15 @@
 
 import { useEffect } from "react";
 
-// These match the rules at the top of motion.css, which hide the same things until they are seen.
-const WATCHED = ["[data-rise]", "[data-write]", ".page:not(.home, .calm) .content > .at", ".page:not(.home, .calm) .content > :not(.at) > .at", ".page:not(.home, .calm) .content > :not(.at) > :not(.at) > .at"]
-  .map((name) => `${name}:not([data-seen])`).join();
+// The pieces of a page that come in when they are first seen. The same list stands in motion.css, which hides them until then.
+const PIECES = ".card, .ticket, .slots li, .comp, .facts div, .event-list a, .more-doors a, .people figure, .pins li, .book, .podium li, .ranks li, .feed li, .steps li, .ruled li, .grew li, .ticks li, .tag, .film, .gallery .stamp, .past-row p, .strips, .table li, .route-how li, .accordion > div, .mypass > div, .envelopes > *, .amounts button, .swatches > *, .live-now, .hunt-map, .campus-view, .reach div, .about-numbers div, .they li, .lanyard, .helplines a, .luggage article, .umbrella";
+const WATCHED = `main:not(.calm) :is(${PIECES}):not([data-seen], .reveal *, dialog *)`;
+const NUMBERS = ".h-numbers dd, .reach dd, .about-numbers dd, .past-row p strong";
 
-/** Runs a number like "40,000+" up from nothing, keeping whatever stands around it. */
+/** Runs a number like "40,000+" up from nothing, keeping whatever stands around it. A range such as "17 to 30" stays still. */
 function count(element: HTMLElement) {
   const whole = element.textContent ?? "";
-  const found = whole.match(/^(\D*)([\d,]+)(.*)$/s);
+  const found = whole.match(/^(\D*)([\d,]+)(\D*)$/);
   if (!found || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const [, before, digits, after] = found;
   const end = Number(digits.replaceAll(",", "")), start = performance.now();
@@ -21,27 +22,32 @@ function count(element: HTMLElement) {
 }
 
 /**
- * Everything on a page comes in once, the first time it is seen, and things that come into view together follow one another.
- * It sits inside each page, so it only starts once that page is ready.
+ * Each piece of a page comes in once, the first time it is seen, and pieces that come into view together follow one another.
+ * New pieces, such as a filtered list, are picked up as they are added.
  */
 export function Entrances() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        // Things already scrolled past are simply there, ready for the way back up.
-        const passed = entries.filter((entry) => !entry.isIntersecting && entry.boundingClientRect.bottom < 0);
-        for (const entry of passed) { entry.target.setAttribute("data-seen", ""); observer.unobserve(entry.target); }
-        entries.filter((entry) => entry.isIntersecting).forEach((entry, i) => {
+        let order = 0;
+        for (const entry of entries) {
           const element = entry.target as HTMLElement;
-          element.style.setProperty("--wait", `${Math.min(i, 9) * 55}ms`);
-          element.setAttribute("data-seen", "");
+          // Things already scrolled past are simply there, ready for the way back up.
+          if (!entry.isIntersecting) continue;
+          const passed = entry.boundingClientRect.bottom < 0;
           observer.unobserve(element);
-          for (const number of [element, ...element.querySelectorAll<HTMLElement>(".count")]) if (number.classList.contains("count")) count(number);
-        });
+          if (element.matches(NUMBERS)) { if (!passed) count(element); continue; }
+          element.style.setProperty("--wait", `${passed ? 0 : Math.min(order++, 9) * 55}ms`);
+          element.setAttribute("data-seen", "");
+        }
       },
-      { rootMargin: "0px 0px -7% 0px" },
+      { rootMargin: "100000px 0px -7% 0px" },
     );
-    const watch = () => document.querySelectorAll(WATCHED).forEach((element) => observer.observe(element));
+    const counted = new WeakSet<Element>();
+    const watch = () => {
+      document.querySelectorAll(WATCHED).forEach((element) => observer.observe(element));
+      document.querySelectorAll(NUMBERS).forEach((element) => { if (!counted.has(element)) { counted.add(element); observer.observe(element); } });
+    };
     watch();
     const added = new MutationObserver(watch);
     added.observe(document.body, { childList: true, subtree: true });

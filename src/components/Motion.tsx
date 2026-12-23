@@ -19,8 +19,7 @@ function clip(size: number) {
 }
 
 /**
- * Movement that belongs to the whole site: the arch that opens between pages, the menu that follows the scroll,
- * and cards that lean towards the pointer.
+ * Movement that belongs to the whole site: the arch that opens between pages and cards that lean towards the pointer.
  */
 export function Motion() {
   const router = useRouter();
@@ -53,24 +52,6 @@ export function Motion() {
     addEventListener("click", go, true);
     return () => removeEventListener("click", go, true);
   }, [router]);
-
-  // The menu slips away on the way down and comes back on the way up.
-  useEffect(() => {
-    const root = document.documentElement;
-    let last = scrollY;
-    const set = () => {
-      const top = (document.querySelector<HTMLElement>(".page")?.getBoundingClientRect().top ?? 0) + 1 > -8;
-      const moved = scrollY - last;
-      if (top) root.dataset.menu = "top";
-      else if (moved > 6) root.dataset.menu = "away";
-      else if (moved < -6) root.dataset.menu = "bar";
-      else if (root.dataset.menu === "top" || !root.dataset.menu) root.dataset.menu = "away";
-      if (Math.abs(moved) > 6 || top) last = scrollY;
-    };
-    set();
-    addEventListener("scroll", set, { passive: true });
-    return () => removeEventListener("scroll", set);
-  }, [pathname]);
 
   // Cards marked "tilt" lean a few degrees towards the pointer.
   useEffect(() => {

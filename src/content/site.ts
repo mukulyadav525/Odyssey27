@@ -24,21 +24,21 @@ export const mainNav = [
 export type Room = {
   name: string;
   line: string;
-  /** Pop-up card colours: left wall and its top edge, right wall and its top edge, page buttons, floor. */
-  wall: [colour: string, edge: string, ink: string];
-  side: [colour: string, edge: string];
-  button: [colour: string, ink: string];
+  /** Left wall, right wall, right wall text and floor colours of the pop-up card room. */
+  wall: string;
+  side: string;
+  sideInk: string;
   floor: string;
-  stand: "elephant" | "dancer" | "baraat" | "juti" | "dholak" | "bell";
-  pages: { name: string; href: string; footer?: string }[];
+  picture: string;
+  pages: { name: string; href: string }[];
 };
 
 export const rooms: Room[] = [
   {
     name: "The fest",
     line: "How it began, and what’s new.",
-    wall: ["#a6133a", "#f0a93b", "#fff3dc"], side: ["#f0a93b", "#5d1004"], button: ["#5d1004", "#fff3dc"], floor: "#f6dcb4",
-    stand: "elephant",
+    wall: "#a6133a", side: "#f0a93b", sideInk: "#5d1004", floor: "#7d1f2a",
+    picture: "/img/elephant.webp",
     pages: [
       { name: "Home", href: "/" },
       { name: "About Odyssey", href: "/about" },
@@ -51,8 +51,8 @@ export const rooms: Room[] = [
   {
     name: "The functions",
     line: "On stage and off it.",
-    wall: ["#2a1650", "#f0a93b", "#fff3dc"], side: ["#a6133a", "#f0a93b"], button: ["#fbe8cf", "#5d1004"], floor: "#f0c987",
-    stand: "dancer",
+    wall: "#2a1650", side: "#a6133a", sideInk: "#fbe8cf", floor: "#f6d9b2",
+    picture: "/img/dancer.webp",
     pages: [
       { name: "Schedule", href: "/schedule" },
       { name: "Events", href: "/events" },
@@ -65,8 +65,8 @@ export const rooms: Room[] = [
   {
     name: "Getting here",
     line: "Get in, get around, stay over.",
-    wall: ["#f0a93b", "#5d1004", "#5d1004"], side: ["#302849", "#f0a93b"], button: ["#fbe8cf", "#5d1004"], floor: "#f6dcb4",
-    stand: "baraat",
+    wall: "#5d1004", side: "#f0a93b", sideInk: "#5d1004", floor: "#f6d9b2",
+    picture: "/img/baraat.webp",
     pages: [
       { name: "Passes", href: "/passes" },
       { name: "My Passes", href: "/my-passes" },
@@ -79,8 +79,8 @@ export const rooms: Room[] = [
   {
     name: "Play along",
     line: "Games, photos and bragging rights.",
-    wall: ["#b5527c", "#f0a93b", "#fff3dc"], side: ["#2a1650", "#f0a93b"], button: ["#fbe8cf", "#5d1004"], floor: "#f0c987",
-    stand: "juti",
+    wall: "#f0a93b", side: "#2a1650", sideInk: "#fbe8cf", floor: "#5d1004",
+    picture: "/img/juti.svg",
     pages: [
       { name: "Treasure Hunt", href: "/treasure-hunt" },
       { name: "Digital Photo Booth", href: "/photo-booth" },
@@ -93,13 +93,13 @@ export const rooms: Room[] = [
   {
     name: "The family",
     line: "The people paying for and planning it.",
-    wall: ["#5d1004", "#f0a93b", "#fff3dc"], side: ["#f0a93b", "#5d1004"], button: ["#5d1004", "#fff3dc"], floor: "#f4b5a6",
-    stand: "dholak",
+    wall: "#a6133a", side: "#fbe8cf", sideInk: "#5d1004", floor: "#fbe8cf",
+    picture: "/img/emblem.webp",
     pages: [
       { name: "Organising Team", href: "/team" },
       { name: "Campus Ambassador", href: "/campus-ambassador" },
       { name: "Sponsors", href: "/sponsors" },
-      { name: "Sponsorship Opportunities", footer: "Sponsor Odyssey", href: "/sponsor-us" },
+      { name: "Sponsor Odyssey", href: "/sponsor-us" },
       { name: "Media & Press", href: "/press" },
       { name: "Shagun", href: "/shagun" },
     ],
@@ -107,8 +107,8 @@ export const rooms: Room[] = [
   {
     name: "Help",
     line: "Rules, answers and numbers to call.",
-    wall: ["#302849", "#f0a93b", "#fff3dc"], side: ["#d98a94", "#f0a93b"], button: ["#5d1004", "#fff3dc"], floor: "#f6dcb4",
-    stand: "bell",
+    wall: "#2a1650", side: "#f0a93b", sideInk: "#5d1004", floor: "#5d1004",
+    picture: "/img/elephant.webp",
     pages: [
       { name: "Contact Us", href: "/contact" },
       { name: "FAQs", href: "/faqs" },

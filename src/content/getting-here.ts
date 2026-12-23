@@ -1,9 +1,9 @@
-// Passes, My Registrations, Accommodation and Travel Guide. The campus model is in campus.ts.
+// Passes, My Passes, My Registrations, Accommodation, Travel Guide and Campus Map.
 
 export const passes = [
-  { slug: "baraati", name: "baraati", days: "One day", text: "Entry on the day you choose,\nwith all daytime events", price: "Price to be announced" },
-  { slug: "sangeet", name: "sangeet", days: "Both days", text: "Entry on both days,\nwith all daytime events", price: "Price to be announced" },
-  { slug: "shaadi", name: "shaadi", days: "Both days and Reception night", text: "Everything, including the\nclosing night", price: "Price to be announced" },
+  { slug: "baraati", name: "baraati", days: "One day", text: "Entry on the day you choose, with all daytime events.", price: "Price to be announced", picture: "/img/elephant.webp", fit: "contain" },
+  { slug: "sangeet", name: "sangeet", days: "Both days", text: "Entry on both days, with all daytime events.", price: "Price to be announced", picture: "/img/folk.webp", fit: "cover" },
+  { slug: "shaadi", name: "shaadi", days: "Both days and Reception night", text: "Everything, including the closing night.", price: "Price to be announced", picture: "/img/dancer.webp", fit: "contain" },
 ];
 
 export const passSteps = [
@@ -39,4 +39,35 @@ export const routes = [
     "Another 300 m, take the left at the fork.",
     "Follow the IIIT-D signs. The gate is 500 m ahead.",
   ] },
+];
+
+type Always = { day?: 1 | 2; label: string; title: string; note: string };
+/** `venues` are the places from events.ts that belong to this stop, and `always` is shown as well as the events. */
+export type MapStop = { id: string; name: string; short: string; text: string; at: [number, number]; venues: string[]; always?: Always[] };
+
+/** Stops on the 3D map. `at` is the position on the sketch, in map units from the centre. */
+export const stops: MapStop[] = [
+  { id: "swagat", name: "swagat dwaar", short: "Swagat Dwaar", text: "The wedding gate. Come in under the marigolds, collect your band and follow the dhol.", at: [12.6, 4.5], venues: [],
+    always: [{ label: "All day", title: "Entry and pass check", note: "Bring your photo ID" }, { label: "All day", title: "Dhol welcome", note: "Times to be announced" }] },
+  { id: "mandap", name: "the mandap", short: "The Mandap", text: "The main stage on the ground. Flagship competitions by day, The Reception by night.", at: [-10, 8.8], venues: ["Main Stage"],
+    always: [{ day: 2, label: "Finale", title: "Nirvana Night", note: "Sunday, to be confirmed" }] },
+  { id: "sangeet", name: "sangeet stage", short: "Sangeet Stage", text: "The open stage at the OAT. Put your name on the list and get up.", at: [-2.8, 9.8], venues: ["OAT"] },
+  { id: "halwai", name: "halwai gali", short: "Halwai Gali", text: "The food street. Chaat, regional plates and dessert, laid out like a wedding buffet.", at: [3.8, 9], venues: ["Brewbakes Open Area"],
+    always: [{ label: "All day", title: "Food stalls", note: "Hours to be announced" }] },
+  { id: "lectures", name: "lecture halls", short: "Lecture halls", text: "Cook-offs in the lift lobby, and whatever is happening out front.", at: [-5.2, -3.8], venues: ["Lift Lobby", "Front of LHC"] },
+  { id: "academic", name: "academic block", short: "Academic block", text: "Quizzes inside, long conversations on the lawn.", at: [8, -2.4], venues: ["C01", "Old Acad Lawn"] },
+  { id: "rnd", name: "the rnd block", short: "R&D block", text: "Rooms, lobby and parking, all taken over for two days.", at: [11.7, 10.4], venues: ["A006", "A007", "A106", "B003", "B105", "RnD Ground Floor Lobby", "RnD Parking Area", "RnD Parking and Lobby", "Centre Stage, RnD Parking"] },
+];
+
+/** Buildings on the 3D sketch: name, centre x and z, width, depth, height. Check against the official campus plan. */
+export const buildings: [string, number, number, number, number, number][] = [
+  ["Hostel H1", -11.5, -10.8, 4, 4, 5.6],
+  ["Hostel H2", -11.8, -5, 3.6, 3.6, 4.4],
+  ["Faculty", -6.4, -10.8, 3, 3.4, 4.6],
+  ["Lecture halls", -5.2, -3.8, 5, 4, 3],
+  ["Library", 0.8, -1.4, 4, 3.4, 2.4],
+  ["Academic block", 8, -2.4, 6.5, 4, 3.6],
+  ["Sports", 2.4, -9.6, 6.4, 4.6, 1.5],
+  ["Dining", 7.8, 11.6, 2.8, 2.8, 1.6],
+  ["R&D block", 11.7, 10.4, 3.6, 4, 4.6],
 ];

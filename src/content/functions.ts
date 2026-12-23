@@ -1,4 +1,20 @@
-// Workshops, the closing night and Special Guests.
+// Event categories, Workshops, Artist Lineup and Special Guests. The events themselves are in events.ts.
+
+import type { FestEvent, Kind } from "./events";
+
+export type EventCategory = { slug: string; word: string; name: string; picture: string; line: string; kind: Kind };
+
+export const categories: EventCategory[] = [
+  { slug: "dance", word: "dance", name: "Dance and drama", picture: "/img/dance.webp", line: "Crews, solos and stage plays.", kind: "Dance and drama" },
+  { slug: "music", word: "music", name: "Music and lifestyle", picture: "/img/music.webp", line: "Dhol, bands and open mics.", kind: "Music" },
+  { slug: "art", word: "art", name: "Art and photography", picture: "/img/art.webp", line: "Rangoli, walls and painted faces.", kind: "Art" },
+  { slug: "games", word: "games", name: "Games and esports", picture: "/img/games.webp", line: "Screens up, headsets on.", kind: "Games" },
+  { slug: "literature", word: "literature", name: "Literature and quizzing", picture: "/img/literature.webp", line: "Argue, recite and answer first.", kind: "Literature" },
+  { slug: "food", word: "food", name: "Food, fun and more", picture: "/img/food.webp", line: "Come hungry. Leave slowly.", kind: "Food" },
+  { slug: "finance", word: "finance", name: "Finance and entrepreneurship", picture: "/img/finance.webp", line: "Pitch it, price it, sell it.", kind: "Finance" },
+];
+
+export const categoryOf = (event: FestEvent) => categories.find((item) => item.kind === event.kind) as EventCategory;
 
 export const workshops = [
   { name: "mehendi", tone: "gold", text: "Cones, patterns and a steady hand. Leave with one palm done and enough practice to do your friend’s.", when: "Saturday 30, time soon", bring: "Nothing. Cones are on us." },

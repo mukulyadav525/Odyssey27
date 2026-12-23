@@ -3,20 +3,9 @@
 
 export type Kind = "Dance and drama" | "Music" | "Art" | "Games" | "Literature" | "Food" | "Finance";
 
-/** `word` is the lettered title and the picture's name. `label` is the line under the arch on Events. */
-export const categories: { word: string; kind: Kind; label: string }[] = [
-  { word: "dance", kind: "Dance and drama", label: "Dance and drama" },
-  { word: "music", kind: "Music", label: "Music and lifestyle" },
-  { word: "art", kind: "Art", label: "Art and photography" },
-  { word: "games", kind: "Games", label: "Games and esports" },
-  { word: "literature", kind: "Literature", label: "Literature and quizzing" },
-  { word: "food", kind: "Food", label: "Food, fun and more" },
-  { word: "finance", kind: "Finance", label: "Finance and entrepreneurship" },
-];
-
 export const days = [
-  { day: 1, button: "Day 1", name: "Saturday 30", short: "Sat 30", date: "30 January" },
-  { day: 2, button: "Day 2", name: "Sunday 31", short: "Sun 31", date: "31 January" },
+  { day: 1, name: "Saturday 30", long: "Saturday 30 January" },
+  { day: 2, name: "Sunday 31", long: "Sunday 31 January" },
 ] as const;
 
 export type Session = { day: 1 | 2; from: string; to: string; venue: string };
@@ -274,8 +263,6 @@ export const events: FestEvent[] = [
 
 /** The one shown large at the top of Competitions. */
 export const flagship = events.find((event) => event.slug === "crew-dance-battle") as FestEvent;
-
-export const picture = (event: FestEvent) => `/img/${categories.find((item) => item.kind === event.kind)?.word}.webp`;
 
 export const rupees = (amount: number) => `INR ${amount.toLocaleString("en-IN")}`;
 

@@ -1,0 +1,50 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { events, flagship, rupees } from "@/content/events";
+import { categories } from "@/content/functions";
+import { Filters } from "../Filters";
+import { Arch } from "../Page";
+import { Word } from "../Word";
+
+export function CompetitionList() {
+  const [kind, setKind] = useState("All");
+  // A link such as /competitions#food opens with that filter on.
+  useEffect(() => {
+    const asked = categories.find((item) => `#${item.slug}` === location.hash);
+    if (asked) setKind(asked.kind);
+  }, []);
+  const fits = (item: { kind: string }) => kind === "All" || item.kind === kind;
+  const rows = events.filter((item) => item !== flagship && fits(item));
+  return (
+    <div className="wrap">
+      <Filters label="Show" options={["All", ...categories.map((item) => item.kind)]} value={kind} onChange={setKind} />
+      <div className="comps" key={kind}>
+        {fits(flagship) && (
+          <article className="card cream comp-flag">
+            <Arch src="/img/dance.webp" />
+            <div className="stack">
+              <span className="tag">Flagship</span>
+              <h2><Word text={flagship.name} still /></h2>
+              <p>{flagship.text}</p>
+              <dl>
+                <div><dt>Team</dt><dd>{flagship.group ?? "To be announced"}</dd></div>
+                <div><dt>Prize pool</dt><dd>{flagship.prize ? rupees(flagship.prize) : "To be announced"}</dd></div>
+                <div><dt>Where</dt><dd>{flagship.sessions[0].venue}</dd></div>
+                <Link className="btn btn-maroon" href={`/events/${flagship.slug}#register`}>Register your crew</Link>
+              </dl>
+            </div>
+          </article>
+        )}
+        {rows.map((item) => (
+          <Link key={item.slug} href={`/events/${item.slug}`} className="comp">
+            <Word text={item.name} still />
+            <span><strong>{item.kind}{item.prize ? `, ${rupees(item.prize)} prize pool` : ""}</strong>{item.line}</span>
+            <span className="btn btn-line btn-small">Details</span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}

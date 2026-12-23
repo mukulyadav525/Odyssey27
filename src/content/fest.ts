@@ -49,16 +49,16 @@ export const films = [
   { title: "Sound check", text: "Before doors", still: "/img/past3.webp", video: "" },
 ];
 
-type Photo = { src: string; alt: string; kinds: string[]; at: [number, number, number, number]; crop: [number, number, number, number]; backing?: string };
-
-/** `at` is the frame on the wall. `crop` is the part of the photo shown in it: left, top, width, height from 0 to 1. */
-export const gallery: Photo[] = [
-  { src: "/img/past1.webp", alt: "A lit stage seen over the heads of the crowd", kinds: ["The crowd", "On stage"], at: [0, 0, 573.5, 843.4], crop: [0.129, 0.09, 0.741, 0.72] },
-  { src: "/img/past4.webp", alt: "Red fireworks over the main stage", kinds: ["On stage"], at: [607.2, 0, 992.8, 368.7], crop: [0, 0.2, 1, 0.228] },
-  { src: "/img/past2.webp", alt: "A performer at the decks under stage lights", kinds: ["On stage"], at: [607.2, 402.4, 479.5, 441], crop: [0, 0, 1, 1] },
-  { src: "/img/past3.webp", alt: "An artist singing into a microphone", kinds: ["On stage"], at: [1120.5, 402.4, 479.5, 441], crop: [0.013, 0.1, 0.975, 0.5] },
-  { src: "/img/folk.webp", alt: "Painting of folk musicians and dancers at dusk", kinds: ["Artwork"], at: [0, 877.1, 963.9, 524.1], crop: [0.125, 0.3, 0.751, 0.66] },
-  { src: "/img/dancer.webp", alt: "Painting of a classical dancer in blue and yellow", kinds: ["Artwork"], at: [997.6, 877.1, 602.4, 524.1], crop: [0, 0, 1, 1], backing: "#f7c9c4" },
+export const gallery = [
+  { src: "/img/past1.webp", alt: "A lit stage seen over the heads of the crowd", kinds: ["The crowd", "On stage"], shape: "tall" },
+  { src: "/img/past4.webp", alt: "Red fireworks over the main stage", kinds: ["On stage"], shape: "wide" },
+  { src: "/img/past2.webp", alt: "A performer at the decks under stage lights", kinds: ["On stage"], shape: "" },
+  { src: "/img/past3.webp", alt: "An artist singing into a microphone", kinds: ["On stage"], shape: "" },
+  { src: "/img/folk.webp", alt: "Painting of folk musicians and dancers at dusk", kinds: ["Artwork"], shape: "wide" },
+  { src: "/img/dance.webp", alt: "Painting of a classical dancer on a rooftop", kinds: ["Artwork"], shape: "tall" },
+  { src: "/img/music.webp", alt: "Painting of a dhol player", kinds: ["Artwork"], shape: "tall" },
+  { src: "/img/food.webp", alt: "Painting of a halwai at a food stall", kinds: ["Artwork"], shape: "tall" },
+  { src: "/img/literature.webp", alt: "Painting of friends listening to a storyteller by lantern light", kinds: ["Artwork"], shape: "tall" },
 ];
 
 export const announcements = {
