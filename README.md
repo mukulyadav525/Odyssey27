@@ -10,6 +10,7 @@ Read these before changing how anything looks, so the site stays consistent:
 - [Motion guide](docs/MOTION.md): how things move and where the code is
 - [Decisions](docs/DECISIONS.md): what was chosen, what was dropped and why
 - [Figma file](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2430-30692)
+- [Figma exports](docs/figma/README.md): pictures of every page design, the lettering and the artwork
 
 `AGENTS.md` and `CLAUDE.md` give AI coding tools the same rules.
 

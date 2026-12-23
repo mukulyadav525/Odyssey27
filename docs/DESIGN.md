@@ -7,6 +7,8 @@ How Band Baaja Odyssey should look and sound. Read this before you add or change
 - **Figma, the page this site is based on:** [Claude Web Dev - On Same theme](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2430-30692)
 - **Figma, the design team's original screens:** [Claude Web Dev](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2401-2) (Home, Schedule, Team, Gallery)
 
+Pictures of every page design, the pop-up card, the lettering and the artwork are saved in [`docs/figma`](figma/README.md).
+
 What a link opens depends on the Figma file's sharing setting. Ask the design team if you can't get in.
 
 Figma is the source for artwork, lettering, colours and the list of pages. The site is **not** a frame-by-frame copy of it. Where the two differ, the live site and this guide win.
