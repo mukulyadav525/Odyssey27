@@ -8,16 +8,21 @@ import { Word } from "./Word";
 
 const LIGHT_WALLS = ["#f0a93b", "#fbe8cf"];
 
-/**
- * The pop-up card. Four rooms are built around one centre spine, a quarter turn apart.
- * The site has six sections, so the room that is about to turn into view is filled just before it moves.
- */
+const roomIndex = (position: number) => ((position % rooms.length) + rooms.length) % rooms.length;
+
+function foldAngle(position: number, turn: number) {
+  const offset = roomIndex(position - turn);
+  const otherAngle = 270 / (rooms.length - 1);
+  const turns = Math.floor((position - turn) / rooms.length);
+  const center = offset === 0 ? 0 : 45 + (offset - 0.5) * otherAngle;
+  return -(turns * 360 + center);
+}
+
 export function PopupCard({ onLeave }: { onLeave?: () => void }) {
   const [holder, seen] = useSeen<HTMLDivElement>("0px 0px -30% 0px");
   const [open, setOpen] = useState(false);
   const [asList, setAsList] = useState(false);
   const [turn, setTurn] = useState(0);
-  const [filled, setFilled] = useState([0, 1, 2, 5]);
   const drag = useRef<number | null>(null);
 
   useEffect(() => {
@@ -29,18 +34,12 @@ export function PopupCard({ onLeave }: { onLeave?: () => void }) {
     return () => clearTimeout(timer);
   }, [seen]);
 
-  const front = ((turn % 4) + 4) % 4;
-  const current = filled[front];
-
-  const show = (room: number, direction?: 1 | -1) => {
-    if (room === current) return;
-    const way = direction ?? (room > current ? 1 : -1);
-    const next = turn + way;
-    const quadrant = ((next % 4) + 4) % 4;
-    setFilled((before) => before.map((value, i) => (i === quadrant ? room : value)));
-    setTurn(next);
+  const current = roomIndex(turn);
+  const show = (index: number) => {
+    const distance = roomIndex(index - current);
+    setTurn(turn + (distance > rooms.length / 2 ? distance - rooms.length : distance));
   };
-  const step = (way: 1 | -1) => show((current + way + rooms.length) % rooms.length, way);
+  const step = (direction: number) => setTurn(value => value + direction);
 
   return (
     <div ref={holder} className={`popup ${open ? "is-open" : ""}`}>
@@ -57,6 +56,7 @@ export function PopupCard({ onLeave }: { onLeave?: () => void }) {
       ) : (
         <div
           className="popup-stage"
+          onPointerCancel={() => { drag.current = null; }}
           onPointerDown={(event) => { drag.current = event.clientX; }}
           onPointerUp={(event) => {
             if (drag.current === null) return;
@@ -65,16 +65,14 @@ export function PopupCard({ onLeave }: { onLeave?: () => void }) {
             if (Math.abs(moved) > 60) step(moved < 0 ? 1 : -1);
           }}
         >
-          <div className="popup-card" style={{ "--turn": `${turn * 90}deg` } as CSSProperties}>
-            {filled.map((roomIndex, quadrant) => {
-              const room = rooms[roomIndex];
-              const isFront = quadrant === front;
+          <div className="popup-card">
+            {rooms.map((room, index) => {
+              const isFront = index === current;
               const wallInk = LIGHT_WALLS.includes(room.wall) ? "#5d1004" : "#fbe8cf";
               return (
-                <div key={quadrant} className={`quad ${isFront ? "front" : ""}`} inert={!isFront} style={{ "--at": `${quadrant * -90}deg` } as CSSProperties}>
+                <div key={room.name} className={`quad ${isFront ? "front" : ""}`} inert={!isFront} style={{ "--at": `${foldAngle(index, turn)}deg` } as CSSProperties}>
                   <div className="quad-floor" style={{ "--floor": room.floor } as CSSProperties} />
                   <div className="wall wall-left" style={{ background: room.wall, color: wallInk }}>
-                    <span className="wall-arch" />
                     <h3><Word text={room.name.toLowerCase()} still /></h3>
                     <p>{room.line}</p>
                   </div>
@@ -88,9 +86,9 @@ export function PopupCard({ onLeave }: { onLeave?: () => void }) {
                       ))}
                     </nav>
                   </div>
-                  {quadrant === 0 && <div className="wall wall-cover"><img src="/img/emblem.webp" alt="" /><Word text="step inside" still /></div>}
-                  <img className="stand stand-roofs" src="/img/roofs.webp" alt="" draggable={false} />
-                  <img className={`stand stand-figure fig-${roomIndex}`} src={room.picture} alt="" draggable={false} />
+                  {index === 0 && <div className="wall wall-cover"><img src="/img/odyssey-logo.webp" alt="" /><Word text="step inside" still /></div>}
+                  {index === 0 && <img className="stand stand-roofs" src="/img/roofs.webp" alt="" draggable={false} />}
+                  <img className={`stand stand-figure fig-${index}`} src={room.picture} alt="" draggable={false} />
                 </div>
               );
             })}

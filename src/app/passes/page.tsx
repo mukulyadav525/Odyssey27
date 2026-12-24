@@ -1,3 +1,4 @@
+import { HiddenShoe } from "@/components/pages/ShoeGame";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Heading } from "@/components/Heading";
@@ -17,7 +18,7 @@ export default function Passes() {
       <div className="wrap g3 grid">
         {passes.map((pass, i) => (
           <Reveal key={pass.slug} delay={i * 70}>
-            <article className="pass cream tilt">
+            <article className="pass cream">
               <div className="pass-top">
                 <img src={pass.picture} alt="" className={`fit-${pass.fit}`} />
                 <h2><Word text={pass.name} still /></h2>
@@ -33,6 +34,7 @@ export default function Passes() {
           </Reveal>
         ))}
       </div>
+      <HiddenShoe />
       <section className="wrap section">
         <h2 className="big">Three steps to the gate</h2>
         <ol className="g3 grid steps">{passSteps.map((step) => <li key={step.title} className="card maroon"><h3 className="mid">{step.title}</h3><p>{step.text}</p></li>)}</ol>

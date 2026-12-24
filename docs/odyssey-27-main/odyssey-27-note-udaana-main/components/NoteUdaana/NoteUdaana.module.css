@@ -1,0 +1,250 @@
+.root {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block;
+  vertical-align: middle;
+  width: 300px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 24px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  /* press-and-hold shouldn't select text or open the long-press menu */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.root:focus {
+  outline: none;
+}
+
+.root:focus-visible {
+  outline: 2px solid #d2467a;
+  outline-offset: 6px;
+}
+
+.onDark:focus-visible {
+  outline-color: #f6e4c8;
+}
+
+.art {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  transform-origin: 40% 80%;
+  transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.base {
+  transition: filter 0.3s ease;
+}
+
+@media (hover: hover) {
+  .root:hover .art {
+    transform: scale(1.04);
+  }
+  .root:hover .base {
+    filter: drop-shadow(0 6px 12px rgba(52, 22, 42, 0.18));
+  }
+  .onDark:hover .base {
+    filter: drop-shadow(0 0 14px rgba(246, 228, 200, 0.22));
+  }
+  /* the left arm raises the gaddi a little and the right hand gets ready */
+  .root:hover .lift {
+    transform: rotate(-2deg) translateY(-2px);
+  }
+  .root:hover .ready {
+    transform: translate(-3px, 2px);
+  }
+}
+
+.root:active .art {
+  transform: scale(1.02);
+  transition-duration: 0.1s;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* the arm pivots at the elbow, below the picture */
+.lift,
+.sway,
+.kick {
+  transform-box: view-box;
+  transform-origin: 45px 255px;
+}
+
+/* thumb and fingertips, over the flying notes */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.lift {
+  transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.sway {
+  animation: sway 3.4s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+/* the right arm: leans in a little on hover, and plucks (origin set inline, at the wrist) */
+.ready,
+.pluck {
+  transform-box: view-box;
+}
+
+.ready {
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+
+.center {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/*
+  A thrown note. .drop only fades (it must stay flat: an opacity animation on the
+  3D element itself would flatten it and hide the back face). .note carries the
+  3D flight, and its two halves hinge at the middle so the paper bends as it flutters.
+*/
+.drop {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.note {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.half {
+  position: absolute;
+  top: 0;
+  display: block;
+  width: calc(50% + 0.5px);
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.halfL {
+  left: 0;
+  transform-origin: 100% 50%;
+}
+
+.halfR {
+  left: 50%;
+  transform-origin: 0% 50%;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-image: var(--nu-front);
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.halfL .face {
+  background-position: 0% 0%;
+}
+
+.halfR .face {
+  background-position: 100% 0%;
+}
+
+.back {
+  background-image: var(--nu-back);
+  transform: rotateX(180deg);
+}
+
+/* running total, e.g. "₹2,000 udaaye!" */
+.total {
+  position: absolute;
+  top: 2%;
+  left: 0;
+  padding: 0.28em 0.75em 0.32em;
+  border: 1.5px solid #34162a;
+  border-radius: 999px;
+  background: #fbf0dd;
+  box-shadow: 0 2px 0 #34162a;
+  color: #7d1a2a;
+  font-size: clamp(10px, 4.6cqw, 15px);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.6);
+  transform-origin: 30% 100%;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.total[data-show='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+.totalWord {
+  color: #d2467a;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sway {
+    animation: none;
+  }
+  .art,
+  .lift,
+  .ready,
+  .total {
+    transition: none;
+  }
+}

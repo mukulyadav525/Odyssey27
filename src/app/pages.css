@@ -333,3 +333,27 @@
   .campus-tag:not([aria-pressed="true"]) { font-size: 0; width: 1.7rem; min-height: 1.7rem; height: 1.7rem; padding: 0; border-radius: 50%; border: .3rem solid var(--gold); }
   .campus-tag:not([aria-pressed="true"])::after { inset: -1.1rem; margin: 0; border: 0; }
 }
+
+.shoe-find { width: fit-content; margin: 0 var(--gutter) 0 auto; max-width: 80%; z-index: 2; }
+.shoe-find[data-tucked] { position: relative; margin-block: -.4rem .6rem; }
+.shoe-find[data-tucked="left"] { margin-inline: var(--gutter) auto; }
+.shoe-find button { display: grid; place-items: center; width: 4.5rem; min-height: 4.5rem; padding: .3rem; border-radius: .5rem; }
+.shoe-find button svg { width: 3.45rem; transform: rotate(12deg); filter: saturate(.76); }
+.shoe-find[data-tucked="left"] svg { transform: rotate(-12deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .shoe-find[data-walking] {
+    --potli-exit: calc(var(--gutter) + 5rem);
+    animation: potli-leave var(--inout) both;
+    pointer-events: none;
+  }
+  .shoe-find[data-tucked="left"][data-walking] { --potli-exit: calc(-1 * (var(--gutter) + 5rem)); }
+  .shoe-find[data-walking] svg { transform: none; }
+  .shoe-find[data-walking] .potli-feet path { animation: potli-step .18s ease-in-out infinite alternate; }
+  .shoe-find[data-walking] .potli-feet path:nth-child(2) { animation-direction: alternate-reverse; }
+  @keyframes potli-leave { to { transform: translateX(var(--potli-exit)); } }
+  @keyframes potli-step { to { transform: translate(5px, -6px); } }
+}
+@media (hover: hover) and (pointer: fine) {
+  .shoe-find button:hover { background: rgb(251 232 207 / .12); }
+}
+.shoe-find a { display: block; padding: 1rem; color: var(--cream); background: var(--night); border-radius: 1rem; }

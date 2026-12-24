@@ -4,12 +4,12 @@ import Lenis from "lenis";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { mainNav, rooms, site } from "@/content/site";
+import { mainNav, site } from "@/content/site";
 import { prefersStill } from "@/lib/hooks";
 import { Entrances } from "./Entrances";
 import { Motion } from "./Motion";
+import { PetalCord } from "./home/PetalCord";
 import { PopupCard } from "./PopupCard";
-import { Word } from "./Word";
 import { Wordmark } from "./Wordmark";
 
 const OpenPages = createContext<() => void>(() => {});
@@ -44,7 +44,9 @@ export function Shell({ children }: { children: ReactNode }) {
     const onScroll = () => {
       const y = scrollY;
       if (y < 40) setNavState("top");
-      else if (Math.abs(y - last) > 6) setNavState(y > last ? "hidden" : "shown");
+      else if ((document.querySelector(".hero")?.getBoundingClientRect().bottom ?? 0) > innerHeight) setNavState("shown");
+      else if (y - last > 6) setNavState("hidden");
+      else if (last - y > 6 && !document.querySelector(".cord")?.getClientRects().length) setNavState("shown");
       last = y;
     };
     addEventListener("scroll", onScroll, { passive: true });
@@ -74,23 +76,30 @@ export function Shell({ children }: { children: ReactNode }) {
   }, [open]);
 
   const openPages = useCallback(() => setOpen(true), []);
+  const showNav = useCallback(() => setNavState("shown"), []);
 
   return (
     <OpenPages.Provider value={openPages}>
       <a className="skip" href="#content">Skip to the page</a>
-      <header className={`nav nav-${navState}`}>
+      <header className={`nav nav-${navState}${pathname === "/" ? " nav-home" : ""}`}>
         <Link href="/" className="nav-mark" aria-label="Odyssey home"><Wordmark /></Link>
         <button type="button" className="nav-all" onClick={openPages}>
-          <CardIcon /> All pages
+          Menu
         </button>
         <nav aria-label="Main">
           {mainNav.map((item) => (
-            <Link key={item.href} href={item.href} aria-label={item.label} aria-current={pathname === item.href ? "page" : undefined}>
-              <Word text={item.word} still />
+            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
+              {item.label ?? item.word}
             </Link>
           ))}
         </nav>
-        <Link href="/passes" className="nav-pass"><Word text="passes" still /></Link>
+        <Link href="/passes" className="nav-pass">Passes</Link>
+        {pathname === "/" && (
+          <>
+            <PetalCord side="left" onUse={showNav} />
+            <PetalCord side="right" onUse={showNav} />
+          </>
+        )}
       </header>
       <div id="content">{children}</div>
       <Entrances />
@@ -110,14 +119,6 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 }
 
-export function CardIcon() {
-  return (
-    <svg className="card-icon" viewBox="0 0 24 24" aria-hidden>
-      <path d="M12 6.5V21M12 6.5C9.5 4.2 6.5 3.5 3 3.8v14.4c3.500-.3 6.5.4 9 2.8M12 6.5c2.500-2.3 5.5-3 9-2.7v14.400c-3.5-.3-6.5.4-9 2.8" />
-    </svg>
-  );
-}
-
 function Footer() {
   return (
     <footer className="footer">
@@ -132,12 +133,10 @@ function Footer() {
         </address>
       </div>
       <div className="footer-cols">
-        {rooms.map((room) => (
-          <nav key={room.name} aria-label={room.name}>
-            <h2>{room.name}</h2>
-            {room.pages.map((page) => <Link key={page.href} href={page.href}>{page.name}</Link>)}
-          </nav>
-        ))}
+        <Link href="/faqs">FAQs</Link>
+        <Link href="/emergency">Emergency contacts</Link>
+        <Link href="/privacy">Privacy policy</Link>
+        <PagesButton>All pages</PagesButton>
       </div>
     </footer>
   );

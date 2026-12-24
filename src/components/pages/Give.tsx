@@ -15,7 +15,7 @@ export function Give() {
     <div className="wrap give">
       <div className="shagun-envelope" aria-hidden>
         <span className="note" key={amount}>{amount > 0 ? rupees(amount) : "₹"}</span>
-        <div><img src="/img/emblem.webp" alt="" /><span className="coin">₹1</span></div>
+        <div><img src="/img/odyssey-logo.webp" alt="" /><span className="coin">₹1</span></div>
       </div>
       <section className="card cream stack">
         <h2 className="big">Choose an amount</h2>

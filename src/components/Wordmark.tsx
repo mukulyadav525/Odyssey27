@@ -1,8 +1,8 @@
 import { wordmark } from "@/lib/wordmark";
 
-export function Wordmark({ className = "", gradient = false }: { className?: string; gradient?: boolean }) {
+export function Wordmark({ className = "", gradient = false, part }: { className?: string; gradient?: boolean; part?: "top" | "bottom" }) {
   return (
-    <svg className={className} viewBox="0 0 1136 383" role="img" aria-label="Band Baaja Odyssey">
+    <svg className={className} viewBox="0 0 1136 383" role="img" aria-label="Band Baaja Odyssey" aria-hidden={part === "bottom"}>
       {gradient && (
         <defs>
           <linearGradient id="wm" x1="0" y1="0" x2="0" y2="1">
@@ -13,8 +13,8 @@ export function Wordmark({ className = "", gradient = false }: { className?: str
         </defs>
       )}
       <g fill={gradient ? "url(#wm)" : "currentColor"}>
-        <path className="wm-top" d={wordmark.top} />
-        <path className="wm-bottom" d={wordmark.bottom} />
+        {part !== "bottom" && <path d={wordmark.top} />}
+        {part !== "top" && <path d={wordmark.bottom} />}
       </g>
     </svg>
   );

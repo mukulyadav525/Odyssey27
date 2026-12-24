@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 60">
+  <defs>
+    <path id="cord" d="M10 9Q300 91 590 9" fill="none"/>
+    <g id="pin" fill="#efb960" stroke="#7d4c39">
+      <circle r="8"/>
+      <circle r="4" fill="#a6133a"/>
+    </g>
+  </defs>
+  <use href="#cord" stroke="#7d4c39" stroke-width="5"/>
+  <use href="#cord" stroke="#efb960" stroke-width="3"/>
+  <use href="#cord" stroke="#fff3dc" stroke-width="2" stroke-dasharray="2 4"/>
+  <use href="#pin" x="10" y="9"/>
+  <use href="#pin" x="590" y="9"/>
+</svg>

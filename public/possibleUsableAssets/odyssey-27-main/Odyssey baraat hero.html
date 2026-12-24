@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odyssey baraat hero</title>
+<meta name="claude:search" content="A scroll-driven landing hero for Odyssey, a college cultural fest themed on the Indian wedding: band, baaja, baraat. The hero is a pink and gold wedding invitation card on a marigold field; as you scroll it tilts up, its lattice doors swing open in 3D and paper pop-up layers rise inside: a turning marigold mandala, a cusped palace arch, garlands, the Odyssey title and a baraat procession. Pure HTML and CSS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--beat:.5s;--k:1;--bg:#ffc83d;--ink:#4a0a1c;--gold:#f3c34b;--mari:#ff9d1c;--rani:#c8175a;--ivory:#fff6e4;--sil:#5a0c22}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+.hero:has(#naach:checked){--beat:.34s;--k:.4}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{--cw:min(88vw,52svh,480px);position:relative;view-timeline:--hero}
+.pin{position:relative;height:max(640px,100svh);overflow:hidden;isolation:isolate;display:grid;place-items:center;
+ background:radial-gradient(circle at 50% 45%,#ffe27a 0,#ffc83d 45%,#f9a91f 100%)}
+.rays{position:absolute;left:50%;top:45%;width:max(220vw,220svh);aspect-ratio:1;translate:-50% -50%;z-index:-1;border-radius:50%;
+ background:repeating-conic-gradient(#fff3 0 6deg,transparent 6deg 15deg);animation:spin calc(200s*var(--k)) linear infinite}
+.flr{position:absolute;inset:0;z-index:-1;background:
+ radial-gradient(circle at 50% 50%,#ff9d1c 0 5px,#e06a00 6px 9px,transparent 10px) 0 0/96px 96px,
+ radial-gradient(circle at 50% 50%,#e8287a 0 3px,transparent 4px) 48px 48px/96px 96px;opacity:.35}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pt i{position:absolute;top:-20px;width:10px;height:14px;border-radius:60% 0 60% 0;z-index:4;opacity:.9;animation:fall 12s linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),calc(100svh + 60px)) rotate(600deg)}}
+</style>
+<section class="hero" aria-label="Odyssey, the cultural fest of IIIT Delhi">
+<div class="pin">
+<div class="rays" aria-hidden="true"></div>
+<div class="flr" aria-hidden="true"></div>
+
+<style>
+.scene{perspective:2400px;perspective-origin:50% 45%;margin-top:-4svh}
+.card{position:relative;width:var(--cw);aspect-ratio:5/7;transform-style:preserve-3d;transform:rotateX(5deg) rotateY(-9deg)}
+.shadow{position:absolute;left:8%;right:8%;bottom:-7%;height:10%;border-radius:50%;background:#a3123a;opacity:.25;transform:translateZ(-40px)}
+.lay{position:absolute;inset:0;border-radius:10px;transform:translateZ(var(--z))}
+.l0{background:repeating-conic-gradient(from 0deg at 50% 36%,#fff6e4 0 6deg,#ffe8c4 6deg 12deg);box-shadow:inset 0 0 0 calc(var(--cw)*.018) var(--rani),inset 0 0 0 calc(var(--cw)*.026) var(--gold),0 30px 60px #a3123a40}
+.l1 svg{position:absolute;left:16%;top:6%;width:68%}
+.l2 svg,.l3 svg{position:absolute;inset:0;width:100%;height:100%}
+.l4{overflow:hidden;inset:auto 0 0;height:24%;border-radius:0 0 10px 10px}
+.mandala{animation:thump var(--beat) ease-out infinite}
+@keyframes thump{0%{transform:scale(1.03)}35%,100%{transform:scale(1)}}
+.r1{animation:spin calc(90s*var(--k)) linear infinite}
+.r2{animation:spin calc(60s*var(--k)) linear infinite reverse}
+.r3{animation:spin calc(30s*var(--k)) linear infinite}
+.hit{transform-box:fill-box;transform-origin:center;animation:hit var(--beat) ease-out infinite}
+@keyframes hit{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.sw{fill:none;stroke-linecap:round;stroke-width:9;stroke-dasharray:0 11}
+.bell{transform-box:fill-box;transform-origin:50% 0;animation:swing 1.6s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.ttl{position:absolute;left:0;right:0;top:55%;text-align:center;pointer-events:none}
+.dev{margin:0;font:400 calc(var(--cw)*.05)/1.2 'Rozha One',serif;color:#d9480f}
+h1{margin:0;font:400 calc(var(--cw)*.2)/1 'Rozha One',serif;color:#a3123a}
+h1 span{display:inline-block}
+h1 i{display:inline-block;font-style:normal;animation:hop calc(var(--beat)*2) ease-in-out infinite;animation-delay:calc(var(--i)*.07s)}
+@keyframes hop{0%,45%,100%{transform:none}22%{transform:translateY(-.07em)}}
+.sub{margin:.1em 0 0;font-size:max(13px,calc(var(--cw)*.034));font-weight:600;color:#7a3340}
+.grd{position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(#a3123a,#7d0d2c);border-top:3px solid var(--gold)}
+.march{position:absolute;left:0;bottom:9%;height:88%;width:max-content;animation:march calc(36s*var(--k)) linear infinite;animation-delay:-14s}
+.march svg{display:block;height:100%;width:auto;aspect-ratio:1180/266}
+@keyframes march{from{left:0;transform:translateX(-100%)}to{left:100%;transform:none}}
+.s,#bd{fill:var(--sil)}
+.arm{fill:none;stroke:var(--sil);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.f{animation:bob var(--beat) ease-in-out infinite alternate}
+.j{animation:jump var(--beat) ease-in-out infinite alternate}
+.b{animation-delay:calc(var(--beat)*-1)}
+.h{animation:bob calc(var(--beat)*2) ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-4px)}}
+@keyframes jump{to{transform:translateY(-11px)}}
+.stk{animation:strike var(--beat) ease-in infinite}
+@keyframes strike{0%{transform:rotate(-34deg)}70%{transform:rotate(4deg)}100%{transform:rotate(-34deg)}}
+.tr{animation:toot calc(var(--beat)*2) ease-in-out infinite alternate}
+@keyframes toot{from{transform:rotate(-12deg)}to{transform:rotate(4deg)}}
+.sk{animation:twirl var(--beat) ease-in-out infinite alternate}
+@keyframes twirl{from{transform:scaleX(1.08)}to{transform:scaleX(.86)}}
+.hl{animation:flick 1.3s ease-in-out infinite alternate}
+@keyframes flick{0%{opacity:.35}60%{opacity:.9}100%{opacity:.55}}
+/* doors */
+.door{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d}
+.door.l{left:0;transform-origin:0 50%;transform:translateZ(5px) rotateY(-152deg)}
+.door.r{right:0;transform-origin:100% 50%;transform:translateZ(5px) rotateY(152deg)}
+.face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.door.l .face{border-radius:10px 0 0 10px}.door.r .face{border-radius:0 10px 10px 0}
+.fr{background:
+ radial-gradient(circle,transparent 0 calc(var(--cw)*.035),#f3c34b calc(var(--cw)*.036) calc(var(--cw)*.042),transparent calc(var(--cw)*.043)) 0 0/calc(var(--cw)*.1) calc(var(--cw)*.1),
+ radial-gradient(circle,transparent 0 calc(var(--cw)*.035),#f3c34b calc(var(--cw)*.036) calc(var(--cw)*.042),transparent calc(var(--cw)*.043)) calc(var(--cw)*.05) calc(var(--cw)*.05)/calc(var(--cw)*.1) calc(var(--cw)*.1),
+ #c8175a;box-shadow:inset 0 0 0 calc(var(--cw)*.02) #c8175a,inset 0 0 0 calc(var(--cw)*.028) var(--gold)}
+.bk{transform:rotateY(180deg);background:repeating-conic-gradient(from 0deg at 50% 50%,#fff6e4 0 9deg,#ffefd2 9deg 18deg);box-shadow:inset 0 0 0 calc(var(--cw)*.02) #fff6e4,inset 0 0 0 calc(var(--cw)*.026) var(--gold),inset 0 0 40px #e8a23c55;display:grid;place-items:center;text-align:center}
+.bk p{margin:0;font:400 calc(var(--cw)*.11)/1.05 'Rozha One',serif;color:#c8175a}
+.bk small{display:block;margin-top:.6em;font:500 max(13px,calc(var(--cw)*.032))/1.3 Hind,sans-serif;color:#7a3340}
+.wide{position:absolute;width:var(--cw);text-align:center}
+.door.r .wide{left:calc(var(--cw)*-.5)}
+.door.l .wide{left:0}
+.inv{top:9%;font:400 calc(var(--cw)*.075)/1 'Rozha One',serif;color:#ffe2a6}
+.med{top:calc(50% - var(--cw)*.24);height:calc(var(--cw)*.48);display:grid;place-items:center}
+.med b{width:calc(var(--cw)*.48);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:calc(var(--cw)*.012) solid var(--gold);
+ background:radial-gradient(circle,#fff6e4 0 34%,#f3c34b 34.5% 37%,transparent 37.5%),repeating-conic-gradient(#ff9d1c 0 7.5deg,#ffd25a 7.5deg 15deg);
+ font:400 calc(var(--cw)*.16)/1 'Rozha One',serif;color:#a3123a;box-shadow:0 0 0 calc(var(--cw)*.02) #c8175a,0 0 0 calc(var(--cw)*.028) var(--gold)}
+.ft{bottom:9%;font:600 max(13px,calc(var(--cw)*.036))/1.3 Hind,sans-serif;color:#ffe2a6}
+</style>
+<div class="scene">
+ <div class="card">
+  <div class="shadow" aria-hidden="true"></div>
+  <div class="lay l0" style="--z:0px" aria-hidden="true"></div>
+  <div class="lay l1" style="--z:22px" aria-hidden="true"><svg class="mandala" viewBox="-200 -200 400 400" aria-hidden="true">
+<defs>
+<radialGradient id="gm" cx="50%" cy="90%" r="80%"><stop offset="0" stop-color="#ffd25a"/><stop offset="1" stop-color="#f07a0c"/></radialGradient>
+<radialGradient id="face" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff8e6"/><stop offset="1" stop-color="#ecd2a2"/></radialGradient>
+<radialGradient id="aura"><stop offset=".55" stop-color="#ffb21c" stop-opacity=".35"/><stop offset="1" stop-color="#ffb21c" stop-opacity="0"/></radialGradient>
+<path id="p1" d="M0,-150 C17,-160 22,-184 0,-197 C-22,-184 -17,-160 0,-150Z" fill="url(#gm)" stroke="#c75406" stroke-width="1.2"/>
+<path id="p2" d="M0,-150 C12,-158 14,-176 0,-185 C-14,-176 -12,-158 0,-150Z" fill="#ffc93a" stroke="#e08a08" stroke-width="1"/>
+<g id="p3"><path d="M0,-60 C36,-80 36,-118 0,-134 C-36,-118 -36,-80 0,-60Z" fill="#e8287a" stroke="#ffb3d1" stroke-width="2"/><path d="M0,-72 C17,-86 17,-110 0,-122 C-17,-110 -17,-86 0,-72Z" fill="#ff6fa8"/><circle cy="-112" r="4" fill="#ffe7b0"/></g>
+<path id="p4" d="M0,-92 C9,-100 9,-116 0,-124 C-9,-116 -9,-100 0,-92Z" fill="#ff9d1c" stroke="#ffe7b0" stroke-width="1.2"/>
+</defs>
+<circle r="200" fill="url(#aura)"/>
+<g class="r1"><use href="#p1" transform="rotate(0)"/><use href="#p1" transform="rotate(15)"/><use href="#p1" transform="rotate(30)"/><use href="#p1" transform="rotate(45)"/><use href="#p1" transform="rotate(60)"/><use href="#p1" transform="rotate(75)"/><use href="#p1" transform="rotate(90)"/><use href="#p1" transform="rotate(105)"/><use href="#p1" transform="rotate(120)"/><use href="#p1" transform="rotate(135)"/><use href="#p1" transform="rotate(150)"/><use href="#p1" transform="rotate(165)"/><use href="#p1" transform="rotate(180)"/><use href="#p1" transform="rotate(195)"/><use href="#p1" transform="rotate(210)"/><use href="#p1" transform="rotate(225)"/><use href="#p1" transform="rotate(240)"/><use href="#p1" transform="rotate(255)"/><use href="#p1" transform="rotate(270)"/><use href="#p1" transform="rotate(285)"/><use href="#p1" transform="rotate(300)"/><use href="#p1" transform="rotate(315)"/><use href="#p1" transform="rotate(330)"/><use href="#p1" transform="rotate(345)"/><use href="#p2" transform="rotate(7.5)"/><use href="#p2" transform="rotate(22.5)"/><use href="#p2" transform="rotate(37.5)"/><use href="#p2" transform="rotate(52.5)"/><use href="#p2" transform="rotate(67.5)"/><use href="#p2" transform="rotate(82.5)"/><use href="#p2" transform="rotate(97.5)"/><use href="#p2" transform="rotate(112.5)"/><use href="#p2" transform="rotate(127.5)"/><use href="#p2" transform="rotate(142.5)"/><use href="#p2" transform="rotate(157.5)"/><use href="#p2" transform="rotate(172.5)"/><use href="#p2" transform="rotate(187.5)"/><use href="#p2" transform="rotate(202.5)"/><use href="#p2" transform="rotate(217.5)"/><use href="#p2" transform="rotate(232.5)"/><use href="#p2" transform="rotate(247.5)"/><use href="#p2" transform="rotate(262.5)"/><use href="#p2" transform="rotate(277.5)"/><use href="#p2" transform="rotate(292.5)"/><use href="#p2" transform="rotate(307.5)"/><use href="#p2" transform="rotate(322.5)"/><use href="#p2" transform="rotate(337.5)"/><use href="#p2" transform="rotate(352.5)"/></g>
+<circle r="148" fill="#5a0c22" stroke="#f3c34b" stroke-width="5"/>
+<circle r="139" fill="none" stroke="#ffd77a" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 14.56"/>
+<g class="r2"><use href="#p3" transform="rotate(0)"/><use href="#p3" transform="rotate(30)"/><use href="#p3" transform="rotate(60)"/><use href="#p3" transform="rotate(90)"/><use href="#p3" transform="rotate(120)"/><use href="#p3" transform="rotate(150)"/><use href="#p3" transform="rotate(180)"/><use href="#p3" transform="rotate(210)"/><use href="#p3" transform="rotate(240)"/><use href="#p3" transform="rotate(270)"/><use href="#p3" transform="rotate(300)"/><use href="#p3" transform="rotate(330)"/><use href="#p4" transform="rotate(15)"/><use href="#p4" transform="rotate(45)"/><use href="#p4" transform="rotate(75)"/><use href="#p4" transform="rotate(105)"/><use href="#p4" transform="rotate(135)"/><use href="#p4" transform="rotate(165)"/><use href="#p4" transform="rotate(195)"/><use href="#p4" transform="rotate(225)"/><use href="#p4" transform="rotate(255)"/><use href="#p4" transform="rotate(285)"/><use href="#p4" transform="rotate(315)"/><use href="#p4" transform="rotate(345)"/></g>
+<g class="r3"><circle r="74" fill="#7a1030" stroke="#f3c34b" stroke-width="2.5"/><polygon points="0,-60 9.4,-71.4 15.5,-58 27.6,-66.5 30,-52 43.8,-57.1 42.4,-42.4 57.1,-43.8 52,-30 66.5,-27.6 58,-15.5 71.4,-9.4 60,-0 71.4,9.4 58,15.5 66.5,27.6 52,30 57.1,43.8 42.4,42.4 43.8,57.1 30,52 27.6,66.5 15.5,58 9.4,71.4 0,60 -9.4,71.4 -15.5,58 -27.6,66.5 -30,52 -43.8,57.1 -42.4,42.4 -57.1,43.8 -52,30 -66.5,27.6 -58,15.5 -71.4,9.4 -60,0 -71.4,-9.4 -58,-15.5 -66.5,-27.6 -52,-30 -57.1,-43.8 -42.4,-42.4 -43.8,-57.1 -30,-52 -27.6,-66.5 -15.5,-58 -9.4,-71.4" fill="none" stroke="#f3c34b" stroke-width="2.5" stroke-linejoin="round"/></g>
+<circle r="57" fill="url(#face)" stroke="#c2410c" stroke-width="3"/>
+<circle class="hit" r="30" fill="none" stroke="#e8287a" stroke-width="3"/>
+<circle r="46" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="2 5" opacity=".7"/>
+<text y="5" text-anchor="middle" dominant-baseline="central" font-family="'Rozha One',serif" font-size="68" fill="#b3123f">O</text>
+</svg></div>
+  <div class="lay l2" style="--z:48px" aria-hidden="true">
+   <svg viewBox="0 0 500 700" preserveAspectRatio="none">
+    <defs><pattern id="jl" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="2.2" fill="#f3c34b" opacity=".55"/></pattern></defs>
+    <path fill-rule="evenodd" fill="#c8175a" d="M0,0 H500 V700 H0Z M50,700 L50,320 A39.4,39.4 0 0 1 68.1,259.0 A41.8,41.8 0 0 1 102.6,201.1 A41.2,41.2 0 0 1 143.9,149.2 A37.0,37.0 0 0 1 184.9,105.8 A29.4,29.4 0 0 1 219.3,73.1 A18.9,18.9 0 0 1 242.0,52.9 A6.5,6.5 0 0 1 250.0,46.0 A6.5,6.5 0 0 1 258.0,52.9 A18.9,18.9 0 0 1 280.7,73.1 A29.4,29.4 0 0 1 315.1,105.8 A37.0,37.0 0 0 1 356.1,149.2 A41.2,41.2 0 0 1 397.4,201.1 A41.8,41.8 0 0 1 431.9,259.0 A39.4,39.4 0 0 1 450.0,320.0 L450,700 Z"/>
+    <path fill-rule="evenodd" fill="url(#jl)" d="M0,0 H500 V700 H0Z M50,700 L50,320 A39.4,39.4 0 0 1 68.1,259.0 A41.8,41.8 0 0 1 102.6,201.1 A41.2,41.2 0 0 1 143.9,149.2 A37.0,37.0 0 0 1 184.9,105.8 A29.4,29.4 0 0 1 219.3,73.1 A18.9,18.9 0 0 1 242.0,52.9 A6.5,6.5 0 0 1 250.0,46.0 A6.5,6.5 0 0 1 258.0,52.9 A18.9,18.9 0 0 1 280.7,73.1 A29.4,29.4 0 0 1 315.1,105.8 A37.0,37.0 0 0 1 356.1,149.2 A41.2,41.2 0 0 1 397.4,201.1 A41.8,41.8 0 0 1 431.9,259.0 A39.4,39.4 0 0 1 450.0,320.0 L450,700 Z"/>
+    <path fill="none" stroke="#f3c34b" stroke-width="7" d="M50,700 L50,320 A39.4,39.4 0 0 1 68.1,259.0 A41.8,41.8 0 0 1 102.6,201.1 A41.2,41.2 0 0 1 143.9,149.2 A37.0,37.0 0 0 1 184.9,105.8 A29.4,29.4 0 0 1 219.3,73.1 A18.9,18.9 0 0 1 242.0,52.9 A6.5,6.5 0 0 1 250.0,46.0 A6.5,6.5 0 0 1 258.0,52.9 A18.9,18.9 0 0 1 280.7,73.1 A29.4,29.4 0 0 1 315.1,105.8 A37.0,37.0 0 0 1 356.1,149.2 A41.2,41.2 0 0 1 397.4,201.1 A41.8,41.8 0 0 1 431.9,259.0 A39.4,39.4 0 0 1 450.0,320.0 L450,700 Z"/>
+    <path fill="none" stroke="#fff6e4" stroke-width="2" stroke-dasharray="2 6" d="M50,700 L50,320 A39.4,39.4 0 0 1 68.1,259.0 A41.8,41.8 0 0 1 102.6,201.1 A41.2,41.2 0 0 1 143.9,149.2 A37.0,37.0 0 0 1 184.9,105.8 A29.4,29.4 0 0 1 219.3,73.1 A18.9,18.9 0 0 1 242.0,52.9 A6.5,6.5 0 0 1 250.0,46.0 A6.5,6.5 0 0 1 258.0,52.9 A18.9,18.9 0 0 1 280.7,73.1 A29.4,29.4 0 0 1 315.1,105.8 A37.0,37.0 0 0 1 356.1,149.2 A41.2,41.2 0 0 1 397.4,201.1 A41.8,41.8 0 0 1 431.9,259.0 A39.4,39.4 0 0 1 450.0,320.0 L450,700 Z" transform="translate(0,0)"/>
+    <path fill="none" stroke="#f3c34b" stroke-width="3" d="M14,14 H486 V686 H14Z" rx="8"/>
+   </svg>
+  </div>
+  <div class="lay l3" style="--z:72px">
+   <svg viewBox="0 0 500 700" aria-hidden="true">
+    <path class="sw" stroke="#ff9d1c" d="M70,150 Q160,236 250,150 Q340,236 430,150"/>
+    <path class="sw" stroke="#ffd25a" stroke-dashoffset="5.5" d="M70,150 Q160,236 250,150 Q340,236 430,150"/>
+        <g class="bell"><path d="M70,150 V210" stroke="#ffd25a" stroke-width="7" stroke-dasharray="0 9" stroke-linecap="round"/><path d="M61,224 Q70,206 79,224Z" fill="#f3c34b" stroke="#a3123a" stroke-width="1.5"/></g>
+    <g class="bell"><path d="M430,150 V210" stroke="#ffd25a" stroke-width="7" stroke-dasharray="0 9" stroke-linecap="round"/><path d="M421,224 Q430,206 439,224Z" fill="#f3c34b" stroke="#a3123a" stroke-width="1.5"/></g>
+   </svg>
+   <div class="ttl">
+    <p class="dev" lang="hi">बैंड · बाजा · बारात</p>
+    <h1 aria-label="Odyssey"><span style="--i:0"><i>O</i></span><span style="--i:1"><i>d</i></span><span style="--i:2"><i>y</i></span><span style="--i:3"><i>s</i></span><span style="--i:4"><i>s</i></span><span style="--i:5"><i>e</i></span><span style="--i:6"><i>y</i></span></h1>
+    <p class="sub">The cultural fest of IIIT Delhi</p>
+   </div>
+  </div>
+  <div class="lay l4" style="--z:96px" aria-hidden="true">
+   <div class="grd"></div>
+   <div class="march"><svg viewBox="-30 -258 1180 266">
+  <defs>
+   <radialGradient id="halo"><stop offset="0" stop-color="#ffd25a" stop-opacity=".95"/><stop offset="1" stop-color="#ff9d1c" stop-opacity="0"/></radialGradient>
+   <g id="bd"><path d="M-12,-116 Q0,-121 12,-116 L17,-52 L-17,-52Z"/><path d="M-10,-52 L-7,0 L-1,0 L-1,-52Z M1,-52 L5,0 L11,0 L10,-52Z"/><circle cy="-128" r="10"/></g>
+   <path id="safa" d="M-11,-130 Q-2,-147 12,-134 L12,-128 L-11,-127Z M-10,-130 Q-22,-118 -17,-98 L-13,-99 Q-15,-116 -6,-127Z"/>
+   <g id="band"><path d="M-12,-116 Q0,-121 12,-116 L15,-70 L-15,-70Z" fill="#c8173f"/><path d="M-11,-114 L12,-74" stroke="#f3c34b" stroke-width="2"/><path d="M-11,-134 L11,-134 L9,-146 L-9,-146Z" fill="#f3c34b"/><path d="M0,-146 Q4,-156 0,-162" stroke="#e8287a" stroke-width="3" fill="none"/></g>
+   <g id="dhol"><path d="M-16,-98 L28,-98 Q33,-81 28,-64 L-16,-64 Q-21,-81 -16,-98Z" fill="#e2550f"/><path d="M-12,-96 L-6,-66 L0,-96 L6,-66 L12,-96 L18,-66 L24,-96" stroke="#f3c34b" stroke-width="1.6" fill="none"/><ellipse cx="-16" cy="-81" rx="5" ry="17" fill="#f6e7c8" stroke="#5a0c22" stroke-width="1.5"/><ellipse cx="28" cy="-81" rx="5" ry="17" fill="#f6e7c8" stroke="#5a0c22" stroke-width="1.5"/></g>
+   <g id="jhaad"><path d="M-14,-147 L14,-147 L10,-154 L-10,-154Z" fill="#e0a21c"/><path d="M0,-154 V-222 M0,-176 Q-28,-180 -30,-196 M0,-176 Q28,-180 30,-196 M0,-194 Q-15,-198 -17,-212 M0,-194 Q15,-198 17,-212" stroke="#b8860b" stroke-width="2.5" fill="none"/>
+    <circle class="hl" cx="-30" cy="-198" r="15" fill="url(#halo)"/><circle class="hl" cx="30" cy="-198" r="15" fill="url(#halo)"/><circle class="hl" cx="0" cy="-226" r="16" fill="url(#halo)"/>
+    <g fill="#ffcf3f" stroke="#b8860b" stroke-width="1.2"><circle cx="-30" cy="-198" r="5"/><circle cx="30" cy="-198" r="5"/><circle cx="-17" cy="-214" r="4.5"/><circle cx="17" cy="-214" r="4.5"/><circle cx="0" cy="-226" r="5.5"/></g></g>
+  </defs>
+  <g transform="translate(40,0)"><ellipse cy="2" rx="34" ry="5" fill="#ffb21c" opacity=".18"/><g class="f"><use href="#bd"/><use href="#safa" fill="#e8287a"/><path d="M-11,-112 Q-22,-132 -9,-150 M11,-112 Q22,-132 9,-150" class="arm"/><use href="#jhaad"/></g></g><g transform="translate(190,0)"><ellipse cy="2" rx="80" ry="6" fill="#000" opacity=".25"/>
+<g transform="translate(-34,0)"><g class="f b"><use href="#bd"/><use href="#safa" fill="#ff9d1c"/><path d="M11,-112 L24,-140 L26,-160" class="arm"/><path d="M26,-150 L30,-226" stroke="#c99a2e" stroke-width="3"/><path d="M-10,-206 Q30,-250 70,-206Z" fill="#e8287a"/><path d="M-10,-206 L70,-206" stroke="#f3c34b" stroke-width="5" stroke-dasharray="0 7" stroke-linecap="round"/><circle cx="30" cy="-234" r="3.5" fill="#f3c34b"/></g></g>
+<g class="h" stroke="#5a0c22" stroke-width="2" stroke-linejoin="round"><path d="M-54,-92 Q-76,-78 -70,-36 Q-64,-60 -50,-80Z" fill="#efe2c8"/>
+<rect x="-44" y="-72" width="8" height="72" rx="3" fill="#efe2c8"/><rect x="34" y="-72" width="8" height="72" rx="3" fill="#efe2c8"/>
+<rect x="-32" y="-72" width="8" height="72" rx="3" fill="#fffdf7"/><rect x="44" y="-74" width="8" height="74" rx="3" fill="#fffdf7"/>
+<ellipse cy="-84" rx="57" ry="26" fill="#fffdf7"/>
+<path d="M28,-98 Q46,-132 60,-148 L77,-141 Q68,-112 52,-74Z" fill="#fffdf7"/>
+<path d="M58,-146 L63,-162 L68,-150 L72,-160 L76,-146 Q90,-130 100,-114 Q101,-105 91,-105 Q80,-111 68,-124Z" fill="#fffdf7"/>
+<circle cx="80" cy="-136" r="2.2" fill="#2a0710"/>
+<path d="M66,-158 Q62,-178 74,-186 Q70,-170 72,-154Z" fill="#f3c34b"/>
+<path d="M64,-142 L94,-110 M70,-128 L28,-122" stroke="#f3c34b" stroke-width="1.6" fill="none"/>
+<path d="M44,-132 Q56,-106 72,-126" stroke="#ff9d1c" stroke-width="5" stroke-dasharray="0 7" stroke-linecap="round" fill="none"/>
+<path d="M-40,-108 Q0,-114 34,-108 L38,-66 Q0,-60 -44,-66Z" fill="#e8287a"/>
+<path d="M-30,-100 Q0,-104 26,-100 L28,-76 Q0,-72 -32,-76Z" fill="none" stroke="#f3c34b" stroke-width="1.5"/>
+<path d="M-44,-66 Q0,-60 38,-66" stroke="#f3c34b" stroke-width="4" stroke-dasharray="0 7" stroke-linecap="round" fill="none"/>
+<path d="M0,-110 L8,-78 L14,-78 L8,-110Z" fill="#e9d9b8"/>
+<path d="M-12,-152 Q-1,-156 10,-152 L13,-106 L-15,-106Z" fill="#f3c34b"/>
+<path d="M-11,-150 L-15,-110 L-9,-110 L-5,-148Z" fill="#e8287a"/>
+<path d="M8,-140 L24,-124 L40,-124" stroke="#f3c34b" stroke-width="5" stroke-linecap="round" fill="none"/>
+<circle cx="-1" cy="-163" r="9" fill="#7a4228"/>
+<path d="M-11,-166 Q-1,-183 12,-168 L12,-161 L-11,-160Z" fill="#e8287a"/>
+<path d="M6,-175 Q12,-188 8,-194 Q3,-185 3,-175Z" fill="#f3c34b"/>
+<path d="M-7,-161 L-7,-148 M-3,-161 L-3,-146 M1,-161 L1,-146 M5,-161 L5,-148 M9,-161 L9,-150" stroke="#fff4c2" stroke-width="1.6" stroke-dasharray="2 2"/>
+</g></g><g transform="translate(310,0)"><ellipse cy="2" rx="34" ry="5" fill="#ffb21c" opacity=".18"/><g class="f b"><use href="#bd"/><use href="#safa" fill="#e8287a"/><path d="M-11,-112 Q-22,-132 -9,-150 M11,-112 Q22,-132 9,-150" class="arm"/><use href="#jhaad"/></g></g><g transform="translate(380,0)"><g class="j"><g transform="translate(0,-78)"><g class="sk"><path d="M-9,0 L-32,76 Q0,84 32,76 L9,0Z" fill="#e8287a"/><path d="M-20,40 Q0,46 20,40" stroke="#ff9d1c" stroke-width="3" fill="none"/><path d="M-32,76 Q0,84 32,76" stroke="#f3c34b" stroke-width="3" fill="none"/></g></g><path d="M-10,-116 Q0,-120 10,-116 L9,-76 L-9,-76Z" class="s"/><circle cy="-128" r="9" class="s"/><circle cx="-8" cy="-133" r="5" class="s"/><path d="M-10,-131 Q-26,-110 -20,-66 L-14,-68 Q-18,-104 -6,-124Z" fill="#ff9d1c"/><path d="M-9,-112 L-24,-128 L-14,-148 M9,-112 L22,-96 L32,-104" class="arm" stroke-width="5"/></g></g><g transform="translate(450,0)"><g class="j b"><use href="#bd"/><use href="#safa" fill="#f3c34b"/><path d="M-11,-112 L-26,-134 L-22,-158 M11,-112 L26,-134 L22,-158" class="arm"/><circle cx="22" cy="-161" r="4" fill="#ff6fa8"/></g></g><g transform="translate(520,0)"><g class="j"><g transform="translate(0,-78)"><g class="sk"><path d="M-9,0 L-32,76 Q0,84 32,76 L9,0Z" fill="#e8287a"/><path d="M-20,40 Q0,46 20,40" stroke="#ff9d1c" stroke-width="3" fill="none"/><path d="M-32,76 Q0,84 32,76" stroke="#f3c34b" stroke-width="3" fill="none"/></g></g><path d="M-10,-116 Q0,-120 10,-116 L9,-76 L-9,-76Z" class="s"/><circle cy="-128" r="9" class="s"/><circle cx="-8" cy="-133" r="5" class="s"/><path d="M-10,-131 Q-26,-110 -20,-66 L-14,-68 Q-18,-104 -6,-124Z" fill="#ff9d1c"/><path d="M-9,-112 L-24,-128 L-14,-148 M9,-112 L22,-96 L32,-104" class="arm" stroke-width="5"/></g></g><g transform="translate(590,0)"><ellipse cy="2" rx="34" ry="5" fill="#ffb21c" opacity=".18"/><g class="f b"><use href="#bd"/><use href="#safa" fill="#e8287a"/><path d="M-11,-112 Q-22,-132 -9,-150 M11,-112 Q22,-132 9,-150" class="arm"/><use href="#jhaad"/></g></g><g transform="translate(670,0)"><g class="f"><use href="#bd"/><use href="#safa" fill="#ff9d1c"/><path d="M-11,-115 L16,-86" stroke="#e9c46a" stroke-width="2"/><use href="#dhol"/><path d="M-10,-112 L-24,-98 L-21,-84" class="arm"/><g transform="translate(10,-112)"><g class="stk"><path d="M0,0 L16,-12 L24,4" class="arm"/><path d="M24,4 L23,28" stroke="#e9c46a" stroke-width="3" stroke-linecap="round"/></g></g></g></g><g transform="translate(740,0)"><g class="f b"><use href="#bd"/><use href="#band"/><g transform="translate(10,-125)"><g class="tr"><path d="M0,-2 L30,-1 L44,-11 L44,11 L30,3 L0,2Z" fill="#f3c34b"/><path d="M14,0 L24,0" stroke="#a8741a" stroke-width="2"/></g></g><path d="M9,-112 L24,-108 L30,-123" class="arm"/></g></g><g transform="translate(810,0)"><g class="f"><use href="#bd"/><use href="#band"/><g transform="translate(10,-125)"><g class="tr"><path d="M0,-2 L30,-1 L44,-11 L44,11 L30,3 L0,2Z" fill="#f3c34b"/><path d="M14,0 L24,0" stroke="#a8741a" stroke-width="2"/></g></g><path d="M9,-112 L24,-108 L30,-123" class="arm"/></g></g><g transform="translate(880,0)"><g class="f b"><use href="#bd"/><use href="#safa" fill="#ff9d1c"/><path d="M-11,-115 L16,-86" stroke="#e9c46a" stroke-width="2"/><use href="#dhol"/><path d="M-10,-112 L-24,-98 L-21,-84" class="arm"/><g transform="translate(10,-112)"><g class="stk"><path d="M0,0 L16,-12 L24,4" class="arm"/><path d="M24,4 L23,28" stroke="#e9c46a" stroke-width="3" stroke-linecap="round"/></g></g></g></g><g transform="translate(960,0)"><ellipse cy="2" rx="34" ry="5" fill="#ffb21c" opacity=".18"/><g class="f"><use href="#bd"/><use href="#safa" fill="#e8287a"/><path d="M-11,-112 Q-22,-132 -9,-150 M11,-112 Q22,-132 9,-150" class="arm"/><use href="#jhaad"/></g></g><g transform="translate(1030,0)"><g class="j b"><use href="#bd"/><use href="#safa" fill="#f3c34b"/><path d="M-11,-112 L-26,-134 L-22,-158 M11,-112 L26,-134 L22,-158" class="arm"/><circle cx="22" cy="-161" r="4" fill="#ff6fa8"/></g></g><g transform="translate(1110,0)"><ellipse cy="2" rx="34" ry="5" fill="#ffb21c" opacity=".18"/><g class="f"><use href="#bd"/><use href="#safa" fill="#e8287a"/><path d="M-11,-112 Q-22,-132 -9,-150 M11,-112 Q22,-132 9,-150" class="arm"/><use href="#jhaad"/></g></g>
+   </svg></div>
+  </div>
+  <div class="door l" aria-hidden="true">
+   <div class="face fr"><p class="wide inv" lang="hi">सादर आमंत्रित</p><div class="wide med"><b>O</b></div><p class="wide ft">Odyssey · IIIT Delhi</p></div>
+   <div class="face bk"><p lang="hi">बैंड<br>बाजा<small>Band baaja</small></p></div>
+  </div>
+  <div class="door r" aria-hidden="true">
+   <div class="face fr"><p class="wide inv" lang="hi">सादर आमंत्रित</p><div class="wide med"><b>O</b></div><p class="wide ft">Odyssey · IIIT Delhi</p></div>
+   <div class="face bk"><p lang="hi">बारात<small>Baraat</small></p></div>
+  </div>
+ </div>
+</div>
+<div class="pt" aria-hidden="true"><i style="left:43%;--dx:-42px;animation-duration:15s;animation-delay:-1s;background:#ff9d1c"></i><i style="left:70%;--dx:-56px;animation-duration:14s;animation-delay:-1s;background:#ffc93a"></i><i style="left:6%;--dx:-58px;animation-duration:15s;animation-delay:-13s;background:#ff9d1c"></i><i style="left:32%;--dx:-57px;animation-duration:15s;animation-delay:-1s;background:#ff9d1c"></i><i style="left:30%;--dx:80px;animation-duration:9s;animation-delay:-12s;background:#ff9d1c"></i><i style="left:30%;--dx:-69px;animation-duration:11s;animation-delay:-9s;background:#ff6fa8"></i><i style="left:20%;--dx:58px;animation-duration:10s;animation-delay:-9s;background:#ffc93a"></i><i style="left:15%;--dx:68px;animation-duration:12s;animation-delay:-11s;background:#ff9d1c"></i><i style="left:72%;--dx:-64px;animation-duration:9s;animation-delay:-6s;background:#ff6fa8"></i><i style="left:89%;--dx:56px;animation-duration:15s;animation-delay:-10s;background:#ff6fa8"></i><i style="left:76%;--dx:36px;animation-duration:14s;animation-delay:-9s;background:#ffc93a"></i><i style="left:25%;--dx:-18px;animation-duration:10s;animation-delay:-9s;background:#ff6fa8"></i><i style="left:45%;--dx:34px;animation-duration:13s;animation-delay:-2s;background:#ff9d1c"></i><i style="left:67%;--dx:27px;animation-duration:11s;animation-delay:-10s;background:#ffc93a"></i></div>
+
+<style>
+.foot{position:absolute;left:0;right:0;bottom:max(18px,3svh);z-index:5;display:grid;place-items:center}
+.foot>*{grid-area:1/1}
+.cue{margin:0;display:none;align-items:center;gap:10px;font:400 clamp(18px,2.4vw,22px)/1.2 'Rozha One',serif;color:#7d0d2c}
+.cue b{width:12px;height:12px;border:solid #7d0d2c;border-width:0 3px 3px 0;rotate:45deg;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 5px}}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:#c8175a;color:#fff;font:600 16px Hind,sans-serif;border:2px solid #7d0d2c;cursor:pointer;user-select:none;box-shadow:0 5px 0 #7d0d2c}
+.btn:hover{background:#dc2a6e}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #7d0d2c}
+.btn:has(input:focus-visible){outline:3px solid #7d0d2c;outline-offset:4px}
+.btn input{position:absolute;opacity:0;width:1px;height:1px}
+.btn i{width:12px;height:12px;border-radius:50%;background:#ffe2a6}
+.btn:has(input:checked) i{background:var(--gold);animation:thump var(--beat) infinite}
+.btn .on,.btn:has(input:checked) .off{display:none}
+.btn:has(input:checked) .on{display:inline}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+ .hero{height:380svh}
+ .pin{position:sticky;top:0}
+ .cue{display:flex}
+ .card,.door,.lay,.cue,.btn,h1 span,.dev,.sub{animation-fill-mode:both;animation-timing-function:linear;animation-timeline:--hero}
+ .card{animation-name:tilt;animation-range:contain 0% contain 100%}
+ .door.l{animation-name:openL;animation-range:contain 16% contain 48%;animation-timing-function:cubic-bezier(.5,0,.3,1)}
+ .door.r{animation-name:openR;animation-range:contain 18% contain 50%;animation-timing-function:cubic-bezier(.5,0,.3,1)}
+ .lay{animation-name:pop;animation-range:contain 36% contain 72%;animation-timing-function:cubic-bezier(.3,1.4,.5,1)}
+ .l0{animation:none}
+ .dev{animation-name:up;animation-range:contain 56% contain 64%}
+ h1 span{animation-name:drop;animation-range:contain calc(58% + var(--i)*2.6%) contain calc(68% + var(--i)*2.6%);animation-timing-function:cubic-bezier(.3,1.6,.5,1)}
+ .sub{animation-name:up;animation-range:contain 76% contain 84%}
+ .cue{animation-name:out;animation-range:contain 0% contain 8%}
+ .btn{animation-name:up;animation-range:contain 84% contain 94%}
+}}
+@keyframes tilt{0%{transform:translateY(16%) rotateX(38deg) rotateZ(-6deg) scale(.74)}22%{transform:rotateX(4deg) rotateY(9deg) scale(.94)}100%{transform:rotateX(5deg) rotateY(-9deg)}}
+@keyframes openL{from{transform:translateZ(5px) rotateY(0)}}
+@keyframes openR{from{transform:translateZ(5px) rotateY(0)}}
+@keyframes pop{from{transform:translateZ(calc(var(--z)*.01))}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+@keyframes drop{from{opacity:0;transform:translateY(.5em) scale(.5)}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+</style>
+<div class="foot">
+ <p class="cue"><span>Scroll to open the invite</span><b aria-hidden="true"></b></p>
+ <label class="btn" for="naach"><input type="checkbox" id="naach"><i></i><span class="off">Start the band</span><span class="on">Band baj raha hai!</span></label>
+</div>
+</div>
+</section>
+
+</body>
+</html>

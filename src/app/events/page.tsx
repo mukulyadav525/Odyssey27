@@ -1,3 +1,4 @@
+import { HiddenShoe } from "@/components/pages/ShoeGame";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Arch, Page, PageHead } from "@/components/Page";
@@ -17,6 +18,7 @@ export default function Events() {
           <Link className="btn btn-line" href="/schedule">By day</Link>
         </div>
       </PageHead>
+      <HiddenShoe />
       <div className="wrap event-grid">
         {categories.map((category, i) => (
           <Reveal key={category.slug} delay={(i % 4) * 60}>

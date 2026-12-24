@@ -1,42 +1,66 @@
 "use client";
 
+import { animate, stagger, utils } from "animejs";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect } from "react";
 import { categories } from "@/content/functions";
-import { useScrollProgress } from "@/lib/hooks";
+import { wedding } from "@/content/fest";
+import { prefersStill, useScrollProgress } from "@/lib/hooks";
 import { Heading } from "../Heading";
-import { Word } from "../Word";
 
-/** Seven windows in a row. On a laptop, scrolling down walks past them; on a phone they swipe. */
 export function EventsWalk() {
-  const track = useRef<HTMLDivElement>(null);
-  const section = useScrollProgress<HTMLElement>((progress) => {
-    const row = track.current;
-    if (!row || innerWidth <= 860) return;
-    const travel = Math.max(0, row.scrollWidth - innerWidth);
-    row.style.transform = `translate3d(${-progress * travel}px, 0, 0)`;
-    row.style.setProperty("--slide", `${(progress - 0.5) * -7}%`);
+  const section = useScrollProgress<HTMLElement>((progress, element) => {
+    const track = element.querySelector<HTMLDivElement>(".walk-track");
+    if (!track) return;
+    const hiddenWidth = track.scrollWidth - track.clientWidth;
+    element.style.height = `calc(100svh + ${hiddenWidth}px)`;
+    track.scrollLeft = progress * hiddenWidth;
+    element.style.setProperty("--walk-progress", String(progress));
   });
+
+  useEffect(() => {
+    const walk = section.current;
+    if (!walk || prefersStill()) return;
+    const eventWindows = walk.querySelectorAll(".window");
+    utils.set(walk.querySelectorAll(".window-arch"), { opacity: 0, translateY: 90, scale: 0.9 });
+    utils.set(walk.querySelectorAll(".window-text > *"), { opacity: 0, translateY: 28 });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.filter((entry) => entry.isIntersecting).forEach(({ target }, order) => {
+          const delay = order * 130;
+          animate(target.querySelectorAll(".window-arch"), { opacity: 1, translateY: 0, scale: 1, duration: 1100, delay, ease: "outExpo" });
+          animate(target.querySelectorAll(".window-text > *"), { opacity: 1, translateY: 0, duration: 800, delay: stagger(120, { start: delay + 300 }), ease: "outBack" });
+          observer.unobserve(target);
+        });
+      },
+      { threshold: 0.25 },
+    );
+    eventWindows.forEach((eventWindow) => observer.observe(eventWindow));
+    return () => observer.disconnect();
+  }, [section]);
 
   return (
     <section ref={section} className="walk">
       <div className="walk-stage">
-        <div ref={track} className="walk-track">
-          <div className="walk-intro">
-            <Heading text="events" />
-            <p>Seven windows. Over 50 reasons to skip class.</p>
-            <Link className="btn btn-cream" href="/events">See all events</Link>
+        <div className="wrap walk-intro">
+          <Heading text="events" />
+          <Link className="btn btn-cream" href="/schedule">{wedding.schedule}</Link>
+        </div>
+        <div className="walk-horizon">
+          <div className="walk-track">
+            {categories.map((category) => (
+              <Link key={category.slug} href={`/events/${category.slug}`} className="window">
+                <div className="window-arch">
+                  <img className="window-picture" src={category.picture} alt="" loading="lazy" />
+                  <img src="/img/arch-dusk.webp" alt="" loading="lazy" />
+                </div>
+                <div className="window-text">
+                  <h3>{category.name}</h3>
+                  <p>{category.line}</p>
+                </div>
+              </Link>
+            ))}
           </div>
-          {categories.map((category) => (
-            <Link key={category.slug} href={`/events/${category.slug}`} className="window">
-              <div className="window-view"><img src={category.picture} alt="" loading="lazy" /></div>
-              <img className="window-frame" src="/img/arch.webp" alt="" loading="lazy" />
-              <div className="window-text">
-                <h3><Word text={category.word} still /></h3>
-                <p>{category.line}</p>
-              </div>
-            </Link>
-          ))}
         </div>
       </div>
     </section>

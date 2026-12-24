@@ -78,7 +78,7 @@ export const rooms: Room[] = [
   },
   {
     name: "Play along",
-    line: "Games, photos and bragging rights.",
+    line: "Find the shoes or leave a wish.",
     wall: "#f0a93b", side: "#2a1650", sideInk: "#fbe8cf", floor: "#5d1004",
     picture: "/img/juti.svg",
     pages: [
@@ -92,9 +92,9 @@ export const rooms: Room[] = [
   },
   {
     name: "The family",
-    line: "The people paying for and planning it.",
+    line: "Meet the organisers and sponsors.",
     wall: "#a6133a", side: "#fbe8cf", sideInk: "#5d1004", floor: "#fbe8cf",
-    picture: "/img/emblem.webp",
+    picture: "/img/odyssey-logo.webp",
     pages: [
       { name: "Organising Team", href: "/team" },
       { name: "Campus Ambassador", href: "/campus-ambassador" },
@@ -108,7 +108,7 @@ export const rooms: Room[] = [
     name: "Help",
     line: "Rules, answers and numbers to call.",
     wall: "#2a1650", side: "#f0a93b", sideInk: "#5d1004", floor: "#5d1004",
-    picture: "/img/elephant.webp",
+    picture: "/img/umbrella.webp",
     pages: [
       { name: "Contact Us", href: "/contact" },
       { name: "FAQs", href: "/faqs" },

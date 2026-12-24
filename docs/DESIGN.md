@@ -29,7 +29,7 @@ Reference shots of the approved look are in [`docs/reference`](reference):
 
 Odyssey'27 is the biggest wedding of the season. The campus is the venue, and everyone who comes is family. Every page is part of that wedding: passes are invitations, donations are shagun, the treasure hunt is the stolen juti, the team is the family.
 
-The site runs from sunset to night. Home opens in orange light and ends in deep purple, and the inner pages sit at different points of the same evening.
+Home opens in morning light. The welcome fills a viewport, with sandstone-tinted rooftops behind its textured paper. The peacock and the ornamental elephant face flank the welcome. About carries that paper into the next section with a stronger grain and printed lace at the edges. The painted sunset frames Events. Past Editions places archive photos in two full-width, overlapping film strips beside a brass camera illustration. Wine-coloured brocade flows into a warm dusk sky behind the directory.
 
 The audience is 18 to 25. The aim is a fest site that stands beside the best college fests in the country: confident and fun, never a template and never childish.
 
@@ -74,7 +74,7 @@ A new page takes one of these three. Don't add a fourth.
 
 | Voice | What it is | Where |
 | --- | --- | --- |
-| Odyssey lettering | The team's Devanagari-style letters, drawn as outlines by `<Word>` and `<Heading>` | Page titles, section titles, menu |
+| Odyssey lettering | The team's Devanagari-style letters, drawn as outlines by `<Word>` and `<Heading>` | Page titles and section titles |
 | DM Sans | Self-hosted | Everything you read: text, buttons, forms, names, numbers |
 | Caveat | Self-hosted, handwriting | Only where someone "wrote" it, such as guestbook notes |
 | The Band Baaja Odyssey wordmark | `<Wordmark>` | Home opening, menu, footer. Don't retype it in another font |
@@ -89,7 +89,7 @@ A new page takes one of these three. Don't add a fourth.
 - **1rem is 16px on a 1920px-wide window and shrinks with the window** (`html { font-size: clamp(11.5px, .8333vw, 21px) }`), so a laptop keeps the proportions of the design. Size things in `rem`, never `px`, apart from hairlines.
 - `.wrap` sets the page width and `--gutter` the side space. `.section` sets the space between sections.
 - Laptop first. Check 1280×720, 1440×810 and 2560×1440.
-- Below 860px everything becomes one column and the menu links live in the pop-up card. Check 390×844 too. No page may scroll sideways.
+- Below 860px, layouts use one column and the Menu button opens the pop-up card. On wider screens, the footer provides access to the card. Set navigation links in DM Sans at weight 580. Use sand for hover and the current page. Keep the drawn Odyssey lettering for the welcome line. Keep the wordmark alone in the header. Check 390×844 too. No page may scroll sideways.
 - Lay a page out around what it holds. The schedule is a list by time, the team is a wall of portraits, travel is a route. Don't turn every page into the same grid of cards.
 
 ## Pieces to reuse
@@ -144,3 +144,7 @@ All of it is in `public/img`: rooftops, sky, mandala, rosettes, arch, elephants,
 - [ ] Follows [MOTION.md](MOTION.md), and works with reduced motion on
 - [ ] No invented facts, and nothing private (see [DECISIONS.md](DECISIONS.md))
 - [ ] `npm run typecheck` and `npm run build` pass
+
+## Landing page
+
+Clouds part over the wordmark and a warm sunrise behind the rooftops. The pass invitation opens from the date line. The pass opens sideways like a book, with a gold mandap and wordmark beside the paper page. Keep the peacocks clear of the date, venue and pass link. The countdown uses three compact brocade pennants with gold loops on a wedding toran. Each ends in the same tassel as the navigation cord. A tassel hangs from each side of the navigation on a gold mount and stitched cord. About leads into the potli. The Joote Churana title uses a serif and the hidden-shoe hunt is unassisted. Guests can browse events, the photo album and the six-room invitation in order. Give each spread one main illustration. Use paper texture and the central crease for depth. Keep the paper clear around links.

@@ -1,68 +1,61 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type CSSProperties } from "react";
-import { pastArtists, pastPhotos } from "@/content/fest";
-import { prefersStill } from "@/lib/hooks";
+import { useState } from "react";
+import { pastPhotos, wedding } from "@/content/fest";
 import { Heading } from "../Heading";
-import { Reveal } from "../Reveal";
 
-const rows = [pastArtists.slice(0, 4), pastArtists.slice(4, 8), pastArtists.slice(8)];
+const filmFrames = [...pastPhotos, ...pastPhotos, ...pastPhotos];
+const reversedFrames = [...filmFrames].reverse();
 
-/** Past editions: the names slide sideways as the page scrolls. */
-export function PastNames() {
-  const section = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const element = section.current;
-    if (!element || prefersStill()) return;
-    const lines = [...element.querySelectorAll<HTMLElement>(".names-row")];
-    let frame = 0;
-    const move = () => {
-      frame = 0;
-      const box = element.getBoundingClientRect();
-      if (box.bottom < -200 || box.top > innerHeight + 200) return;
-      const passed = (innerHeight - box.top) / (innerHeight + box.height);
-      lines.forEach((line, i) => {
-        const spare = Math.max(line.scrollWidth - innerWidth, innerWidth * 0.12);
-        const share = i % 2 ? 1 - passed : passed;
-        line.style.transform = `translate3d(${-share * spare}px, 0, 0)`;
-      });
-    };
-    const queue = () => { if (!frame) frame = requestAnimationFrame(move); };
-    move();
-    addEventListener("scroll", queue, { passive: true });
-    addEventListener("resize", queue);
-    return () => {
-      cancelAnimationFrame(frame);
-      removeEventListener("scroll", queue);
-      removeEventListener("resize", queue);
-    };
-  }, []);
+function FilmStrip({ reverse = false }: { reverse?: boolean }) {
+  const photos = reverse ? reversedFrames : filmFrames;
 
   return (
-    <section ref={section} className="h-past">
-      <img className="umbrella umbrella-left" src="/img/umbrella.webp" alt="" />
-      <img className="umbrella" src="/img/umbrella.webp" alt="" />
-      <div className="wrap h-past-head">
-        <Heading text="past editions" />
-        <p>They have all been on our stage.</p>
-      </div>
-      <div className="names">
-        {rows.map((row, i) => (
-          <p key={i} className="names-row">{row.map((name) => <span key={name}>{name}</span>)}</p>
+    <div className="past-strip" data-direction={reverse ? "reverse" : undefined}>
+      <div className="past-filmstrip">
+        {[0, 1].map(copy => (
+          <div key={copy} className="past-filmset" aria-hidden={copy === 1 || reverse ? true : undefined}>
+            {photos.map((photo, index) => (
+              <img
+                key={index}
+                src={photo.src}
+                alt={!reverse && copy === 0 && index < pastPhotos.length ? photo.alt : ""}
+                loading="lazy"
+              />
+            ))}
+          </div>
         ))}
       </div>
-      <div className="wrap h-past-foot">
-        <div className="h-photos">
-          {pastPhotos.map((photo, i) => (
-            <Reveal key={photo.src} delay={i * 70} style={{ "--n": i } as CSSProperties}><div className="stamp"><img src={photo.src} alt={photo.alt} loading="lazy" /></div></Reveal>
-          ))}
+    </div>
+  );
+}
+
+export function PastNames() {
+  const [paused, setPaused] = useState(false);
+
+  return (
+    <section className="h-past">
+      <div className="wrap"><Heading text="past editions" /></div>
+      <div className="h-photos" data-paused={paused || undefined}>
+        <div className="past-marquee">
+          <FilmStrip />
+          <FilmStrip reverse />
         </div>
-        <Reveal className="stack">
-          <p className="big">More than 40,000 people walked in for Odyssey 2024.</p>
-          <Link className="btn btn-cream" href="/past-editions">See who came</Link>
-        </Reveal>
+        <img className="past-camera" src="/img/vintage-camera.svg" alt="" width="300" height="224" loading="lazy" />
+      </div>
+      <div className="past-controls wrap">
+        <Link className="btn btn-cream" href="/past-editions">{wedding.archive}</Link>
+        <button
+          className="past-playback"
+          type="button"
+          aria-label={paused ? wedding.playFilm : wedding.pauseFilm}
+          onClick={() => setPaused(value => !value)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            {paused ? <path d="m8 4 12 8-12 8z" /> : <path d="M7 5h3v14H7zm7 0h3v14h-3z" />}
+          </svg>
+        </button>
       </div>
     </section>
   );

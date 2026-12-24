@@ -1,0 +1,174 @@
+.root {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block;
+  vertical-align: middle;
+  width: 300px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 24px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root:focus {
+  outline: none;
+}
+
+.root:focus-visible {
+  outline: 2px solid #d2467a;
+  outline-offset: 6px;
+}
+
+.onDark:focus-visible {
+  outline-color: #f6e4c8;
+}
+
+.art {
+  position: relative;
+  display: block;
+  transform-origin: 50% 70%;
+  transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1), filter 0.3s ease;
+}
+
+@media (hover: hover) {
+  .root:hover .art {
+    transform: scale(1.05);
+    filter: drop-shadow(0 6px 12px rgba(52, 22, 42, 0.18));
+  }
+  .onDark:hover .art {
+    filter: drop-shadow(0 0 14px rgba(246, 228, 200, 0.22));
+  }
+  /* the shoes get nervous when someone hovers near them... */
+  .root:hover .nervous {
+    animation: nervous 0.42s ease-in-out infinite;
+  }
+  .root:hover .nervousLate {
+    animation: nervous 0.42s ease-in-out -0.2s infinite;
+  }
+  /* ...and once they're stolen, the potli giggles instead */
+  .root[data-stolen='true']:hover .giggle {
+    animation: giggle 0.5s ease-in-out infinite;
+  }
+}
+
+.root:active .art {
+  transform: scale(1.02);
+  transition-duration: 0.1s;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* transform around the bottom centre of the element's own shape */
+.box,
+.nervous,
+.nervousLate,
+.giggle,
+.bob {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.center {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.bob {
+  animation: bob 3.6s ease-in-out infinite;
+}
+
+.peekWiggle {
+  transform-box: fill-box;
+  transform-origin: 30% 100%;
+  animation: peek 1.8s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes nervous {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes giggle {
+  0%,
+  100% {
+    transform: rotate(-3deg) scale(1, 1);
+  }
+  50% {
+    transform: rotate(3deg) scale(1.03, 0.97);
+  }
+}
+
+@keyframes peek {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+
+.fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  display: block;
+  will-change: transform, opacity;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bob,
+  .peekWiggle {
+    animation: none;
+  }
+  .art {
+    transition: none;
+  }
+  .root:hover .nervous,
+  .root:hover .nervousLate,
+  .root[data-stolen='true']:hover .giggle {
+    animation: none;
+  }
+}

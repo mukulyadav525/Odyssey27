@@ -1,3 +1,4 @@
+import { HiddenShoe } from "@/components/pages/ShoeGame";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Page, PageHead } from "@/components/Page";
@@ -11,6 +12,7 @@ export const metadata: Metadata = { title: "Travel Guide" };
 export default function Travel() {
   return (
     <Page tint="plum">
+      <HiddenShoe />
       <PageHead title="travel guide" flank="baraat" sub="Where is your baraat coming from?" />
       <div className="wrap routes">
         {routes.map((route) => (
