@@ -75,7 +75,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <Loader />
       <a className="skip" href="#content">Skip to the page</a>
       <header className={`nav ${scrolled ? "nav-shown" : ""}`}>
-        <Link href="/" className="nav-mark" aria-label="Odyssey home"><Wordmark /></Link>
+        <Link href="/" className="nav-mark" aria-label="Odyssey home"><img src="/img/odyssey-logo.webp" alt="" width="797" height="851" /></Link>
         <button type="button" className="nav-all" onClick={openPages}>
           <CardIcon /> Menu
         </button>

@@ -71,7 +71,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .nav { position: fixed; z-index: 30; inset: 0 0 auto; display: flex; align-items: center; gap: 1.75rem; padding: 1.1rem 3.25rem; }
 .nav::before { content: ""; position: absolute; inset: 0; background: #240e3a; opacity: 0; transition: opacity .25s; z-index: -1; }
 .nav-shown::before { opacity: 1; }
-.nav-mark { width: 11.4rem; color: var(--ivory); }
+.nav-mark { flex: none; }
+.nav-mark img { width: auto; height: 4.6rem; margin-block: -.4rem; }
 .nav-all { display: none; align-items: center; gap: .6rem; min-height: 3.1rem; padding: 0 1.25rem; border-radius: 99rem; background: var(--indigo); border: 1.5px solid rgb(251 232 207 / .75); font-weight: 600; font-size: 1.125rem; transition: background-color .2s, transform .16s var(--out); }
 .nav-all:active { transform: scale(.97); }
 .card-icon { width: 1.5rem; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linejoin: round; }
@@ -265,7 +266,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   html { font-size: 11.5px; }
   :root { --gutter: 1.75rem; }
   .nav { padding: 1.25rem 1.25rem; gap: .9rem; }
-  .nav-all { display: flex; white-space: nowrap; padding: 0 1rem; } .nav-mark { width: 9.5rem; } .nav .nav-pass { font-size: 1.4rem; padding: 0 1.4rem; }
+  .nav-all { display: flex; white-space: nowrap; padding: 0 1rem; margin-left: auto; } .nav .nav-pass { margin-left: 0; font-size: 1.4rem; padding: 0 1.4rem; }
   .nav nav { display: none; }
   .nav-pass { margin-left: auto; }
   .page-title { font-size: clamp(4.6rem, 15vw, 8rem); }
