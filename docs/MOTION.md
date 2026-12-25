@@ -23,7 +23,7 @@ Movement should feel like a well-run wedding: lively, never clumsy. It comes fro
 | Past artists' names run past in three rows, photos grow under the pointer | `src/components/home/PastNames.tsx`, `motion.css` |
 | Sideways walk past the seven event windows | `src/components/home/EventsWalk.tsx` |
 | Pop-up card that unfolds into six rooms | `src/components/PopupCard.tsx`, `globals.css` |
-| 3D campus you can turn and walk | `src/components/pages/CampusMap.tsx`, `campus-scene.ts` |
+| 3D campus you can turn and walk | `src/components/pages/CampusMap.tsx`, `campus-scene.ts`, `campus-shapes.ts` |
 | The next page opens through the arch | `src/components/Motion.tsx`, `motion.css` |
 | Cards lean towards the pointer (class `tilt`) | `src/components/Motion.tsx` |
 | Petals when something is sent or won (`shower`, `showerFrom`) | `src/components/Motion.tsx` |

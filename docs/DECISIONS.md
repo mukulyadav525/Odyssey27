@@ -17,7 +17,7 @@ What was decided, why, and what was tried and dropped. The newest decision wins.
 | Events, Sponsors and Contact sit on the red sky. No event page is indigo | The team wanted warmer, brighter backgrounds | 25 Dec 2026 |
 | "All pages" is in the footer and on Home, not in the laptop menu. On phones it is the "Menu" button | The menu was crowded | 25 Dec 2026 |
 | Contact opens with common questions, then the form, then Google Maps. No phone number or office list | Team review | 25 Dec 2026 |
-| The 3D campus follows the real campus layout | The first one was a guess. Sangeet Stage and Halwai Gali still need checking | 25 Dec 2026 |
+| The 3D campus is traced from the team's campus map, to scale | Outlines, roads and paths are in `src/content/campus-plan.ts`. Some building heights are estimates. The main stage and Halwai Gali spots still need checking. Keep the OpenStreetMap credit under the map | 25 Dec 2026 |
 | All 42 sessions, venues and prize pools come from the team's plan and live in `src/content/events.ts` | One place to change them, used by Schedule, Events, Competitions and the Map | 23 Dec 2026 |
 | Small colour changes, animations and additions are welcome if they fit the theme | The site should feel alive | 24 Dec 2026 |
 | Home opens straight on the sunset | A fort-gate intro was built and removed | 24 Dec 2026 |

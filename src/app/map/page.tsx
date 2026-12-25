@@ -9,7 +9,7 @@ export default function MapPage() {
     <Page tint="indigo">
       <PageHead title="campus map" sub="Every venue, every stall, one walk. Tap a stop to see what’s on." />
       <CampusMap />
-      <div className="wrap"><Draft>A sketch, not to scale. The buildings follow the campus map. The spots for Sangeet Stage and Halwai Gali are still to be checked.</Draft></div>
+      <div className="wrap"><Draft>Drawn to scale from the campus map, with some building heights estimated. The spots for the Mandap and Halwai Gali are still to be checked. Map data © OpenStreetMap contributors.</Draft></div>
     </Page>
   );
 }

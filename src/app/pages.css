@@ -223,6 +223,9 @@
 .campus-tag { position: absolute; left: 0; top: 0; pointer-events: auto; background: var(--cream); color: var(--ink); font-weight: 700; font-size: 1.375rem; padding: .65rem 1.2rem; min-height: 3.2rem; border-radius: .7rem; white-space: nowrap; box-shadow: 0 .4rem 1.4rem rgb(20 5 45 / .4); transition: background-color .2s; }
 .campus-tag::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -.5rem; border: .5rem solid transparent; border-top-color: var(--cream); }
 .campus-tag[aria-pressed="true"] { background: var(--gold); z-index: 2; } .campus-tag[aria-pressed="true"]::after { border-top-color: var(--gold); }
+.campus-tag::before { content: ""; position: absolute; left: 50%; top: 100%; height: var(--stem, 0); border-left: 2px solid var(--cream); margin-left: -1px; } .campus-tag[aria-pressed="true"]::before { border-color: var(--gold); }
+.campus-place { position: absolute; left: 0; top: 0; color: var(--ivory); font-size: 1.125rem; font-weight: 600; line-height: 1.2; padding: .25rem .7rem; border-radius: 99rem; background: rgb(42 22 80 / .78); white-space: nowrap; }
+.campus-north { display: grid; justify-items: center; width: 3.2rem; color: var(--ivory); font-size: 1.125rem; line-height: 1; } .campus-north svg { width: 2.4rem; fill: var(--gold); order: 1; }
 .campus-tools { position: absolute; z-index: 2; right: calc(var(--gutter) * .8); top: 3.5rem; display: grid; gap: .75rem; justify-items: center; }
 .campus-hint { position: absolute; right: calc(var(--gutter) * .8); top: .6rem; font-size: 1.25rem; font-weight: 600; pointer-events: none; }
 .campus-panel { display: grid; grid-template-columns: 33rem 1fr auto; gap: 3rem; align-items: center; margin-top: .5rem; } .campus-panel h2 { font-size: 4.75rem; } .campus-panel ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 1.5rem 2rem; animation: rise .4s var(--out); } .campus-panel li { align-content: start; border-left: 2px solid var(--line); padding-left: 1.5rem; display: grid; } .campus-panel li strong { font-size: 1.625rem; }
@@ -230,7 +233,7 @@
 @media (max-width: 860px) {
   .mypass, .diary-grid, .route, .campus-panel { grid-template-columns: minmax(0, 1fr); } .mypass > div { padding: 2rem; } .mypass h2 { font-size: 5rem; }
   .diary-item h3 { font-size: 1.9rem; } .diary-item { padding: .7rem; } .diary-days { grid-template-columns: 4rem 1fr 1fr; } .route > div { padding: 1.75rem; border: 0; }
-  .campus canvas { height: 30rem; } .campus-panel { margin-top: 1rem; } .campus-panel ul { flex-direction: column; gap: 1rem; }
+  .campus canvas { height: 44rem; } .campus-tools { position: static; display: flex; justify-content: center; align-items: center; margin-top: 1rem; } .campus-panel { margin-top: 1rem; } .campus-panel ul { flex-direction: column; gap: 1rem; }
 }
 
 /* Play along */
