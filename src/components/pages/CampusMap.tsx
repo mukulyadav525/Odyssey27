@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { days, running } from "@/content/events";
+import { places } from "@/content/campus-plan";
 import { stops, type MapStop } from "@/content/getting-here";
 import { prefersStill } from "@/lib/hooks";
 import { Name } from "../Name";
@@ -49,16 +50,18 @@ export function CampusMap() {
   const choose = (id: string) => {
     setStopId(id);
     scene.current?.select(id);
+    scene.current?.fly(id);
   };
 
   return (
     <div className="wrap campus">
       <div className="campus-view">
-        <canvas ref={canvas} aria-label="3D sketch of the campus. Drag to turn it." role="img" />
+        <canvas ref={canvas} aria-label="3D map of the campus. Drag to turn it." role="img" />
         <div ref={tags} className="campus-tags">
           {stops.map((item) => (
             <button key={item.id} type="button" data-stop={item.id} className="campus-tag" aria-pressed={item.id === stopId} onClick={() => choose(item.id)}>{item.short}</button>
           ))}
+          {!failed && places.map(({ name }) => <span key={name} data-place={name} className="campus-place">{name}</span>)}
         </div>
         {!failed && (
           <div className="campus-tools">
@@ -66,6 +69,7 @@ export function CampusMap() {
             <button type="button" className="round" aria-label="Zoom out" onClick={() => scene.current?.zoom(1.25)}><svg viewBox="0 0 24 24" aria-hidden><path d="M5 12h14" /></svg></button>
             <button type="button" className="round" aria-label="Turn the map" onClick={() => scene.current?.turn()}><svg viewBox="0 0 24 24" aria-hidden><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4h-4" /></svg></button>
             <button type="button" className="pill" onClick={() => scene.current?.reset()}>Reset</button>
+            <span className="campus-north" aria-hidden><svg viewBox="0 0 24 24"><path d="M12 2.5 17 20l-5-3.4L7 20Z" /></svg><b>N</b></span>
           </div>
         )}
         {failed && <p className="card night">Your browser could not draw the 3D map. Pick a stop above to see what is on.</p>}

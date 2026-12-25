@@ -43,34 +43,18 @@ export const routes = [
 
 type Always = { day?: 1 | 2; label: string; title: string; note: string };
 /** `venues` are the places from events.ts that belong to this stop, and `always` is shown as well as the events. */
-export type MapStop = { id: string; name: string; short: string; text: string; at: [number, number]; venues: string[]; always?: Always[] };
+export type MapStop = { id: string; name: string; short: string; text: string; at: [number, number]; top: [number, number, number]; venues: string[]; always?: Always[] };
 
-/** Stops on the 3D map. `at` is the position on the sketch, in map units from the centre. */
+/** Stops on the 3D map, in the units of campus-plan.ts. `at` is where you arrive on the ground, `top` is the point its name hangs from. */
 export const stops: MapStop[] = [
-  { id: "swagat", name: "swagat dwaar", short: "Swagat Dwaar", text: "The wedding gate. Come in under the marigolds, collect your band and follow the dhol.", at: [-13.4, 2.6], venues: [],
+  { id: "swagat", name: "swagat dwaar", short: "Swagat Dwaar", text: "The wedding gate. Come in under the marigolds, collect your band and follow the dhol.", at: [-4.4, -10], top: [-4.4, 2.2, -10], venues: [],
     always: [{ label: "All day", title: "Entry and pass check", note: "Bring your photo ID" }, { label: "All day", title: "Dhol welcome", note: "Times to be announced" }] },
-  { id: "mandap", name: "the mandap", short: "The Mandap", text: "The main stage on the ground. Flagship competitions by day, The Reception by night.", at: [-14.2, -1.2], venues: ["Main Stage"],
+  { id: "mandap", name: "the mandap", short: "The Mandap", text: "The main stage on the ground. Flagship competitions by day, The Reception by night.", at: [5.5, -17], top: [6.95, 2.5, -18.1], venues: ["Main Stage"],
     always: [{ day: 2, label: "Finale", title: "Nirvana Night", note: "To be confirmed" }] },
-  { id: "sangeet", name: "sangeet stage", short: "Sangeet Stage", text: "The open stage at the OAT. Put your name on the list and get up.", at: [-3.2, 2.9], venues: ["OAT"] },
-  { id: "halwai", name: "halwai gali", short: "Halwai Gali", text: "The food street. Chaat, regional plates and dessert, laid out like a wedding buffet.", at: [-7.5, 2.7], venues: ["Brewbakes Open Area"],
+  { id: "sangeet", name: "sangeet stage", short: "Sangeet Stage", text: "The open stage at the OAT. Put your name on the list and get up.", at: [-3.6, 24], top: [-3.9, 1.3, 21.6], venues: ["OAT"] },
+  { id: "halwai", name: "halwai gali", short: "Halwai Gali", text: "The food street. Chaat, regional plates and dessert, laid out like a wedding buffet.", at: [-0.9, 17], top: [-0.9, 0.9, 17], venues: ["Brewbakes Open Area"],
     always: [{ label: "All day", title: "Food stalls", note: "Hours to be announced" }] },
-  { id: "lectures", name: "lecture halls", short: "Lecture halls", text: "Cook-offs in the lift lobby, and whatever is happening out front.", at: [2.4, -4.9], venues: ["Lift Lobby", "Front of LHC"] },
-  { id: "academic", name: "academic block", short: "Academic block", text: "Quizzes inside, long conversations on the lawn.", at: [9.3, -0.9], venues: ["C01", "Old Acad Lawn"] },
-  { id: "rnd", name: "the R&D block", short: "R&D block", text: "Rooms, lobby and parking, all taken over for two days.", at: [14.8, 6], venues: ["A006", "A007", "A106", "B003", "B105", "RnD Ground Floor Lobby", "RnD Parking Area", "RnD Parking and Lobby", "Centre Stage, RnD Parking"] },
+  { id: "lectures", name: "lecture halls", short: "Lecture halls", text: "Cook-offs in the lift lobby, and whatever is happening out front.", at: [4.2, 8.6], top: [5.4, 2.8, 10.6], venues: ["Lift Lobby", "Front of LHC"] },
+  { id: "academic", name: "academic block", short: "Academic block", text: "Quizzes inside, long conversations on the lawn.", at: [-2.75, 19], top: [1.8, 2.4, 19], venues: ["C01", "Old Acad Lawn"] },
+  { id: "rnd", name: "the R&D block", short: "R&D block", text: "Rooms, lobby and parking, all taken over for two days.", at: [-6.9, 26.4], top: [-7.4, 3.6, 27.9], venues: ["A006", "A007", "A106", "B003", "B105", "RnD Ground Floor Lobby", "RnD Parking Area", "RnD Parking and Lobby", "Centre Stage, RnD Parking"] },
 ];
-
-/** Buildings on the 3D sketch: name, centre x and z, width, depth, height, turn. Placed from the team's convocation map and the institute's campus picture. */
-export const buildings: [string, number, number, number, number, number, number][] = [
-  ["Hostel H1", -13.6, -7.4, 2, 4.6, 5.6, -0.3],
-  ["Hostel H2", -10.4, -6.7, 2, 4.4, 4.8, -0.1],
-  ["Sports", -11.4, 7.2, 5.4, 3, 1.5, 0.35],
-  ["Student centre", -5.1, -6.1, 4, 3.2, 2.4, -0.25],
-  ["Lecture halls", 2.4, -4.9, 8.6, 2.6, 3, -0.27],
-  ["Academic block", 9.3, -0.9, 4, 3.8, 3.6, -0.15],
-  ["Library", 14, 0.2, 2.6, 2, 2.4, -0.3],
-  ["R&D block", 15.4, 6.4, 2.6, 8, 4.8, -0.3],
-];
-
-/** The road from the main gate to the R&D block, and the lawns as centre x and z, width and depth. */
-export const road: [number, number][] = [[-14.2, 3.6], [-12, -0.6], [-9.2, -2.2], [-6, -2.6], [-2, -2.5], [2, -1.9], [4.7, 0.6], [5.6, 2.4], [8.6, 2.8], [9.4, 4.4], [9.6, 6.3], [13.6, 6.6]];
-export const lawns: [number, number, number, number][] = [[-15.4, -1.2, 6.4, 6.4], [6.6, 5.8, 3.4, 4.6], [11.7, 4.3, 3.4, 3], [11.4, 9.3, 3.2, 3.4], [-3.2, 3.2, 7, 5.4]];
