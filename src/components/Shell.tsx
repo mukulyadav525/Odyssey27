@@ -10,6 +10,7 @@ import { Entrances } from "./Entrances";
 import { Loader } from "./Loader";
 import { Motion } from "./Motion";
 import { PopupCard } from "./PopupCard";
+import { Word } from "./Word";
 import { Wordmark } from "./Wordmark";
 
 const OpenPages = createContext<() => void>(() => {});
@@ -77,14 +78,14 @@ export function Shell({ children }: { children: ReactNode }) {
       <header className={`nav ${scrolled ? "nav-shown" : ""}`}>
         <Link href="/" className="nav-mark" aria-label="Odyssey home"><img src="/img/odyssey-logo.webp" alt="" width="797" height="851" /></Link>
         <button type="button" className="nav-all" onClick={openPages}>
-          <CardIcon /> Menu
+          <CardIcon /> <Word text="menu" still />
         </button>
         <nav aria-label="Main">
           {mainNav.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.name}</Link>
+            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}><Word text={item.name} still /></Link>
           ))}
         </nav>
-        <Link href="/passes" className="nav-pass">Passes</Link>
+        <Link href="/passes" className="nav-pass"><Word text="passes" still /></Link>
       </header>
       <div id="content">{children}</div>
       <Entrances />

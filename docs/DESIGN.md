@@ -78,13 +78,13 @@ Each category has a colour (`tone`) and an arch shape (`gate`), both set in `src
 
 | Voice | What it is | Where |
 | --- | --- | --- |
-| Odyssey lettering | The team's Devanagari-style letters, drawn as outlines by `<Word>` and `<Heading>` | Page titles, section titles |
-| DM Sans | Self-hosted | Everything you read: text, menu, buttons, forms, numbers, and all names of events, people and places (`<Name>`) |
+| Odyssey lettering | The team's Devanagari-style letters, drawn as outlines by `<Word>` and `<Heading>` | Page titles, section titles, the menu bar (links, Menu and Passes buttons) |
+| DM Sans | Self-hosted | Everything you read: text, buttons, forms, numbers, and all names of events, people and places (`<Name>`) |
 | Caveat | Self-hosted, handwriting | Only where someone "wrote" it, such as guestbook notes |
 | The Band Baaja Odyssey wordmark | `<Wordmark>` | Loading screen, Home opening, footer. The menu bar carries the Odyssey logo instead. Don't retype it in another font |
 
 - The letters **j, x and z and all numbers were never drawn**. A title that uses one is set whole in DM Sans. Never mix the two in one title.
-- Titles are written in lower case in the code. Use the lettering for short titles only, not sentences or buttons.
+- Titles are written in lower case in the code. Use the lettering for short titles only, not sentences or buttons. The menu bar is the one exception.
 - Common sizes: page title 9rem, section title 5rem (7rem on Home), big line 2.5rem, text 1.5rem. Keep running text at 1.2rem or more.
 - Headings are bold with slightly tight spacing. No all-caps labels above headings.
 
