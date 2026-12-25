@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { EventsWalk } from "@/components/home/EventsWalk";
+import { Haveli } from "@/components/home/Haveli";
 import { Hero } from "@/components/home/Hero";
 import { Opening } from "@/components/home/Opening";
 import { PastNames } from "@/components/home/PastNames";
 import { Heading } from "@/components/Heading";
-import { Rooftops } from "@/components/Page";
 import { PopupCard } from "@/components/PopupCard";
 import { Reveal } from "@/components/Reveal";
 import { Typed } from "@/components/Typed";
@@ -22,10 +21,7 @@ export default function Home() {
             <Heading text="about odyssey" />
             <Reveal><p className="h-lead"><Typed text={about.lead} /></p></Reveal>
             <Reveal delay={80}><p className="h-body">{about.home}</p></Reveal>
-            <Reveal delay={140} className="btns">
-              <Link className="btn btn-maroon" href="/about">Walk through the venue</Link>
-              <Link className="btn btn-line" href="/passes">Get a pass</Link>
-            </Reveal>
+            <Reveal delay={140} className="btns"><Link className="btn btn-maroon btn-large" href="/passes">Get your pass</Link></Reveal>
           </div>
           <Reveal className="h-dancer">
             <img className="h-dancer-panel" src="/img/mandala-panel.webp" alt="" loading="lazy" />
@@ -37,19 +33,21 @@ export default function Home() {
             <Reveal key={item.label} delay={i * 80}><dt>{item.label}</dt><dd>{item.value}</dd></Reveal>
           ))}
         </dl>
-        <img className="h-band" src="/img/band.webp" alt="Painted wedding band of musicians and dancers" loading="lazy" />
       </section>
 
       <PastNames />
-      <EventsWalk />
+      <Haveli />
 
       <section className="h-inside">
+        <img className="h-inside-sky" src="/img/sky.webp" alt="" loading="lazy" />
         <div className="wrap h-inside-head">
           <Heading text="step inside" />
           <p>Every page of the wedding, inside one pop-up card. Turn it to find your room.</p>
         </div>
-        <PopupCard />
-        <Rooftops />
+        <div className="h-inside-card">
+          <PopupCard />
+        </div>
+        <div className="swirl" aria-hidden />
       </section>
     </main>
   );

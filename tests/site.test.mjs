@@ -85,11 +85,11 @@ test("every picture exists, is in git and is spelled the same", () => {
   none(problems, "Pictures that will not show:");
 });
 
-test("the All pages card and the site have the same pages", () => {
+test("the menu and the site have the same pages", () => {
   const card = new Set(rooms.flatMap((room) => room.pages.map((page) => page.href)));
   const problems = new Set();
-  for (const address of routes) if (!card.has(address)) problems.add(`${address} is a page but is not on the card. Add it to rooms in src/content/site.ts`);
-  for (const address of card) if (!routes.includes(address)) problems.add(`${address} is on the card but is not a page`);
+  for (const address of routes) if (!card.has(address)) problems.add(`${address} is a page but is not in the menu. Add it to rooms in src/content/site.ts`);
+  for (const address of card) if (!routes.includes(address)) problems.add(`${address} is in the menu but is not a page`);
   none(problems, "Pages that do not match:");
 });
 

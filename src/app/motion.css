@@ -27,10 +27,10 @@
   .arch-pic, .slot-pic img { transition: scale .6s var(--out); }
   .slot-pic { overflow: hidden; }
   a:hover .arch-pic, .slot:hover .slot-pic img { scale: 1.05; }
-  .footer-cols a { transition: translate .2s var(--out); }
-  .footer-cols a:hover { translate: .3rem 0; }
-  .h-photos .stamp, .past-row .stamp, .tier .stamp, .pins li, .luggage article { transition: translate .25s var(--out); }
-  .h-photos .stamp:hover, .past-row .stamp:hover, .tier .stamp:hover, .pins li:hover, .luggage article:hover { translate: 0 -.5rem; }
+  .footer-links a { transition: translate .2s var(--out); }
+  .footer-links a:hover { translate: .3rem 0; }
+  .past-row .stamp, .tier .stamp, .pins li, .luggage article { transition: translate .25s var(--out); }
+  .past-row .stamp:hover, .tier .stamp:hover, .pins li:hover, .luggage article:hover { translate: 0 -.5rem; }
   .envelope:not(.opened):hover .env-flap { transform: rotateX(24deg); }
 }
 
@@ -60,13 +60,8 @@
   .hunt-map[data-seen] .hunt-stop { animation: appear .4s linear .5s backwards; }
   .table > img { animation: turn-round 140s linear infinite; }
 
-  /* Home: the photos are dealt out like cards */
-  .h-photos .reveal:not(.seen) { transform: translate(calc((1.5 - var(--n)) * 9rem), 6rem) rotate(calc((var(--n) - 1.5) * -7deg)); }
-  .h-photos .reveal { transition: opacity .7s var(--out), transform 1.1s var(--out); }
-
   @supports (animation-timeline: view()) {
     .h-dancer-figure { animation: rise-past linear both; animation-timeline: view(); }
-    .h-band { animation: march linear both; animation-timeline: view(); scale: 1.06; }
     .umbrella[data-seen] { animation: open-out linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
     .umbrella-left[data-seen] { animation-name: open-out-left; }
     .venue-path { animation: draw-down linear both; animation-timeline: view(); animation-range: entry 40% cover 60%; }
@@ -88,7 +83,6 @@
 @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes draw-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes rise-past { from { translate: 0 3.5rem; } to { translate: 0 -3.5rem; } }
-@keyframes march { from { translate: -2.5% 0; } to { translate: 2.5% 0; } }
 @keyframes open-out { from { transform: translateX(9rem) rotate(24deg); } }
 @keyframes open-out-left { from { transform: translateX(-9rem) rotate(-24deg) scaleX(-1); } to { transform: scaleX(-1); } }
 @keyframes roofs-up { from { translate: 0 5rem; } }

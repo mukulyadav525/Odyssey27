@@ -6,6 +6,7 @@ How Band Baaja Odyssey should look and sound. Read this before you add or change
 
 - **Figma, the page this site is based on:** [Claude Web Dev - On Same theme](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2430-30692)
 - **Figma, the design team's original screens:** [Claude Web Dev](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2401-2) (Home, Schedule, Team, Gallery)
+- **Figma, artwork made for the landing page:** [Odyssey'27 landing assets](https://www.figma.com/design/iGGKIV5jjwYdhh2r3Yi51T) (clouds, cord, countdown plate, toran, haveli, bandhani)
 
 Pictures of every page design, the pop-up card, the lettering and the artwork are saved in [`docs/figma`](figma/README.md).
 
@@ -18,9 +19,10 @@ Reference shots of the approved look are in [`docs/reference`](reference):
 | Shot | What to notice |
 | --- | --- |
 | [home-sunset.jpg](reference/home-sunset.jpg) | The opening: painted sky, rooftops, wordmark, nothing else fighting for attention |
-| [home-night.jpg](reference/home-night.jpg) | The same scene after scrolling: night, lanterns, invitation and countdown |
-| [events-walk.jpg](reference/events-walk.jpg) | Jharokha windows, one per event category |
-| [popup-card.jpg](reference/popup-card.jpg) | The "All pages" pop-up card |
+| [home-golden.jpg](reference/home-golden.jpg) | The same scene after scrolling: golden light, toran, invitation and countdown |
+| [events-haveli.jpg](reference/events-haveli.jpg) | The haveli front, one shuttered window per event category |
+| [popup-card.jpg](reference/popup-card.jpg) | The pop-up card on Home: one room in colour, the rest bare paper |
+| [menu.jpg](reference/menu.jpg) | The menu that the cord pulls down |
 | [page-red.jpg](reference/page-red.jpg) | Schedule, a red page |
 | [page-plum.jpg](reference/page-plum.jpg) | Team, a plum page |
 | [page-indigo.jpg](reference/page-indigo.jpg) | Campus Map, an indigo page |
@@ -29,7 +31,7 @@ Reference shots of the approved look are in [`docs/reference`](reference):
 
 Odyssey'27 is the biggest wedding of the season. The campus is the venue, and everyone who comes is family. Every page is part of that wedding: passes are invitations, donations are shagun, the treasure hunt is the stolen juti, the team is the family.
 
-The site runs from sunset to night. Home opens in orange light and ends in deep purple, and the inner pages sit at different points of the same evening.
+Home is the bright part of the wedding: it opens at sunset, turns golden for the invitation and stays warm down to the footer. The inner pages sit at different points of the same evening, from late sunset to night.
 
 The audience is 18 to 25. The aim is a fest site that stands beside the best college fests in the country: confident and fun, never a template and never childish.
 
@@ -46,13 +48,15 @@ The variables are at the top of `src/app/globals.css`. Use the variable, not the
 | `--gold` | `#f0a93b` | Marigold accents, small headings on dark, gold cards |
 | `--rani` | `#a6133a` | Pink-red cards, big numbers, errors |
 | `--night` | `#2a1650` | Deep purple cards, labels, page base |
-| `--indigo` | `#302849` | Quieter dark cards, the "All pages" button |
+| `--indigo` | `#302849` | Quieter dark cards |
 | `--lilac` | `#e5d6f2` | Footer text |
 
 Pairs that are easy to read, with contrast ratios:
 
 - Cream on maroon 11.4, on night 13.2, on indigo 11.5, on rani 6.3
 - Maroon on gold 6.8, gold on night 7.9, rani on field 7.1
+
+The haveli on Home has its own wall colours, `#d9663f`, `#c04f35` and `#8f2a2a`, set in `home.css` and drawn into its pictures. Cream on them is too weak for small text, so names sit on cream plates.
 
 Pairs to avoid for text: gold on cream (1.7), rani on night (2.1), and gold on rani below large sizes (3.8).
 
@@ -89,7 +93,7 @@ A new page takes one of these three. Don't add a fourth.
 - **1rem is 16px on a 1920px-wide window and shrinks with the window** (`html { font-size: clamp(11.5px, .8333vw, 21px) }`), so a laptop keeps the proportions of the design. Size things in `rem`, never `px`, apart from hairlines.
 - `.wrap` sets the page width and `--gutter` the side space. `.section` sets the space between sections.
 - Laptop first. Check 1280×720, 1440×810 and 2560×1440.
-- Below 860px everything becomes one column and the menu links live in the pop-up card. Check 390×844 too. No page may scroll sideways.
+- Below 860px everything becomes one column and the menu links live in the menu that the cord opens. Check 390×844 too. No page may scroll sideways.
 - Lay a page out around what it holds. The schedule is a list by time, the team is a wall of portraits, travel is a route. Don't turn every page into the same grid of cards.
 
 ## Pieces to reuse
@@ -104,6 +108,7 @@ A new page takes one of these three. Don't add a fourth.
 | Buttons | `.btn` with `.btn-cream .btn-maroon .btn-gold .btn-rani .btn-line` |
 | Filters | `<Filters>` and `.pill` |
 | Forms | `<DemoForm>` in `Form.tsx`; fields, errors and the demo message are built in |
+| A button that opens the menu | `<PagesButton>` in `Shell.tsx` |
 | Anything unconfirmed | `<Draft>` |
 
 - One main button per view, usually cream on dark or maroon on cream.
@@ -113,8 +118,9 @@ A new page takes one of these three. Don't add a fourth.
 
 ## Artwork
 
-All of it is in `public/img`: rooftops, sky, mandala, rosettes, arch, elephants, baraat, dancer, band, folk figures, umbrellas, juti and emblem.
+All of it is in `public/img`: rooftops, sky, mandala, rosettes, arch, elephants, baraat, dancer, folk figures, umbrellas, juti and emblem.
 
+- The files in `public/img/landing` (clouds, cord, countdown plate, toran, haveli pieces, bandhani) are vector drawings. Change them in the landing assets Figma file and export the frame of the same name as SVG.
 - Use the team's artwork. Don't add stock pictures, icon packs, emoji or art in another style.
 - Line icons are drawn inline: rounded ends, `currentColor`, stroke about 2.4 on a 24 box.
 - Never show a picture larger than its real size. Check on a high-resolution screen. The past-edition photos are small, so keep them small until the team has the originals.

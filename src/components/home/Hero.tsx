@@ -6,25 +6,31 @@ import { site } from "@/content/site";
 import { prefersStill, useScrollProgress } from "@/lib/hooks";
 import { Word } from "../Word";
 import { Wordmark } from "../Wordmark";
+import { Countdown } from "./Countdown";
 import type { HeroScene } from "./hero-scene";
 
 const range = (value: number, from: number, to: number) => Math.min(1, Math.max(0, (value - from) / (to - from)));
 
-/** The opening. Scrolling moves the camera over the rooftops while sunset turns to night and the lanterns go up. */
+/**
+ * The opening. Scrolling moves the camera over the rooftops while the sunset turns to golden light,
+ * and the invitation comes in with the countdown.
+ */
 export function Hero() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const mark = useRef<HTMLDivElement>(null);
   const invite = useRef<HTMLDivElement>(null);
+  const gold = useRef<HTMLDivElement>(null);
   const scene = useRef<HeroScene | null>(null);
   const progress = useRef(0);
   const [live, setLive] = useState(false);
-  const [days, setDays] = useState<number | null>(null);
 
   const section = useScrollProgress<HTMLElement>((value) => {
     progress.current = value;
     scene.current?.setProgress(value);
-    const leave = range(value, 0.14, 0.42);
-    const arrive = range(value, 0.5, 0.68);
+    const leave = range(value, 0.12, 0.38);
+    const arrive = range(value, 0.42, 0.62);
+    // Without the 3D sky, this is what turns the still picture golden.
+    if (gold.current) gold.current.style.opacity = String(range(value, 0.06, 0.5));
     if (mark.current) {
       mark.current.style.opacity = String(1 - leave);
       mark.current.style.transform = `translateY(${leave * -9}vh)`;
@@ -38,7 +44,6 @@ export function Hero() {
   });
 
   useEffect(() => {
-    setDays(Math.max(0, Math.ceil((Date.parse(site.startsAt) - Date.now()) / 86_400_000)));
     if (prefersStill() || !canvas.current) return;
     let gone = false;
     const element = canvas.current;
@@ -65,23 +70,26 @@ export function Hero() {
       <div className="hero-stage">
         <div className="hero-still" aria-hidden>
           <img className="hs-sky" src="/img/sky.webp" alt="" fetchPriority="high" />
+          <div ref={gold} className="hs-gold" />
           <img className="hs-roofs" src="/img/roofs.webp" alt="" />
           <img className="hs-elephant hs-left" src="/img/elephant.webp" alt="" />
           <img className="hs-elephant hs-right" src="/img/elephant.webp" alt="" />
         </div>
         <canvas ref={canvas} aria-hidden />
-        <div className="hero-shade" aria-hidden />
         <div ref={mark} className="hero-mark">
           <h1><Wordmark gradient /></h1>
           <div className="hero-base">
-            <p>{site.dates}<span>IIIT-Delhi, Okhla</span></p>
-            <Link className="btn btn-gold" href="/passes">Get your pass</Link>
+            <p className="hero-line">The biggest wedding of the season</p>
+            <p>{site.dates}, IIIT-Delhi</p>
+            <Link className="btn btn-cream" href="/passes">Get your pass</Link>
           </div>
         </div>
         <div ref={invite} className="hero-invite">
+          <div className="hero-toran" aria-hidden />
           <p className="hero-invite-title"><Word text="you are invited" still /></p>
           <p className="hero-invite-line">Two days. Over 50 events. Every guest is family.</p>
-          {days !== null && days > 0 && <p className="hero-days"><strong>{days}</strong> {days === 1 ? "day" : "days"} to the wedding</p>}
+          <Countdown />
+          <Link className="btn btn-rani btn-large" href="/passes">Get your pass</Link>
         </div>
       </div>
       <div className="swirl hero-swirl" aria-hidden />

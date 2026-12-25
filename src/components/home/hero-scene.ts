@@ -18,7 +18,7 @@ const plainVertex = /* glsl */ `
 
 const skyFragment = /* glsl */ `
   varying vec2 vUv;
-  uniform sampler2D uMap; uniform float uTime, uNight;
+  uniform sampler2D uMap; uniform float uTime, uGold;
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   void main() {
     // Clouds stream slowly outward from the sun. Two copies cross-fade so the loop never shows.
@@ -30,88 +30,38 @@ const skyFragment = /* glsl */ `
     vec3 day = mix(first, second, abs(a * 2.0 - 1.0));
     day = mix(day, day * day * 1.12, 0.35);
     float light = dot(day, vec3(0.35, 0.5, 0.15));
-    vec3 night = mix(vec3(0.05, 0.03, 0.17), vec3(0.40, 0.25, 0.60), smoothstep(0.18, 0.9, light));
-    night += vec3(0.42, 0.16, 0.14) * exp(-length(away * vec2(1.3, 2.6)) * 4.2);
-    vec2 cell = vUv * vec2(240.0, 135.0);
-    float h = hash(floor(cell));
-    float star = step(0.988, h) * smoothstep(0.32, 0.0, length(fract(cell) - 0.5)) * smoothstep(0.42, 0.75, vUv.y);
-    night += star * (0.45 + 0.35 * sin(uTime * 1.3 + h * 900.0)) * (1.0 - smoothstep(0.3, 0.62, light));
-    gl_FragColor = vec4(mix(day, night, uNight), 1.0);
+    vec3 gold = mix(vec3(0.95, 0.60, 0.27), vec3(1.0, 0.90, 0.68), smoothstep(0.12, 0.72, light));
+    gold += vec3(0.16, 0.17, 0.14) * exp(-length(away * vec2(1.1, 1.7) - vec2(0.0, 0.45)) * 2.6);
+    gl_FragColor = vec4(mix(day, min(gold, 1.0), uGold), 1.0);
   }
 `;
 
 const roofsFragment = /* glsl */ `
   varying vec2 vUv;
-  uniform sampler2D uMap; uniform float uTime, uNight, uHaze;
-  float warm(vec3 c) { return smoothstep(0.10, 0.34, c.r - c.b) * smoothstep(0.45, 0.75, c.r); }
+  uniform sampler2D uMap; uniform float uGold, uHaze;
   void main() {
     vec4 c = texture2D(uMap, vUv);
     if (c.a < 0.004) discard;
-    vec3 night = c.rgb * vec3(0.50, 0.42, 0.72);
-    float lit = warm(c.rgb);
-    float flicker = 0.92 + 0.08 * sin(uTime * 2.1 + floor(vUv.x * 60.0) * 7.0);
-    night = mix(night, min(c.rgb * 1.3, 1.0) * flicker, lit);
-    vec4 soft = texture2D(uMap, vUv, 4.0), wide = texture2D(uMap, vUv, 5.4);
-    night += vec3(1.0, 0.52, 0.16) * (warm(soft.rgb) * 0.34 + warm(wide.rgb) * 0.30) * flicker;
-    vec3 colour = mix(c.rgb, night, uNight);
-    colour = mix(colour, mix(vec3(0.86, 0.42, 0.40), vec3(0.24, 0.14, 0.42), uNight), uHaze);
+    // Late sun on the walls: warmer and brighter, with the shadows lifted.
+    vec3 lit = min(pow(c.rgb, vec3(0.86, 0.90, 1.0)) * vec3(1.10, 0.98, 0.86) + vec3(0.05, 0.02, 0.0), 1.0);
+    vec3 colour = mix(c.rgb, lit, uGold);
+    colour = mix(colour, mix(vec3(0.86, 0.42, 0.40), vec3(0.98, 0.72, 0.44), uGold), uHaze);
     gl_FragColor = vec4(colour, c.a);
   }
 `;
 
 const figureFragment = /* glsl */ `
   varying vec2 vUv;
-  uniform sampler2D uMap; uniform float uNight;
+  uniform sampler2D uMap; uniform float uGold;
   void main() {
     vec4 c = texture2D(uMap, vUv);
-    gl_FragColor = vec4(c.rgb * mix(vec3(1.0), vec3(0.78, 0.70, 0.92), uNight), c.a);
-  }
-`;
-
-const lanternVertex = /* glsl */ `
-  attribute vec3 aPlace; attribute vec4 aSeed;
-  uniform float uTime, uNight; uniform vec2 uSpread;
-  varying vec2 vUv; varying float vShow; varying float vSeed;
-  void main() {
-    vUv = uv; vSeed = aSeed.x;
-    float depth = aPlace.z;
-    float high = depth * uSpread.y, wide = depth * uSpread.x;
-    float climb = fract(aPlace.y + uTime * (0.012 + aSeed.y * 0.010) + uNight * 0.22);
-    // Most lanterns keep to the sides, so the words in the middle stay readable.
-    float side = sign(aPlace.x) * (0.34 + 0.72 * abs(aPlace.x));
-    vec3 at = vec3(side * wide + sin(uTime * 0.25 + aSeed.z * 20.0) * 0.5, mix(-0.75, 1.25, climb) * high, -depth);
-    vShow = smoothstep(aSeed.w * 0.7, aSeed.w * 0.7 + 0.3, uNight) * smoothstep(0.0, 0.08, climb) * smoothstep(1.0, 0.85, climb);
-    float lean = sin(uTime * 0.6 + aSeed.x * 30.0) * 0.06;
-    vec2 corner = mat2(cos(lean), sin(lean), -sin(lean), cos(lean)) * position.xy * (2.1 + aSeed.y * 0.9);
-    gl_Position = projectionMatrix * viewMatrix * vec4(at + vec3(corner, 0.0), 1.0);
-  }
-`;
-
-const lanternFragment = /* glsl */ `
-  varying vec2 vUv; varying float vShow; varying float vSeed;
-  uniform float uTime;
-  void main() {
-    vec2 p = (vUv - 0.5) * 5.0;
-    float flicker = 0.93 + 0.07 * sin(uTime * 5.0 + vSeed * 80.0);
-    // The paper body: wider at the top, narrow at the flame.
-    float y = p.y + 0.05;
-    float width = 0.40 + 0.10 * smoothstep(-0.6, 0.3, y) - 0.16 * smoothstep(0.35, 0.68, y);
-    float edge = fwidth(p.x) * 1.4;
-    float body = smoothstep(edge, -edge, abs(p.x) - width) * smoothstep(edge, -edge, abs(y) - 0.62);
-    float rise = clamp((y + 0.62) / 1.24, 0.0, 1.0);
-    vec3 paper = mix(vec3(1.0, 0.86, 0.50), vec3(0.93, 0.36, 0.14), smoothstep(0.0, 0.95, rise));
-    paper *= 1.0 - 0.22 * smoothstep(0.55, 1.0, abs(p.x) / width);
-    paper *= 1.0 - 0.12 * smoothstep(0.03, 0.0, abs(abs(p.x) - width * 0.42));
-    float halo = exp(-length(p * vec2(1.0, 0.85)) * 1.75) * 0.62 * smoothstep(2.5, 1.2, length(p));
-    float alpha = max(body, halo) * vShow;
-    vec3 colour = mix(vec3(1.0, 0.55, 0.20), paper, body) * flicker;
-    gl_FragColor = vec4(colour * alpha, alpha * mix(0.35, 1.0, body));
+    gl_FragColor = vec4(c.rgb * mix(vec3(1.0), vec3(1.08, 1.0, 0.92), uGold), c.a);
   }
 `;
 
 const petalVertex = /* glsl */ `
   attribute vec3 aPlace; attribute vec4 aSeed;
-  uniform float uTime; uniform vec2 uSpread;
+  uniform float uTime, uGold; uniform vec2 uSpread;
   varying vec2 vUv; varying float vLight; varying float vTone;
   void main() {
     vUv = uv; vTone = aSeed.x;
@@ -123,17 +73,21 @@ const petalVertex = /* glsl */ `
     p = p * c + cross(axis, p) * s + axis * dot(axis, p) * (1.0 - c);
     vec3 n = vec3(0.0, 0.0, 1.0); n = n * c + cross(axis, n) * s + axis * axis.z * (1.0 - c);
     vLight = 0.72 + 0.28 * abs(n.z) + 0.10 * n.y;
+    // A few petals at sunset, and a proper shower once the light turns golden.
+    float shown = smoothstep(aSeed.w * 0.8 - 0.25, aSeed.w * 0.8, uGold);
     float depth = aPlace.z;
     float fall = fract(aPlace.y - uTime * (0.022 + aSeed.y * 0.018));
     float across = fract(aPlace.x + uTime * 0.008 * (0.6 + aSeed.w));
-    vec3 at = vec3((across * 2.4 - 1.2) * depth * uSpread.x + sin(t * 0.7) * 0.35, (fall * 2.5 - 1.25) * depth * uSpread.y, -depth);
-    gl_Position = projectionMatrix * viewMatrix * vec4(at + p * (0.17 + aSeed.w * 0.11), 1.0);
+    float side = across * 2.4 - 1.2;
+    // The shower keeps to the sides, so the invitation in the middle stays readable.
+    shown *= mix(1.0, smoothstep(0.42, 0.72, abs(side)), uGold);
+    vec3 at = vec3(side * depth * uSpread.x + sin(t * 0.7) * 0.35, (fall * 2.5 - 1.25) * depth * uSpread.y, -depth);
+    gl_Position = projectionMatrix * viewMatrix * vec4(at + p * (0.17 + aSeed.w * 0.11) * shown, 1.0);
   }
 `;
 
 const petalFragment = /* glsl */ `
   varying vec2 vUv; varying float vLight; varying float vTone;
-  uniform float uNight;
   void main() {
     vec2 p = vUv * 2.0 - 1.0;
     float width = 0.62 * sqrt(max(0.0, 1.0 - p.y * p.y)) * (0.82 + 0.28 * p.y);
@@ -143,7 +97,7 @@ const petalFragment = /* glsl */ `
     vec3 marigold = mix(vec3(0.98, 0.70, 0.18), vec3(0.95, 0.47, 0.13), step(0.4, vTone));
     vec3 colour = mix(marigold, vec3(0.80, 0.10, 0.27), step(0.68, vTone));
     colour *= vLight * (0.86 + 0.18 * p.y);
-    gl_FragColor = vec4(colour * mix(1.0, 0.82, uNight) * alpha, alpha);
+    gl_FragColor = vec4(colour * alpha, alpha);
   }
 `;
 
@@ -193,7 +147,7 @@ export async function createHeroScene(canvas: HTMLCanvasElement): Promise<HeroSc
   }
   const [skyMap, roofsMap, elephantMap] = textures;
 
-  const time = { value: 0 }, night = { value: 0 }, spread = { value: new Vector2() };
+  const time = { value: 0 }, gold = { value: 0 }, spread = { value: new Vector2() };
   const scene = new Scene();
   const camera = new PerspectiveCamera(FOV, 1, 0.5, 200);
   const flat = { depthTest: false, depthWrite: false };
@@ -207,19 +161,16 @@ export async function createHeroScene(canvas: HTMLCanvasElement): Promise<HeroSc
     return mesh;
   };
   const picture = (fragmentShader: string, map: Texture, extra: Record<string, { value: number }> = {}) =>
-    new ShaderMaterial({ vertexShader: plainVertex, fragmentShader, uniforms: { uMap: { value: map }, uTime: time, uNight: night, ...extra }, ...layered });
+    new ShaderMaterial({ vertexShader: plainVertex, fragmentShader, uniforms: { uMap: { value: map }, uTime: time, uGold: gold, ...extra }, ...layered });
   const premultiplied = { ...layered, premultipliedAlpha: true, blending: 5 as const, blendSrc: 201 as const, blendDst: 205 as const };
 
-  const sky = add(new ShaderMaterial({ vertexShader: plainVertex, fragmentShader: skyFragment, uniforms: { uMap: { value: skyMap }, uTime: time, uNight: night }, ...flat }), 0);
+  const sky = add(new ShaderMaterial({ vertexShader: plainVertex, fragmentShader: skyFragment, uniforms: { uMap: { value: skyMap }, uTime: time, uGold: gold }, ...flat }), 0);
   const haze = add(picture(roofsFragment, roofsMap, { uHaze: { value: 0.62 } }), 1);
-  const lanternUniforms = { uTime: time, uNight: night, uSpread: spread };
-  add(new ShaderMaterial({ vertexShader: lanternVertex, fragmentShader: lanternFragment, uniforms: lanternUniforms, ...premultiplied }), 2, swarm(64, 30, 70, 11, 1));
   const roofs = add(picture(roofsFragment, roofsMap, { uHaze: { value: 0 } }), 3);
-  add(new ShaderMaterial({ vertexShader: lanternVertex, fragmentShader: lanternFragment, uniforms: lanternUniforms, ...premultiplied }), 4, swarm(9, 19, 25, 29, 1));
   const leftElephant = add(picture(figureFragment, elephantMap), 5);
   const rightElephant = add(picture(figureFragment, elephantMap), 5);
   (leftElephant.material as ShaderMaterial).side = DoubleSide;
-  add(new ShaderMaterial({ vertexShader: petalVertex, fragmentShader: petalFragment, uniforms: { uTime: time, uNight: night, uSpread: spread }, side: DoubleSide, ...premultiplied }), 6, swarm(80, 16, 40, 7, 4));
+  add(new ShaderMaterial({ vertexShader: petalVertex, fragmentShader: petalFragment, uniforms: { uTime: time, uGold: gold, uSpread: spread }, side: DoubleSide, ...premultiplied }), 6, swarm(190, 16, 40, 7, 4));
 
   let target = 0, progress = 0;
   const pointer = new Vector2(), eased = new Vector2();
@@ -260,7 +211,7 @@ export async function createHeroScene(canvas: HTMLCanvasElement): Promise<HeroSc
 
   const render = () => {
     const t = progress * progress * (3 - 2 * progress);
-    night.value = Math.min(1, Math.max(0, (progress - 0.06) / 0.62));
+    gold.value = Math.min(1, Math.max(0, (progress - 0.06) / 0.5));
     camera.position.set(eased.x * 0.42, eased.y * 0.2 + t * 2.1, -t * 6.5);
     renderer.render(scene, camera as Camera);
   };

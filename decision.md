@@ -1,35 +1,33 @@
 # Decisions: the opening on Home
 
-Date: 24 December 2026. Branch: `Yatin`.
+Date: 25 December 2026. Branch: `Yatin`.
 
-The request was a wedding opening on the landing page, like a mandap opening up, based on a reference video, with the site's theme and UI unchanged.
+The review board for the landing page asked for clouds as the loader. This replaces the marigold curtain and mandap of 24 December, which is still in git at `c91b639`.
 
-## What we took from the video
+## What it does
 
-The video shows a closed curtain of marigold strings. The strings part to both sides, petals fall, and the camera moves in through a carved mandap. The opening follows the same order, then ends on Home.
+Sunset clouds cover the page with the Band Baaja Odyssey name on them. They part to both sides, and the same name is there on the sky behind. It takes about two and a half seconds.
 
 ## Decisions
 
 | Decision | Why |
 | --- | --- |
-| Paint the scene in the site's own style instead of using the video | The video is photorealistic and golden. Home is painted in plum, orange and rani. The video would also be a large download that crops badly on phones. |
-| Build the mandap from `arch.webp` | It is already the site's arch, used around events and team photos, so the mandap matches the rest of the site without new artwork. |
-| Play it by itself instead of tying it to scrolling | An earlier scroll-driven fort gate was removed so that the site starts on Home. This opening adds no scroll length, and Home is unchanged underneath. |
-| Keep it to 4 seconds of movement, against 10 in the video | People come for dates and passes. A Skip button, a click, a scroll or most keys speed it up. |
-| Play it once per visit, and only when the visit starts on Home | Moving between pages already has its own arch transition. Two openings in a row would be too much. Reloading Home plays it again. |
-| Keep the curtain shut until the 3D sky is ready, for at most 1.8 seconds | Loading the sky can stall the browser briefly. Behind a shut curtain, nobody sees that. |
-| Go straight to Home if the curtain can't load within 3 seconds, or if someone presses Skip before it has | A slow picture must never keep people from the menu and passes. If the scripts never load either, the styles bring everything back after 12 seconds. |
-| Hold back the title and menu until the mandap opens, and fade the mandap before they arrive | Otherwise the title's entrance would finish behind the curtain, or garlands would cover the letters. Clicks and keys work as soon as the title starts to arrive. |
-| On phones, repeat the pillars instead of stretching the arch | The arch picture is 3:4. Stretched to a phone's height it looked thin and the pillars were hidden. |
-| Draw on a 2D canvas, with no new package | It handles hundreds of flowers smoothly and adds nothing to install. |
+| Draw the clouds flat and layered, with scalloped edges and curls | They match the arch and the mandalas, and they stay sharp on any screen. |
+| Move them with CSS instead of drawing on a canvas | Eight pictures sliding need no drawing code, and the browser keeps them smooth while the 3D sky loads. |
+| Put the name in the same place on the clouds and on Home | The clouds seem to leave the name behind, so the page doesn't have to introduce it twice. |
+| Play it by itself, without adding scrolling | An earlier scroll-driven fort gate was removed for that reason. |
+| Play it once per visit, and only when the visit starts on Home | Moving between pages already has its own arch transition. Reloading Home plays it again. |
+| Keep the clouds shut until the 3D sky is ready, for at most 1.8 seconds | Loading the sky can stall the browser briefly. Behind the clouds, nobody sees that. |
+| Go straight to Home if the clouds can't load within 3 seconds, or if someone presses Skip before they have | A slow picture must never keep people from the menu and passes. If the scripts never load either, the styles bring everything back after 12 seconds. |
+| A Skip button, a click, a scroll or most keys speed it up | People come for dates and passes. |
 | Skip it for people who ask for reduced motion | The rest of the site already does this. |
 
-## This changes an earlier team decision
+## This changes earlier team decisions
 
-`docs/DECISIONS.md` said "Home opens straight on the sunset", because the fort gate had been removed. The opening replaces that entry, so the team should agree to it before it goes to `main`. To take it out, remove `<Opening />` from `src/app/page.tsx`.
+The clouds, the golden sky and the haveli replace the curtain, the night sky and the events walk listed in `docs/DECISIONS.md`. The team should agree to them before this goes to `main`.
 
 ## Open to change
 
-- **Length and pace:** `LENGTH`, `MARK_AT`, `PART` and `WALK_FROM` at the top of `src/components/home/opening-scene.ts`.
+- **Length and pace:** `LEAST`, `PATIENCE` and `PART` at the top of `src/components/home/Opening.tsx`, and the `--for` times of the clouds in `src/app/home.css`.
 - **Once per browser session:** reloading Home replays the opening. If that feels like too much, it can be remembered in `sessionStorage`.
-- **Sound:** none, because browsers block sound that starts by itself.
+- **To take it out:** remove `<Opening />` from `src/app/page.tsx`.

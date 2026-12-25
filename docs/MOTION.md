@@ -9,7 +9,7 @@ Movement should feel like a well-run wedding: lively, never clumsy. It comes fro
 3. Respond fast: press .16s, hover .2 to .35s. Entrances take .5 to 1.1s. Only big set pieces last longer.
 4. Every button shrinks slightly when pressed: `transform: scale(.97)`.
 5. Hover effects sit inside `@media (hover: hover) and (pointer: fine)`.
-6. An entrance plays once. Content already scrolled past is simply there.
+6. An entrance plays once. Content already scrolled past is simply there. The one thing that keeps going is the past editions marquee, which stops on hover and has a pause button. Anything else that moves for more than five seconds needs one too.
 7. Pieces that arrive together follow each other by about 55ms, and no more than ten wait in line.
 8. No rocking, bouncing or floating stickers. No cutouts sliding about without a reason. No blurry or stretched pictures.
 9. Respect reduced motion. The page must be complete and readable without any of this.
@@ -19,10 +19,11 @@ Movement should feel like a well-run wedding: lively, never clumsy. It comes fro
 
 | Movement | Where |
 | --- | --- |
-| Marigold curtain parts and we walk through the mandap to Home, once per visit | `src/components/home/Opening.tsx`, `opening-scene.ts` |
-| Home opening: 3D sunset to night, lanterns rise, invitation and countdown | `src/components/home/Hero.tsx`, `hero-scene.ts` |
-| Past artists' names slide sideways, photos dealt like cards | `src/components/home/PastNames.tsx`, `motion.css` |
-| Sideways walk past the seven event windows | `src/components/home/EventsWalk.tsx` |
+| Sunset clouds part and show Home, once per visit | `src/components/home/Opening.tsx`, `home.css` |
+| Home opening: 3D sunset to golden light, marigold petals, invitation and countdown | `src/components/home/Hero.tsx`, `hero-scene.ts` |
+| Past artists' names and photos keep moving sideways, with a pause button | `src/components/home/PastNames.tsx`, `home.css` |
+| Haveli shutters stand ajar and open under the pointer, or on scroll on a phone | `src/components/home/Haveli.tsx`, `home.css` |
+| Marigold cord that pulls the menu down | `src/components/Shell.tsx`, `Menu.tsx`, `globals.css` |
 | Pop-up card that unfolds into six rooms | `src/components/PopupCard.tsx`, `globals.css` |
 | 3D campus you can turn and walk | `src/components/pages/CampusMap.tsx`, `campus-scene.ts` |
 | The next page opens through the arch | `src/components/Motion.tsx`, `motion.css` |

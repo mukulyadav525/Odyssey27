@@ -4,17 +4,18 @@ import Lenis from "lenis";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { mainNav, rooms, site } from "@/content/site";
+import { sponsorTiers } from "@/content/family";
+import { footerLinks, mainNav, site } from "@/content/site";
 import { prefersStill, visit } from "@/lib/hooks";
 import { Entrances } from "./Entrances";
 import { Motion } from "./Motion";
-import { PopupCard } from "./PopupCard";
+import { Menu } from "./Menu";
 import { Word } from "./Word";
 import { Wordmark } from "./Wordmark";
 
 const OpenPages = createContext<() => void>(() => {});
 
-/** Opens the pop-up card that lists every page. */
+/** Opens the menu, which lists every page. */
 export const useOpenPages = () => useContext(OpenPages);
 
 export function Shell({ children }: { children: ReactNode }) {
@@ -51,7 +52,7 @@ export function Shell({ children }: { children: ReactNode }) {
     return () => removeEventListener("scroll", onScroll);
   }, []);
 
-  // Moving to another page closes the card and drops any leftover scroll momentum.
+  // Moving to another page closes the menu and drops any leftover scroll momentum.
   // Next.js decides where the new page starts, so the Back button returns to the same spot.
   useEffect(() => {
     setOpen(false);
@@ -81,9 +82,6 @@ export function Shell({ children }: { children: ReactNode }) {
       <a className="skip" href="#content">Skip to the page</a>
       <header className={`nav nav-${navState}`}>
         <Link href="/" className="nav-mark" aria-label="Odyssey home"><Wordmark /></Link>
-        <button type="button" className="nav-all" onClick={openPages}>
-          <CardIcon /> All pages
-        </button>
         <nav aria-label="Main">
           {mainNav.map((item) => (
             <Link key={item.href} href={item.href} aria-label={item.label} aria-current={pathname === item.href ? "page" : undefined}>
@@ -92,59 +90,97 @@ export function Shell({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <Link href="/passes" className="nav-pass"><Word text="passes" still /></Link>
+        <Cord onPull={openPages} />
       </header>
       <div id="content">{children}</div>
       <Entrances />
       <Motion />
       <Footer />
-      <dialog ref={dialog} className="pages-dialog" aria-label="All pages" onClose={() => setOpen(false)} data-lenis-prevent>
-        {open && (
-          <>
-            <button type="button" className="dialog-close" onClick={() => setOpen(false)} aria-label="Close">
-              <svg viewBox="0 0 24 24" aria-hidden><path d="M5 5l14 14M19 5L5 19" /></svg>
-            </button>
-            <PopupCard onLeave={() => setOpen(false)} />
-          </>
-        )}
+      <dialog
+        ref={dialog}
+        className="menu"
+        aria-label="Menu"
+        onClose={() => setOpen(false)}
+        onClick={(event) => { if (event.target === event.currentTarget) setOpen(false); }}
+        data-lenis-prevent
+      >
+        <Menu onLeave={() => setOpen(false)} />
       </dialog>
     </OpenPages.Provider>
   );
 }
 
-export function CardIcon() {
+/** The marigold cord that hangs from the top of the page. A click, Enter or a pull brings the menu down. */
+function Cord({ onPull }: { onPull: () => void }) {
+  const start = useRef<number | null>(null);
+  const stretch = (cord: HTMLElement, length: number) => cord.style.setProperty("--pull", `${length}px`);
+  const release = (cord: HTMLElement) => {
+    start.current = null;
+    cord.classList.remove("held");
+    stretch(cord, 0);
+  };
   return (
-    <svg className="card-icon" viewBox="0 0 24 24" aria-hidden>
-      <path d="M12 6.5V21M12 6.5C9.5 4.2 6.5 3.5 3 3.8v14.4c3.500-.3 6.5.4 9 2.8M12 6.5c2.500-2.3 5.5-3 9-2.7v14.400c-3.5-.3-6.5.4-9 2.8" />
-    </svg>
+    <button
+      type="button"
+      className="cord"
+      aria-haspopup="dialog"
+      onClick={onPull}
+      onPointerDown={(event) => {
+        start.current = event.clientY;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        event.currentTarget.classList.add("held");
+        stretch(event.currentTarget, 8);
+      }}
+      onPointerMove={(event) => {
+        if (start.current !== null) stretch(event.currentTarget, Math.min(44, Math.max(8, event.clientY - start.current)));
+      }}
+      onPointerUp={(event) => {
+        // A finger that moves gets no click, so a pull opens the menu here.
+        const pulled = start.current !== null && event.clientY - start.current > 10;
+        release(event.currentTarget);
+        if (pulled) onPull();
+      }}
+      onPointerCancel={(event) => release(event.currentTarget)}
+    >
+      <span>Menu</span>
+      <img src="/img/landing/cord.svg" alt="" draggable={false} />
+    </button>
   );
 }
 
 function Footer() {
+  const logos = sponsorTiers.flatMap((tier) => tier.logos);
   return (
     <footer className="footer">
       <div className="footer-top">
-        <Wordmark className="footer-mark" />
-        <address>
-          <p>{site.dates}<br />{site.place}</p>
-          <p>
+        <div className="footer-who">
+          <Wordmark className="footer-mark" />
+          <address>
+            {site.dates}<br />{site.place}<br />
             <a href={`mailto:${site.email}`}>{site.email}</a><br />
             <a href={site.instagram} target="_blank" rel="noreferrer">{site.handle}</a>
-          </p>
-        </address>
+          </address>
+        </div>
+        <nav className="footer-links" aria-label="Footer">
+          {footerLinks.main.map((page) => <Link key={page.href} href={page.href}>{page.name}</Link>)}
+        </nav>
+        <div className="footer-spons">
+          {logos.length > 0 ? (
+            <ul>{logos.map((item) => <li key={item.name}><img src={item.logo} alt={item.name} loading="lazy" /></li>)}</ul>
+          ) : (
+            <p>Every big wedding has generous relatives.</p>
+          )}
+          <Link className="btn btn-gold btn-small" href="/sponsor-us">Sponsor Odyssey</Link>
+        </div>
       </div>
-      <div className="footer-cols">
-        {rooms.map((room) => (
-          <nav key={room.name} aria-label={room.name}>
-            <h2>{room.name}</h2>
-            {room.pages.map((page) => <Link key={page.href} href={page.href}>{page.name}</Link>)}
-          </nav>
-        ))}
-      </div>
+      <nav className="footer-small" aria-label="Rules and policies">
+        {footerLinks.small.map((page) => <Link key={page.href} href={page.href}>{page.name}</Link>)}
+      </nav>
     </footer>
   );
 }
 
-/** A link styled as a button that opens the pop-up card instead of a page. */
+/** A link styled as a button that opens the menu instead of a page. */
 export function PagesButton({ children, className = "btn btn-line" }: { children: ReactNode; className?: string }) {
   const openPages = useOpenPages();
   return <button type="button" className={className} onClick={openPages}>{children}</button>;

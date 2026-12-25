@@ -1,4 +1,4 @@
-// Everything the menu, footer and pop-up card need to know about the site.
+// Everything the menu, the footer and the pop-up card on Home need to know about the site.
 // Change a name or a link here and it changes everywhere.
 
 export const site = {
@@ -9,6 +9,7 @@ export const site = {
   instagram: "https://instagram.com/iiitdodyssey",
   handle: "@iiitdodyssey",
   startsAt: "2027-01-30T09:00:00+05:30",
+  endsAt: "2027-02-01T00:00:00+05:30",
   maps: "https://www.google.com/maps/search/?api=1&query=IIIT-Delhi+Okhla+Phase+III",
 };
 
@@ -21,14 +22,38 @@ export const mainNav = [
   { word: "donate", href: "/shagun" },
 ];
 
+/** The footer keeps to the pages people look for at the bottom. Everything else is in the menu. */
+export const footerLinks = {
+  main: [
+    { name: "Schedule", href: "/schedule" },
+    { name: "Events", href: "/events" },
+    { name: "Passes", href: "/passes" },
+    { name: "Team", href: "/team" },
+    { name: "Sponsors", href: "/sponsors" },
+    { name: "Contact", href: "/contact" },
+    { name: "FAQs", href: "/faqs" },
+    { name: "Emergency", href: "/emergency" },
+  ],
+  small: [
+    { name: "Code of Conduct", href: "/code-of-conduct" },
+    { name: "Terms", href: "/terms" },
+    { name: "Privacy", href: "/privacy" },
+    { name: "Refunds", href: "/refunds" },
+  ],
+};
+
 export type Room = {
   name: string;
   line: string;
-  /** Left wall, right wall, right wall text and floor colours of the pop-up card room. */
+  /** Colours of the pop-up card room: left wall and its words, right wall, the link tiles on it, and the floor. */
   wall: string;
+  wallInk: string;
   side: string;
-  sideInk: string;
+  tile: string;
+  tileInk: string;
   floor: string;
+  /** The strip along the top of the left and right walls. */
+  trims: [string, string];
   picture: string;
   pages: { name: string; href: string }[];
 };
@@ -37,7 +62,7 @@ export const rooms: Room[] = [
   {
     name: "The fest",
     line: "How it began, and what’s new.",
-    wall: "#a6133a", side: "#f0a93b", sideInk: "#5d1004", floor: "#7d1f2a",
+    wall: "#a6133a", wallInk: "#fbe8cf", side: "#f0a93b", tile: "#5d1004", tileInk: "#fbe8cf", floor: "#f6d9b2", trims: ["#f0a93b", "#5d1004"],
     picture: "/img/elephant.webp",
     pages: [
       { name: "Home", href: "/" },
@@ -51,7 +76,7 @@ export const rooms: Room[] = [
   {
     name: "The functions",
     line: "On stage and off it.",
-    wall: "#2a1650", side: "#a6133a", sideInk: "#fbe8cf", floor: "#f6d9b2",
+    wall: "#2a1650", wallInk: "#fbe8cf", side: "#a6133a", tile: "#fbe8cf", tileInk: "#5d1004", floor: "#f0c987", trims: ["#f0a93b", "#f0a93b"],
     picture: "/img/dancer.webp",
     pages: [
       { name: "Schedule", href: "/schedule" },
@@ -65,7 +90,7 @@ export const rooms: Room[] = [
   {
     name: "Getting here",
     line: "Get in, get around, stay over.",
-    wall: "#5d1004", side: "#f0a93b", sideInk: "#5d1004", floor: "#f6d9b2",
+    wall: "#f0a93b", wallInk: "#5d1004", side: "#302849", tile: "#fbe8cf", tileInk: "#5d1004", floor: "#f6d9b2", trims: ["#5d1004", "#f0a93b"],
     picture: "/img/baraat.webp",
     pages: [
       { name: "Passes", href: "/passes" },
@@ -79,7 +104,7 @@ export const rooms: Room[] = [
   {
     name: "Play along",
     line: "Games, photos and bragging rights.",
-    wall: "#f0a93b", side: "#2a1650", sideInk: "#fbe8cf", floor: "#5d1004",
+    wall: "#a4456d", wallInk: "#fbe8cf", side: "#2a1650", tile: "#fbe8cf", tileInk: "#5d1004", floor: "#f0c987", trims: ["#f0a93b", "#f0a93b"],
     picture: "/img/juti.svg",
     pages: [
       { name: "Treasure Hunt", href: "/treasure-hunt" },
@@ -93,8 +118,8 @@ export const rooms: Room[] = [
   {
     name: "The family",
     line: "The people paying for and planning it.",
-    wall: "#a6133a", side: "#fbe8cf", sideInk: "#5d1004", floor: "#fbe8cf",
-    picture: "/img/emblem.webp",
+    wall: "#5d1004", wallInk: "#fbe8cf", side: "#f0a93b", tile: "#5d1004", tileInk: "#fbe8cf", floor: "#f3b7a6", trims: ["#f0a93b", "#5d1004"],
+    picture: "/img/music.webp",
     pages: [
       { name: "Organising Team", href: "/team" },
       { name: "Campus Ambassador", href: "/campus-ambassador" },
@@ -107,8 +132,8 @@ export const rooms: Room[] = [
   {
     name: "Help",
     line: "Rules, answers and numbers to call.",
-    wall: "#2a1650", side: "#f0a93b", sideInk: "#5d1004", floor: "#5d1004",
-    picture: "/img/elephant.webp",
+    wall: "#302849", wallInk: "#fbe8cf", side: "#d98a94", tile: "#5d1004", tileInk: "#fbe8cf", floor: "#f6d9b2", trims: ["#f0a93b", "#f0a93b"],
+    picture: "/img/umbrella.webp",
     pages: [
       { name: "Contact Us", href: "/contact" },
       { name: "FAQs", href: "/faqs" },

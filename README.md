@@ -33,7 +33,7 @@ It needs Node 22.18 or newer and installs nothing extra. It makes a fresh build,
 
 - every link inside the site leads to a page and section that exist
 - every picture exists, is added to git and has the same capital letters
-- the "All pages" card lists every page, and only real pages
+- the menu lists every page, and only real pages
 - no two events share an address, and every event time makes sense
 - the lists of moving pieces in `Entrances.tsx` and `motion.css` match
 
@@ -56,8 +56,8 @@ All the wording lives in `src/content`, one file per section:
 
 ## Movement
 
-- `src/components/home/Opening.tsx` and `opening-scene.ts` are the marigold curtain and the mandap that open onto Home. They play once per visit, only when it starts on Home. The timings are at the top of `opening-scene.ts`.
-- `src/components/home/hero-scene.ts` is the 3D opening of Home, where sunset turns to night and the lanterns rise. `campus-scene.ts` is the 3D map.
+- `src/components/home/Opening.tsx` is the clouds that part onto Home. They play once per visit, only when it starts on Home. The timings are at the top of the file.
+- `src/components/home/hero-scene.ts` is the 3D opening of Home, where sunset turns to golden light. `campus-scene.ts` is the 3D map.
 - `src/app/motion.css` holds the entrances, hover effects and scroll effects. `Entrances.tsx` decides when they start; its list of pieces must match the one in `motion.css`.
 - `Motion.tsx` has the arch that opens between pages, the cards that lean towards the pointer and the petals.
 - A visitor whose computer asks for reduced motion sees a still site.

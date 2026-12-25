@@ -2,7 +2,7 @@
 
 export const about = {
   lead: "For two days in January, a college campus becomes the biggest wedding venue in Delhi.",
-  home: "Odyssey is IIIT-Delhi’s annual cultural festival, with dance, music, fashion, theatre, food and games, run by students. In 2027 it returns as Band Baaja Odyssey, a grand Indian wedding with over 50 events, a star-studded Reception night, and room for everyone on the guest list.",
+  home: "Odyssey is IIIT-Delhi’s cultural festival, run by students. This year it is a wedding, and you are family.",
   body: "Odyssey is IIIT-Delhi’s annual cultural festival: dance, music, fashion, theatre, food and games, run by students. This year it dresses up as Band Baaja Odyssey, a grand Indian wedding where every guest is family.",
   numbers: [
     { value: "40,000+", label: "people came in 2024" },
