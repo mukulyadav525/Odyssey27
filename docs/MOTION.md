@@ -19,7 +19,7 @@ Movement should feel like a well-run wedding: lively, never clumsy. It comes fro
 
 | Movement | Where |
 | --- | --- |
-| Sunset clouds part and show Home, once per visit | `src/components/home/Opening.tsx`, `home.css` |
+| Sunset clouds part and show Home, once per visit, waiting 3 seconds at most for the pictures | `src/components/home/Opening.tsx`, `home.css` |
 | Home opening: 3D sunset to golden light, marigold petals, invitation and countdown | `src/components/home/Hero.tsx`, `hero-scene.ts` |
 | Past artists' names and photos keep moving sideways, with a pause button | `src/components/home/PastNames.tsx`, `home.css` |
 | Haveli shutters stand ajar and open under the pointer, or on scroll on a phone | `src/components/home/Haveli.tsx`, `home.css` |
@@ -32,7 +32,6 @@ Movement should feel like a well-run wedding: lively, never clumsy. It comes fro
 | Titles write themselves in, letter by letter | `src/components/Word.tsx`, `Heading.tsx` |
 | Pieces arrive as you scroll, numbers count up | `src/components/Entrances.tsx`, `motion.css` |
 | Menu stays in view and turns solid once you scroll, marigold string shows progress | `src/components/Shell.tsx`, `motion.css` |
-| Loading screen: sunset clouds part (first visit only, 3 seconds at most) | `src/components/Loader.tsx`, `motion.css` |
 | Countdown, sealed until the dates are out | `src/components/home/Countdown.tsx` |
 | Coins dropped in the shagun envelope | `src/components/pages/Give.tsx`, `pages.css` |
 | Smooth scrolling | Lenis, in `src/components/Shell.tsx` |

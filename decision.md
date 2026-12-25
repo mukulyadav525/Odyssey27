@@ -24,7 +24,7 @@ Sunset clouds cover the page with the Band Baaja Odyssey name on them. They part
 
 ## This changes earlier team decisions
 
-The clouds, the golden sky and the haveli replace the curtain, the night sky and the events walk listed in `docs/DECISIONS.md`. The team should agree to them before this goes to `main`.
+The clouds, the golden sky and the haveli replace the curtain, the night sky and the events walk listed in `docs/DECISIONS.md`. The clouds also replace the loading screen that `main` had, so two sets don't play in a row. The team should agree to these before they go to `main`.
 
 ## Open to change
 

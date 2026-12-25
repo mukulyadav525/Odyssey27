@@ -10,6 +10,7 @@ import { prefersStill, visit } from "@/lib/hooks";
 import { Entrances } from "./Entrances";
 import { Motion } from "./Motion";
 import { Menu } from "./Menu";
+import { Word } from "./Word";
 import { Wordmark } from "./Wordmark";
 
 const OpenPages = createContext<() => void>(() => {});
@@ -78,10 +79,10 @@ export function Shell({ children }: { children: ReactNode }) {
         <Link href="/" className="nav-mark" aria-label="Odyssey home"><img src="/img/odyssey-logo.webp" alt="" width="797" height="851" /></Link>
         <nav aria-label="Main">
           {mainNav.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.name}</Link>
+            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}><Word text={item.name} still /></Link>
           ))}
         </nav>
-        <Link href="/passes" className="nav-pass">Passes</Link>
+        <Link href="/passes" className="nav-pass"><Word text="passes" still /></Link>
         <Cord onPull={openPages} />
       </header>
       <div id="content">{children}</div>
@@ -134,7 +135,7 @@ function Cord({ onPull }: { onPull: () => void }) {
       }}
       onPointerCancel={(event) => release(event.currentTarget)}
     >
-      <span>Menu</span>
+      <Word text="menu" still />
       <img src="/img/landing/cord.svg" alt="" draggable={false} />
     </button>
   );

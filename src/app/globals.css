@@ -73,8 +73,9 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .nav-shown::before { opacity: 1; }
 .nav-mark { flex: none; }
 .nav-mark img { width: auto; height: 4.6rem; margin-block: -.4rem; }
-.nav nav { display: flex; gap: 2.5rem; margin-left: auto; }
-.nav nav a, .nav-pass { font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; text-decoration: none; color: var(--ivory); min-height: 3.75rem; display: grid; align-items: center; }
+.nav nav { display: flex; gap: 2.4rem; margin-left: auto; }
+.nav .word { flex-wrap: nowrap; }
+.nav nav a, .nav-pass { font-size: 2.1rem; text-decoration: none; color: var(--ivory); min-height: 3.75rem; display: grid; align-items: center; }
 .nav nav a { position: relative; }
 .nav nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .1rem; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--out); }
 .nav nav a[aria-current]::after { transform: none; }
@@ -86,7 +87,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 
 /* The cord that pulls the menu down. Its thread starts above the window, so a pull never shows the end of it. */
-.cord { --pull: 0px; position: relative; align-self: stretch; display: flex; align-items: center; min-height: 3.75rem; padding-right: 4.9rem; font-weight: 700; font-size: 1.375rem; color: var(--ivory); touch-action: none; user-select: none; }
+.cord { --pull: 0px; position: relative; align-self: stretch; display: flex; align-items: center; min-height: 3.75rem; padding-right: 4.9rem; font-size: 2.1rem; color: var(--ivory); touch-action: none; user-select: none; }
 .cord img { position: absolute; right: 0; top: -5.5rem; width: 4.2rem; max-width: none; transform: translateY(var(--pull)); transition: transform .55s var(--out); }
 .cord.held img { transition-duration: .08s; }
 @media (hover: hover) and (pointer: fine) { .cord:not(.held):hover img { transform: translateY(.6rem); } }
@@ -286,12 +287,14 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 
 /* Smaller screens. The design is laptop first; this keeps every page readable below that. */
+/* The menu lettering is wide, so small windows close the gaps. */
+@media (min-width: 861px) and (max-width: 1000px) { .nav { padding-inline: 1.75rem; gap: 1.25rem; } .nav nav { gap: 1.4rem; } .nav nav a, .nav-pass { font-size: 1.9rem; } .nav-pass { padding: 0 1.5rem; } }
 @media (max-width: 860px) {
   html { font-size: 11.5px; }
   :root { --gutter: 1.75rem; }
   .nav { padding: 1rem 1rem 1rem 1.75rem; gap: 1.1rem; }
-  .nav .nav-pass { font-size: 1.4rem; padding: 0 1.4rem; }
-  .cord { padding-right: 4rem; } .cord img { width: 3.6rem; }
+  .nav .nav-pass { font-size: 1.9rem; padding: 0 1.4rem; }
+  .cord { padding-right: 4rem; font-size: 1.9rem; } .cord img { width: 3.6rem; }
   /* Once the page moves, the cord is drawn up so its tassel doesn't cover the text. */
   .nav-shown .cord:not(.held) img { transform: translateY(-3.9rem); }
   .menu-sheet { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 2rem var(--gutter) 2.5rem; }

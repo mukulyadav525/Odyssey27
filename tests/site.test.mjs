@@ -4,12 +4,18 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { registerHooks } from "node:module";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { events } from "../src/content/events.ts";
-import { categories } from "../src/content/functions.ts";
-import { rooms } from "../src/content/site.ts";
+
+// The site's own files leave ".ts" off their imports. Node needs it, so it is added here.
+registerHooks({
+  resolve: (name, context, next) => next(/^\.{1,2}\//.test(name) && !/\.\w+$/.test(name) ? `${name}.ts` : name, context),
+});
+const { events } = await import("../src/content/events.ts");
+const { categories } = await import("../src/content/functions.ts");
+const { rooms } = await import("../src/content/site.ts");
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const BUILT = join(ROOT, ".next/server/app");
