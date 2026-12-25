@@ -19,7 +19,7 @@ export function CompetitionList() {
   const rows = events.filter((item) => item !== flagship && fits(item));
   return (
     <div className="wrap">
-      <Filters label="Show" options={["All", ...categories.map((item) => item.kind)]} value={kind} onChange={setKind} />
+      <Filters className="filters-gold" label="Show" options={["All", ...categories.map((item) => item.kind)]} value={kind} onChange={setKind} />
       <div className="comps" key={kind}>
         {fits(flagship) && (
           <article className="card cream comp-flag">

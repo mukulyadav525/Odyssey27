@@ -3,15 +3,16 @@ import { Word } from "./Word";
 
 type Tint = "red" | "plum" | "indigo";
 
-/** The painted sky, mandalas and rooftops that every page except Home sits on. */
-export function Page({ tint, children, className = "" }: { tint: Tint; children: ReactNode; className?: string }) {
+/** The painted sky, mandalas and rooftops that every page except Home sits on. `long` adds a second pair of rosettes further down. */
+export function Page({ tint, rosettes = tint, long = false, children, className = "" }: { tint: Tint; rosettes?: Tint; long?: boolean; children: ReactNode; className?: string }) {
   return (
     <main className={`page tint-${tint} ${className}`}>
       <div className="page-bg" aria-hidden>
         <img className="page-sky" src={`/img/sky-${tint}.webp`} alt="" />
         <div className="page-lines" />
-        <img className="rosette rosette-l" src={`/img/rosette-${tint}.webp`} alt="" />
-        <img className="rosette rosette-r" src={`/img/rosette-${tint}.webp`} alt="" />
+        {(long ? ["", "rosette-low"] : [""]).map((low) => ["rosette-l", "rosette-r"].map((side) => (
+          <img key={side + low} className={`rosette ${side} ${low}`} src={`/img/rosette-${rosettes}.webp`} alt="" />
+        )))}
       </div>
       {children}
       <Rooftops />

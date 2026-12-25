@@ -13,7 +13,7 @@
 html { font-size: clamp(11.5px, .8333vw, 21px); background: var(--night); scrollbar-color: #7a5aa0 #1a0b34; }
 html.locked { overflow: hidden; }
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font: 400 1.5rem/1.5 "DM Sans", system-ui, sans-serif; color: var(--cream); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { margin: 0; font: 400 1.6rem/1.5 "DM Sans", system-ui, sans-serif; color: var(--cream); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset, blockquote { margin: 0; padding: 0; border: 0; }
 h1, h2, h3, h4 { font-weight: 700; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; }
 p { text-wrap: pretty; }
@@ -40,11 +40,12 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .reveal { transition: opacity .7s var(--out), transform .7s var(--out); }
 @media (scripting: enabled) { .reveal:not(.seen) { opacity: 0; transform: translateY(1.75rem); } }
 .heading { font-size: 7rem; }
+.heading-centre .word { width: 100%; justify-content: center; }
 .ticket .heading { font-size: 5rem; }
 
 /* Buttons */
 .btn, .pill, .round { transition: transform .16s var(--out), background-color .2s, color .2s; user-select: none; }
-.btn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.75rem; padding: .7rem 2.1rem; border-radius: 99rem; font-weight: 700; font-size: 1.375rem; line-height: 1.2; text-decoration: none; text-align: center; border: 2px solid transparent; }
+.btn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 4.4rem; padding: .7rem 2.4rem; border-radius: 99rem; font-weight: 700; font-size: 1.5rem; line-height: 1.2; text-decoration: none; text-align: center; border: 2px solid transparent; }
 .btn-cream { background: var(--cream); color: var(--ink); }
 .btn-maroon { background: var(--ink); color: var(--cream); }
 .btn-gold { background: var(--gold); color: var(--ink); }
@@ -54,7 +55,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .text-link { font-weight: 700; text-underline-offset: .3em; text-decoration-thickness: 2px; }
 .btn-small { min-height: 3.1rem; font-size: 1.2rem; padding: .5rem 1.5rem; }
 .btns { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
-.pill { min-height: 3.4rem; padding: .5rem 1.6rem; border-radius: 99rem; font-weight: 600; font-size: 1.25rem; background: rgb(42 22 80 / .72); color: var(--cream); border: 1.5px solid rgb(251 232 207 / .28); }
+.pill { min-height: 3.9rem; padding: .5rem 1.9rem; border-radius: 99rem; font-weight: 600; font-size: 1.4rem; background: rgb(42 22 80 / .72); color: var(--cream); border: 1.5px solid rgb(251 232 207 / .28); }
 .pill[aria-pressed="true"], .pill[aria-selected="true"] { background: var(--cream); color: var(--ink); border-color: var(--cream); }
 .pills { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
 .round { width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--cream); color: var(--ink); display: grid; place-items: center; flex: none; }
@@ -105,6 +106,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .page-bg::after { content: ""; position: absolute; inset: 0; background: url("/img/grain.webp"); }
 .page-lines { position: absolute; top: -80rem; left: 50%; width: 244rem; height: 244rem; margin-left: -122rem; background: url("/img/mandala.webp") 50% 50% / contain no-repeat; opacity: .07; }
 .rosette { mask: radial-gradient(circle closest-side, #000 86%, transparent 98%); position: absolute; width: 60rem; max-width: none; top: 42rem; }
+.rosette-low { top: 135rem; }
 .rosette-l { left: -40rem; }
 .rosette-r { right: -40rem; }
 @supports (animation-timeline: scroll()) {
@@ -116,10 +118,12 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 @keyframes turn { to { transform: rotate(120deg); } }
 
 .page-head { padding: 5rem var(--gutter) 3.5rem; min-height: 21rem; }
+.page-head .page-title .word { flex-wrap: nowrap; }
 .page-title { font-size: 11rem; color: var(--ivory); }
 .page-sub { font-size: 1.875rem; line-height: 1.4; margin-top: -.9rem; max-width: 50rem; }
 .head-centre { text-align: center; display: flex; flex-direction: column; align-items: center; }
-.head-centre .page-sub { max-width: 66rem; }
+.head-centre .page-sub { max-width: 80rem; }
+.page-title + .draft { margin-top: -.5rem; } .draft + .page-sub { margin-top: .75rem; }
 .head-centre .word { justify-content: center; }
 .page-head > .btns, .page-head > .pills { margin-top: 2.25rem; }
 .page-head > .draft { margin-top: 1rem; }
@@ -274,10 +278,10 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .nav-all { display: flex; white-space: nowrap; padding: 0 1rem; margin-left: auto; } .nav .nav-pass { margin-left: 0; font-size: 1.9rem; padding: 0 1.4rem; }
   .nav nav { display: none; }
   .nav-pass { margin-left: auto; }
-  .page-title { font-size: clamp(4.6rem, 15vw, 8rem); }
+  .page-title { font-size: clamp(4.6rem, 15vw, 8rem); } .page-head .page-title .word { flex-wrap: wrap; } .page-sub { margin-top: .25rem; } .rosette { width: 34rem; } .rosette-l { left: -24rem; } .rosette-r { right: -24rem; }
   .page-head { padding-top: 4rem; min-height: 0; }
   .flank { display: none; }
-  .heading { font-size: 4.2rem; }
+  .heading, .ticket .heading { font-size: 4.2rem; }
   .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); }
   .form { grid-template-columns: minmax(0, 1fr); }
   .footer { padding: 3rem 1.75rem 3.5rem; }

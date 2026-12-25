@@ -13,7 +13,7 @@ export default function Live() {
       <PageHead title="live updates" align="left"><div className="live-clock"><span>Sample</span>{live.clock}</div></PageHead>
       <div className="wrap">
         <section className="live-now">
-          <img src="/img/dance.webp" alt="" />
+          <img src="/img/past2.webp" alt="" />
           <div className="stack"><p className="label">{live.now.where}</p><h2><Name text={live.now.title} /></h2><p>{live.now.text}</p></div>
           <Link className="btn btn-gold" href="/map">Walk me there</Link>
         </section>

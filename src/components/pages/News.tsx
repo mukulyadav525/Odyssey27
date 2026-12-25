@@ -14,8 +14,8 @@ export function News() {
     <div className="wrap">
       <Filters label="Show news about" options={kinds} value={kind} onChange={setKind} className="filters-left" />
       <div className="news">
-        <article className="stamp news-pinned">
-          <div className="cream">
+        <article className="stamp-cream news-pinned">
+          <div>
             <span className="tag">Pinned</span>
             <img src="/img/roofs.webp" alt="" />
             <h2 className="big">{announcements.pinned.title}</h2>

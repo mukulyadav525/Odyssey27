@@ -14,9 +14,9 @@ export const metadata: Metadata = { title: "Contact Us" };
 export default function Contact() {
   const road = routes.find((route) => route.from === "road");
   return (
-    <Page tint="indigo">
+    <Page tint="indigo" long>
       <PageHead title="contact us" flank="elephants" sub="Quick answers first. If yours isn’t here, write to us." />
-      <section className="wrap"><Accordion items={[0, 3, 1, 8, 5].map((i) => faqs[i])} /><Link className="btn btn-line top-gap" href="/faqs">All questions</Link></section>
+      <section className="wrap"><Accordion items={[0, 3, 1, 8, 5].map((i) => faqs[i])} look="bars" /><Link className="btn btn-line top-gap" href="/faqs">All questions</Link></section>
       <section className="wrap ticket cream section-gap">
         <div className="ticket-side stack hello">
           <h2 className="heading"><Word text="say hello" still /></h2>
@@ -31,10 +31,10 @@ export default function Contact() {
         ]} /></div>
       </section>
       <section className="wrap section">
-        <Heading text="find us" />
+        <Heading text="find us" className="heading-centre" />
         <div className="find">
           <iframe className="card" title="Map to IIIT-Delhi" src="https://www.google.com/maps?q=IIIT-Delhi,+Okhla+Phase+III,+New+Delhi&z=16&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-          <div className="card maroon stack"><h3 className="big">By road</h3><p>{road?.title}</p><ol className="numbered gold-n">{road?.steps.map((step) => <li key={step}>{step}</li>)}</ol><a className="btn btn-cream" href={site.maps} target="_blank" rel="noreferrer">Open in Google Maps</a></div>
+          <div className="card maroon stack"><h3 className="heading"><Word text="by road" still /></h3><p>{road?.title}</p><ol className="numbered gold-n">{road?.steps.map((step) => <li key={step}>{step}</li>)}</ol><a className="btn btn-cream" href={site.maps} target="_blank" rel="noreferrer">Open in Google Maps</a></div>
         </div>
         <div className="g2 grid top-gap">{routes.filter((route) => route.from === "airport" || route.from === "station").map((route) => <article key={route.from} className="card cream"><h3 className="heading"><Word text={`the ${route.from}`} still /></h3><p className="label accent">{route.title}</p><p>{route.steps[0]}</p></article>)}</div>
       </section>

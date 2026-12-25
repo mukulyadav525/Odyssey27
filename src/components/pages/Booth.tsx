@@ -9,7 +9,8 @@ type Spot = { x: number; y: number; size: number };
 
 const W = 1200, H = 1040;
 const LOOKS: Look[] = ["Shades", "Safa", "Garland", "Umbrella"];
-const BACKDROPS = [["Rani", "#a6133a"], ["Indigo", "#302849"], ["Marigold", "#f0a93b"], ["Pink", "#c56a90"]];
+const SKY = "sky";
+const BACKDROPS = [["Sunset sky", SKY], ["Rani", "#a6133a"], ["Indigo", "#302849"], ["Marigold", "#f0a93b"], ["Pink", "#c56a90"]];
 // Where each look sits on the dancer. Visitors can drag them anywhere.
 const START: Record<Look, Spot> = { Shades: { x: 545, y: 232, size: 150 }, Safa: { x: 580, y: 150, size: 220 }, Garland: { x: 620, y: 470, size: 230 }, Umbrella: { x: 880, y: 250, size: 400 } };
 
@@ -78,7 +79,7 @@ export function Booth() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
-  const art = useRef<{ dancer: HTMLImageElement; umbrella: HTMLImageElement } | null>(null);
+  const art = useRef<{ dancer: HTMLImageElement; umbrella: HTMLImageElement; sky: HTMLImageElement } | null>(null);
   const photo = useRef<HTMLImageElement | null>(null);
   const spots = useRef<Record<Look, Spot>>(structuredClone(START));
   const held = useRef<{ look: Look; dx: number; dy: number } | null>(null);
@@ -93,7 +94,7 @@ export function Booth() {
   const draw = useCallback(() => {
     const pen = canvas.current?.getContext("2d");
     if (!pen) return;
-    pen.fillStyle = backdrop;
+    pen.fillStyle = backdrop === SKY ? "#b8505a" : backdrop;
     pen.fillRect(0, 0, W, H);
     const cover = (source: CanvasImageSource, w: number, h: number, mirror = false) => {
       const scale = Math.max(W / w, H / h);
@@ -107,7 +108,8 @@ export function Booth() {
     else if (photo.current) cover(photo.current, photo.current.naturalWidth, photo.current.naturalHeight);
     else {
       pen.fillStyle = "rgb(255 240 215 / .14)";
-      for (const r of [470, 360, 250]) { pen.beginPath(); pen.arc(W / 2, H / 2, r, 0, 7); pen.fill(); }
+      if (backdrop === SKY) { if (art.current) cover(art.current.sky, art.current.sky.naturalWidth, art.current.sky.naturalHeight); }
+      else for (const r of [470, 360, 250]) { pen.beginPath(); pen.arc(W / 2, H / 2, r, 0, 7); pen.fill(); }
       if (art.current) pen.drawImage(art.current.dancer, 145, 96, 930, 930 * (1475 / 1500));
     }
     for (const look of LOOKS) if (looks.includes(look)) drawLook(pen, look, spots.current[look], art.current?.umbrella ?? null);
@@ -115,9 +117,9 @@ export function Booth() {
 
   useEffect(() => {
     let gone = false;
-    Promise.all([loadImage("/img/dancer.webp"), loadImage("/img/umbrella.webp")]).then(([dancer, umbrella]) => {
+    Promise.all([loadImage("/img/dancer.webp"), loadImage("/img/umbrella.webp"), loadImage("/img/sky.webp")]).then(([dancer, umbrella, sky]) => {
       if (gone) return;
-      art.current = { dancer, umbrella };
+      art.current = { dancer, umbrella, sky };
       draw();
     }).catch(() => {});
     return () => { gone = true; };
@@ -249,7 +251,7 @@ export function Booth() {
             ))}
           </div>
           <div className="backdrops" role="group" aria-label="Backdrop"><strong>Backdrop</strong>
-            {BACKDROPS.map(([name, colour]) => <button key={name} type="button" aria-label={name} aria-pressed={backdrop === colour} style={{ background: colour }} onClick={() => setBackdrop(colour)} />)}
+            {BACKDROPS.map(([name, colour]) => <button key={name} type="button" aria-label={name} aria-pressed={backdrop === colour} style={{ background: colour === SKY ? "url(/img/sky.webp) 50% 70% / cover" : colour }} onClick={() => setBackdrop(colour)} />)}
           </div>
           <label className="booth-size">Size of the looks
             <input type="range" min="50" max="200" defaultValue="100" onChange={(event) => {
