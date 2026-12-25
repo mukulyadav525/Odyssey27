@@ -37,9 +37,11 @@ export function News() {
   );
 }
 
-/** One email box with a button. Used for news and the artist reveal. */
-export function EmailBox({ button, tone = "gold" }: { button: string; tone?: "gold" | "cream" }) {
+/** One email box with a button. Used for news and the artist reveal. `folded` shows only the button until it is pressed. */
+export function EmailBox({ button, tone = "gold", folded = false }: { button: string; tone?: "gold" | "cream"; folded?: boolean }) {
   const [state, setState] = useState<"" | "bad" | "done">("");
+  const [open, setOpen] = useState(!folded);
+  if (!open) return <button type="button" className={`btn btn-big btn-${tone}`} onClick={() => setOpen(true)}>{button}</button>;
   return (
     <form
       className="email-box"
@@ -50,7 +52,7 @@ export function EmailBox({ button, tone = "gold" }: { button: string; tone?: "go
         setState(/^\S+@\S+\.\S+$/.test(value) ? "done" : "bad");
       }}
     >
-      <input className="text-input" type="email" name="email" placeholder="you@example.com" aria-label="Email address" aria-invalid={state === "bad" || undefined} />
+      <input className="text-input" type="email" name="email" placeholder="you@example.com" aria-label="Email address" autoFocus={folded} aria-invalid={state === "bad" || undefined} />
       <button type="submit" className={`btn btn-${tone}`}>{button}</button>
       <div role="status">
         {state === "bad" && <p className="label">Check the email address.</p>}

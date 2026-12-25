@@ -12,14 +12,14 @@ export default function PastEditions() {
   return (
     <Page tint="plum">
       <PageHead title="past editions" sub="The guest list so far." />
-      <div className="past-row wrap">
+      <div className="past-row">
         {pastPhotos.map((photo, i) => (
           <Reveal key={photo.src} delay={i * 70}>
-            <div className="stamp"><img src={photo.src} alt={photo.alt} /></div>
+            <img src={photo.src} alt={photo.alt} />
+            {i === 1 && <p><strong>40,000+</strong>people at Odyssey 2024</p>}
+            {i === 3 && <p><strong>3,000+</strong>dance and drama participants on record</p>}
           </Reveal>
         ))}
-        <p><strong>40,000+</strong>people at Odyssey 2024</p>
-        <p><strong>3,000+</strong>dance and drama participants on record</p>
       </div>
       <section className="cream band they">
         <Heading text="they were here" />

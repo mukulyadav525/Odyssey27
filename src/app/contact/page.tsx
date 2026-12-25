@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Contact Us" };
 export default function Contact() {
   const road = routes.find((route) => route.from === "road");
   return (
-    <Page tint="red">
+    <Page tint="indigo">
       <PageHead title="contact us" flank="elephants" sub="Quick answers first. If yours isn’t here, write to us." />
       <section className="wrap"><Accordion items={[0, 3, 1, 8, 5].map((i) => faqs[i])} /><Link className="btn btn-line top-gap" href="/faqs">All questions</Link></section>
       <section className="wrap ticket cream section-gap">

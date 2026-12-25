@@ -3,11 +3,12 @@
 import { useId, useState } from "react";
 import type { Faq } from "@/content/help";
 
-export function Accordion({ items }: { items: Faq[] }) {
+/** Questions that open one at a time: a single cream card, or separate night bars as on the FAQs page. */
+export function Accordion({ items, look = "list" }: { items: Faq[]; look?: "list" | "bars" }) {
   const [open, setOpen] = useState(items[0]?.q ?? "");
   const id = useId();
   return (
-    <div className="accordion">
+    <div className={`accordion ${look}`}>
       {items.map((item, i) => {
         const isOpen = open === item.q;
         return (

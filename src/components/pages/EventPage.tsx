@@ -25,7 +25,7 @@ export function EventPage({ slug }: { slug: string }) {
 function CategoryPage({ category }: { category: EventCategory }) {
   const inside = events.filter((item) => item.kind === category.kind);
   return (
-    <Page tint={category.tint} className={`tone-${category.tone}`}>
+    <Page tint="indigo" className={`tone-${category.tone}`}>
       <div className="wrap event-top">
         <Arch src={category.picture} gate={category.gate} />
         <div className="stack">
@@ -58,7 +58,7 @@ function SingleEvent({ event }: { event: FestEvent }) {
     ["Run by", event.club],
   ];
   return (
-    <Page tint={home.tint} className={`tone-${home.tone}`}>
+    <Page tint="indigo" className={`tone-${home.tone}`}>
       <div className="wrap event-top">
         <Arch src={home.picture} gate={home.gate} />
         <div className="stack">

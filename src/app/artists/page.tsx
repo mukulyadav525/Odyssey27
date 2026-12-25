@@ -12,12 +12,13 @@ export default function Artists() {
   return (
     <Page tint="indigo" className="artists">
       <section className="nirvana">
+        <img className="nirvana-stage" src="/img/past4.webp" alt="" />
         <div className="nirvana-beams" aria-hidden><i /><i /><i /><i /><i /></div>
         <h1 className="page-title"><Word text="nirvana night" /></h1>
         <p className="nirvana-ask">Who walks out last?</p>
         <p className="page-sub">One star artist closes the wedding. The name stays sealed until the reveal.</p>
         <Envelopes />
-        <EmailBox button="Tell me when it drops" />
+        <EmailBox button="Tell me when it drops" folded />
       </section>
       <section className="cream band">
         <div className="wrap classical">

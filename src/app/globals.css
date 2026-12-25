@@ -39,7 +39,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
 .reveal { transition: opacity .7s var(--out), transform .7s var(--out); }
 @media (scripting: enabled) { .reveal:not(.seen) { opacity: 0; transform: translateY(1.75rem); } }
-.heading { font-size: 5rem; }
+.heading { font-size: 7rem; }
+.ticket .heading { font-size: 5rem; }
 
 /* Buttons */
 .btn, .pill, .round { transition: transform .16s var(--out), background-color .2s, color .2s; user-select: none; }
@@ -96,15 +97,16 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .wrap { width: min(100% - 2 * var(--gutter), 100rem); margin-inline: auto; }
 .section { padding-block: 5.5rem; }
 .page-bg { position: absolute; inset: 0; z-index: -1; overflow: clip; }
-.tint-red .page-bg { background: linear-gradient(#7a2430, #9c3b38 70rem, #7a2329 160rem, #6a1d2b 100%); }
-.tint-plum .page-bg { background: linear-gradient(#4a2440, #9a4a78 80rem, #6f2f5c 170rem, #4b2048 100%); }
-.tint-indigo .page-bg { background: linear-gradient(#33294f, #6a5fa6 80rem, #4a3f80 170rem, #342a5c 100%); }
-.page-sky { position: absolute; top: 0; left: 0; width: 100%; height: 68rem; object-fit: cover; mask-image: linear-gradient(#000 55%, transparent); opacity: .8; }
-.tint-red .page-sky { filter: brightness(.62) saturate(1.1); opacity: .92; }
-.page-lines { position: absolute; inset: 0; background: url("/img/mandala.webp") 50% 4rem / 92rem no-repeat; opacity: .1; }
-.rosette { mask: radial-gradient(circle closest-side, #000 86%, transparent 98%); position: absolute; width: 38rem; top: 48rem; opacity: .85; }
-.rosette-l { left: -24rem; }
-.rosette-r { right: -24rem; }
+.tint-red .page-bg { background: #5d1004; }
+.tint-plum .page-bg { background: #4a2440; }
+.tint-indigo .page-bg { background: #33294f; }
+/* One painted sky over the whole page, as in Figma: dark at the top, bright clouds behind the rooftops */
+.page-sky { position: absolute; top: 0; left: -53.3%; width: 206.6%; max-width: none; height: calc(100% - 9rem); object-fit: cover; }
+.page-bg::after { content: ""; position: absolute; inset: 0; background: url("/img/grain.webp"); }
+.page-lines { position: absolute; top: -80rem; left: 50%; width: 244rem; height: 244rem; margin-left: -122rem; background: url("/img/mandala.webp") 50% 50% / contain no-repeat; opacity: .07; }
+.rosette { mask: radial-gradient(circle closest-side, #000 86%, transparent 98%); position: absolute; width: 60rem; max-width: none; top: 42rem; }
+.rosette-l { left: -40rem; }
+.rosette-r { right: -40rem; }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .rosette { animation: turn linear both; animation-timeline: scroll(root); }
@@ -114,8 +116,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 @keyframes turn { to { transform: rotate(120deg); } }
 
 .page-head { padding: 5rem var(--gutter) 3.5rem; min-height: 21rem; }
-.page-title { font-size: 9rem; color: var(--ivory); }
-.page-sub { font-size: 1.875rem; line-height: 1.4; margin-top: .5rem; max-width: 50rem; }
+.page-title { font-size: 11rem; color: var(--ivory); }
+.page-sub { font-size: 1.875rem; line-height: 1.4; margin-top: -.9rem; max-width: 50rem; }
 .head-centre { text-align: center; display: flex; flex-direction: column; align-items: center; }
 .head-centre .page-sub { max-width: 66rem; }
 .head-centre .word { justify-content: center; }

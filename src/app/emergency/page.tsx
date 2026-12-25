@@ -10,7 +10,7 @@ const tel = (number: string) => `tel:${number.startsWith("0") ? `+91${number.sli
 
 export default function Emergency() {
   return (
-    <Page tint="red" className="calm">
+    <Page tint="red" className="calm solid-nav">
       <section className="wrap sos">
         <div className="stack"><h1>Someone in danger? Call now.</h1><p className="mid">Police, ambulance and fire. One number, free, all day and night.</p><a className="btn btn-cream" href="tel:112">Call 112</a></div>
         <a href="tel:112" aria-label="Call 112" className="sos-number">112</a>

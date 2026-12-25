@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Events" };
 
 export default function Events() {
   return (
-    <Page tint="red">
+    <Page tint="indigo">
       <PageHead title="events" flank="baraat" sub={`${events.length} of them, behind seven gates.`}>
         <div className="btns">
           <Link className="btn btn-cream" href="/competitions">All competitions</Link>

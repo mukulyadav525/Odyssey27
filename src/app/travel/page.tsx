@@ -20,6 +20,12 @@ export default function Travel() {
               <div className="route-how cream">
                 <h3 className="mid">{route.title}</h3>
                 {route.steps.length > 1 ? <ol>{route.steps.map((step) => <li key={step}>{step}</li>)}</ol> : <p>{route.steps[0]}</p>}
+                {route.from === "metro" && (
+                  <figure className="metro-map">
+                    <img src="/img/metro-map.webp" width={345} height={231} alt="Map of the way from Govindpuri Metro Station to IIIT-Delhi, along Okhla Phase 3 Road" />
+                    <figcaption><dl><dt>From</dt><dd>Govindpuri Metro Station</dd><dt>Distance</dt><dd>950 m</dd><dt>Time</dt><dd>About 5 minutes</dd></dl></figcaption>
+                  </figure>
+                )}
               </div>
             </article>
           </Reveal>

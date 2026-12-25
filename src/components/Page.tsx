@@ -5,11 +5,10 @@ type Tint = "red" | "plum" | "indigo";
 
 /** The painted sky, mandalas and rooftops that every page except Home sits on. */
 export function Page({ tint, children, className = "" }: { tint: Tint; children: ReactNode; className?: string }) {
-  const sky = { red: "sky", plum: "sky-plum", indigo: "sky-indigo" }[tint];
   return (
     <main className={`page tint-${tint} ${className}`}>
       <div className="page-bg" aria-hidden>
-        <img className="page-sky" src={`/img/${sky}.webp`} alt="" />
+        <img className="page-sky" src={`/img/sky-${tint}.webp`} alt="" />
         <div className="page-lines" />
         <img className="rosette rosette-l" src={`/img/rosette-${tint}.webp`} alt="" />
         <img className="rosette rosette-r" src={`/img/rosette-${tint}.webp`} alt="" />

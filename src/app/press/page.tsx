@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { DemoForm } from "@/components/Form";
 import { Heading } from "@/components/Heading";
-import { Page } from "@/components/Page";
+import { Arch, Page } from "@/components/Page";
 import { CopyParagraph, Logos, Swatches } from "@/components/pages/PressKit";
 import { Word } from "@/components/Word";
-import { Wordmark } from "@/components/Wordmark";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = { title: "Media & Press" };
@@ -16,18 +14,20 @@ export default function Press() {
       <div className="wrap press-top">
         <div className="stack">
           <h1 className="page-title"><Word text="media and press" /></h1>
-          <p className="big">Everything you need to write about us, and a pass to come see it.</p>
+          <p className="big press-ask">Everything you need to write about us, and a pass to come see it.</p>
           <p>Student journalists, bloggers, photographers and newsrooms are welcome. Ask for a press pass and we’ll get back to you before the fest.</p>
-          <a className="btn btn-cream" href="#press-pass">Request a press pass</a>
+          <a className="btn btn-gold" href="#press-pass">Request a press pass</a>
         </div>
-        <div className="lanyard" aria-hidden><i /><div className="cream"><Wordmark /><b>PRESS</b><p>Your name<br />Your publication</p><small>{site.dates}</small></div></div>
+        <div className="lanyard" aria-hidden>
+          <svg viewBox="0 0 200 320"><path d="M20 0L92 300M180 0L108 300" /><rect x="84" y="292" width="32" height="28" rx="5" /></svg>
+          <div className="cream"><b><Word text="press" still /></b><Arch src="/img/roofs.webp" /><p>Your name</p><span>Your publication</span><small>{site.dates}</small></div>
+        </div>
       </div>
       <CopyParagraph />
       <section className="wrap section">
         <Heading text="the press kit" />
         <Logos />
         <Swatches />
-        <div className="btns top-gap"><Link className="btn btn-cream" href="/gallery">Open the photos</Link><p>Credit: Odyssey, IIIT-Delhi</p></div>
       </section>
       <section id="press-pass" className="wrap ticket cream">
         <div className="ticket-side stack"><Heading text="press pass" /><p>Tell us who you write or shoot for.</p></div>

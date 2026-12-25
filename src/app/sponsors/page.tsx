@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Sponsors" };
 
 export default function Sponsors() {
   return (
-    <Page tint="red">
+    <Page tint="plum">
       <PageHead title="sponsors" flank="elephants" sub="The families who make this wedding possible." />
       <div className="wrap tiers">
         {sponsorTiers.map((tier) => (

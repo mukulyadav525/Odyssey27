@@ -41,9 +41,9 @@ export const roles = [
   { name: "Associate", role: "Backs an event", text: "Your logo with an event, plus screens and campus announcements." },
 ];
 export const ownIdeas = [
-  { title: "A stall in Halwai Gali", text: "Games, giveaways and samples in the food street, both days.", picture: "/img/food.webp" },
-  { title: "A photo booth", text: "The queue everyone posts from, dressed as your brand.", picture: "/img/dance.webp" },
-  { title: "A workshop", text: "Teach something. Students remember it longer than a banner.", picture: "/img/art.webp" },
+  { title: "A stall in Halwai Gali", text: "Games, giveaways and samples in the food street, both days." },
+  { title: "A photo booth", text: "The queue everyone posts from, dressed as your brand." },
+  { title: "A workshop", text: "Teach something. Students remember it longer than a banner." },
 ];
 
 export const pressParagraph = "Odyssey is IIIT-Delhi’s annual cultural festival. In 2027 it returns as Band Baaja Odyssey, a two-day fest styled as a grand Indian wedding, with over 50 events and a Nirvana Night finale. Odyssey 2024 drew more than 40,000 people.";

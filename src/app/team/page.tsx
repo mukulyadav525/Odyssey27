@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Organising Team" };
 
 export default function Team() {
   return (
-    <Page tint="red" className="sky-low">
+    <Page tint="red">
       <PageHead title="our team" flank="baraat" />
       <TeamGrid />
     </Page>
