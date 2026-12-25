@@ -1,0 +1,32 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/23rvdfzvkwn0p.js"
+4:"/_next/static/chunks/1vs3_8cskb-fe.js"
+5:"/_next/static/chunks/125p3rkuvpra8.js"
+6:"/_next/static/chunks/0rji0r20-b2k6.js"
+7:I[39756,["$3","$4","$5","$6"],"default"]
+8:I[37457,["$3","$4","$5","$6"],"default"]
+d:"/_next/static/chunks/3yt7oli06_9ls.js"
+e:I[76699,["$3","$4","$5","$6","$d"],"Heading"]
+f:I[22016,["$3","$4","$5","$6","$d"],""]
+10:I[97367,["$3","$4","$5","$6"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$3","$4","$5","$6"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$3","$4","$5","$6"],"$16"]
+18:I[27201,["$3","$4","$5","$6"],"IconMark"]
+:HL["/img/sky-red.webp","image"]
+:HL["/img/rosette-red.webp","image"]
+a:X
+a:C
+b:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","main",null,{"className":"page tint-red calm solid-nav","children":[["$","div",null,{"className":"page-bg","aria-hidden":true,"children":[["$","img",null,{"className":"page-sky","src":"/img/sky-red.webp","alt":""}],["$","div",null,{"className":"page-lines"}],[[["$","img","rosette-l",{"className":"rosette rosette-l ","src":"/img/rosette-red.webp","alt":""}],["$","img","rosette-r",{"className":"rosette rosette-r ","src":"/img/rosette-red.webp","alt":""}]]]]}],[["$","section",null,{"className":"rani sos","children":["$","div",null,{"className":"wrap","children":[["$","h1",null,{"children":"Someone in danger? Call now."}],["$","a",null,{"href":"tel:112","aria-label":"Call 112","className":"sos-number","children":"112"}],["$","div",null,{"className":"stack","children":[["$","p",null,{"children":"Police, ambulance and fire. One number, free, all day and night."}],["$","a",null,{"className":"btn btn-gold btn-big","href":"tel:112","children":"Call 112"}]]}]]}]}],["$","section",null,{"className":"wrap card cream strip security","children":[["$","div",null,{"children":[["$","h2",null,{"children":"On campus, call security first"}],["$","a",null,{"href":"tel:+911126907592","children":"+91 11 2690 7592"}],["$","p",null,{"children":"From a campus phone, dial 592. They know the gates and the shortest way to you."}]]}],["$","a",null,{"className":"btn btn-maroon btn-big","href":"tel:+911126907592","children":"Call security"}]]}],["$","div",null,{"className":"wrap g3 grid helplines","children":[["$","section","Women’s helpline",{"className":"card gold","children":[["$","h2",null,{"children":"Women’s helpline"}],["$","strong",null,{"children":"181"}],["$","a",null,{"className":"btn btn-maroon","href":"tel:181","aria-label":"Call Women’s helpline","children":"Call"}]]}],["$","section","Mental health, Tele-MANAS",{"className":"card indigo","children":[["$","h2",null,{"children":"Mental health, Tele-MANAS"}],["$","strong",null,{"children":"14416"}],["$","a",null,{"className":"btn btn-cream","href":"tel:14416","aria-label":"Call Mental health, Tele-MANAS","children":"Call"}]]}],["$","section","IIIT-Delhi switchboard",{"className":"card maroon","children":[["$","h2",null,{"children":"IIIT-Delhi switchboard"}],["$","strong",null,{"children":"011 2690 7400"}],["$","a",null,{"className":"btn btn-cream","href":"tel:+911126907400","aria-label":"Call IIIT-Delhi switchboard","children":"Call"}]]}]]}],["$","section",null,{"className":"wrap section","children":[["$","$Le",null,{"text":"while you wait"}],["$","ol",null,{"className":"g3 grid wait","children":[["$","li","Say where you are",{"className":"card maroon","children":[["$","h3",null,{"className":"mid","children":"Say where you are"}],["$","p",null,{"children":"Name the nearest stop on the campus map: the gate, the Mandap, Halwai Gali."}]]}],["$","li","Stay with them",{"className":"card maroon","children":[["$","h3",null,{"className":"mid","children":"Stay with them"}],["$","p",null,{"children":"Keep people back and wave down a volunteer."}]]}],["$","li","Do not post it",{"className":"card maroon","children":[["$","h3",null,{"className":"mid","children":"Do not post it"}],["$","p",null,{"children":"Call first. Share nothing that shows who it is."}]]}]]}],["$","div",null,{"className":"btns","children":[["$","$Lf",null,{"className":"btn btn-cream","href":"/map","children":"Open the campus map"}],["$","p",null,{"className":"draft","children":"Still to add before launch: the first aid point and the fest control room number."}]]}]]}]],["$","div",null,{"className":"rooftops","aria-hidden":true,"children":[["$","img",null,{"src":"/img/roofs.webp","alt":"","loading":"lazy"}],["$","div",null,{"className":"swirl"}]]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/3yt7oli06_9ls.js","async":true}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$b"}}]]
+1:[["children",{"s":"emergency","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#2a1650"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Emergency Contacts | Odyssey’27"}],["$","meta","1",{"name":"description","content":"IIIT-Delhi’s annual cultural festival returns as the biggest wedding of the season. Two days, over 50 events. Dates revealing soon."}],["$","link","2",{"rel":"icon","href":"/img/emblem.webp"}],["$","$L18","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$b"}},"u":"$@1a","b":"lDKiAobEBr-u7KsRUM1Le"}
+12:null
+1a:true
+b:300
+b:C
+9:"$undefined"
+19:"$undefined"
+13:"$undefined"

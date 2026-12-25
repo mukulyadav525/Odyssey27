@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,96199,a=>{"use strict";var b=a.i(43476),c=a.i(30911);a.s(["Reveal",0,function({children:a,className:d="",delay:e=0,style:f}){let[g,h]=(0,c.E)();return(0,b.jsx)("div",{ref:g,className:`reveal ${h?"seen":""} ${d}`,style:{...f,transitionDelay:`${e}ms`},children:a})}])}]);

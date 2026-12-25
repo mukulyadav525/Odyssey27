@@ -1,0 +1,8 @@
+:HL["/_next/static/chunks/24g2cwpc7ta2j.css","style"]
+:HC["/",""]
+:HL["/img/sky-indigo.webp","image"]
+:HL["/img/rosette-indigo.webp","image"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"art","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"events","h":262208,"c":"$Q2"}]]
+0:{"b":"lDKiAobEBr-u7KsRUM1Le","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

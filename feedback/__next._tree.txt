@@ -1,0 +1,10 @@
+:HL["/_next/static/chunks/24g2cwpc7ta2j.css","style"]
+:HC["/",""]
+:HL["/img/sky-indigo.webp","image"]
+:HL["/img/rosette-indigo.webp","image"]
+:HL["/img/sky-plum.webp","image"]
+:HL["/img/rosette-plum.webp","image"]
+:HL["/img/elephant.webp","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"feedback","h":64,"c":"$Q2"}]]
+0:{"b":"lDKiAobEBr-u7KsRUM1Le","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
