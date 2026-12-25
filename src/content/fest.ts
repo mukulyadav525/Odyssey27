@@ -1,13 +1,13 @@
 // Home, About, Past Editions, Aftermovies, Gallery and Announcements.
 
 export const about = {
-  lead: "For two days in January, a college campus becomes the biggest wedding venue in Delhi.",
-  home: "Odyssey is IIIT-Delhi’s annual cultural festival, with dance, music, fashion, theatre, food and games, run by students. In 2027 it returns as Band Baaja Odyssey, a grand Indian wedding with over 50 events, a star-studded Reception night, and room for everyone on the guest list.",
+  lead: "For two days, a college campus becomes the biggest wedding venue in Delhi.",
+  home: "IIIT-Delhi’s cultural festival returns as a grand Indian wedding: dance, music, theatre, food, games and one big Reception night.",
   body: "Odyssey is IIIT-Delhi’s annual cultural festival: dance, music, fashion, theatre, food and games, run by students. This year it dresses up as Band Baaja Odyssey, a grand Indian wedding where every guest is family.",
   numbers: [
     { value: "40,000+", label: "people came in 2024" },
     { value: "50+", label: "events planned for 2027" },
-    { value: "50,000+", label: "guests expected this January" },
+    { value: "50,000+", label: "guests expected" },
   ],
 };
 
@@ -63,11 +63,11 @@ export const gallery = [
 
 export const announcements = {
   pinned: {
-    title: "The wedding date is set: 30 and 31 January 2027",
+    title: "The wedding date is revealing soon",
     text: "Odyssey returns as Band Baaja Odyssey. Two days, over 50 events and one very large guest list at IIIT-Delhi, Okhla.",
   },
   items: [
-    { kind: "Team", title: "The organising committee is here", text: "24 people across 10 teams are planning the wedding.", href: "/team" },
+    { kind: "Team", title: "The organising committee is here", text: "25 people across 10 teams are planning the wedding.", href: "/team" },
     { kind: "Campus", title: "Campus ambassador applications", text: "Opening soon. Bring your college to the baraat.", href: "/campus-ambassador" },
     { kind: "Artists", title: "Nirvana Night artist", text: "To be announced. You will hear it here first.", href: "/artists" },
     { kind: "Passes", title: "Pass prices and dates", text: "To be announced.", href: "/passes" },

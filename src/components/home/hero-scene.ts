@@ -19,6 +19,8 @@ const plainVertex = /* glsl */ `
 const skyFragment = /* glsl */ `
   varying vec2 vUv;
   uniform sampler2D uMap; uniform float uTime, uNight;
+  // The sky stops at a warm dusk. Only the lanterns see the whole night.
+  const float DUSK = 0.5;
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   void main() {
     // Clouds stream slowly outward from the sun. Two copies cross-fade so the loop never shows.
@@ -36,13 +38,15 @@ const skyFragment = /* glsl */ `
     float h = hash(floor(cell));
     float star = step(0.988, h) * smoothstep(0.32, 0.0, length(fract(cell) - 0.5)) * smoothstep(0.42, 0.75, vUv.y);
     night += star * (0.45 + 0.35 * sin(uTime * 1.3 + h * 900.0)) * (1.0 - smoothstep(0.3, 0.62, light));
-    gl_FragColor = vec4(mix(day, night, uNight), 1.0);
+    gl_FragColor = vec4(mix(day, night, uNight * DUSK), 1.0);
   }
 `;
 
 const roofsFragment = /* glsl */ `
   varying vec2 vUv;
   uniform sampler2D uMap; uniform float uTime, uNight, uHaze;
+  // The sky stops at a warm dusk. Only the lanterns see the whole night.
+  const float DUSK = 0.5;
   float warm(vec3 c) { return smoothstep(0.10, 0.34, c.r - c.b) * smoothstep(0.45, 0.75, c.r); }
   void main() {
     vec4 c = texture2D(uMap, vUv);
@@ -53,8 +57,8 @@ const roofsFragment = /* glsl */ `
     night = mix(night, min(c.rgb * 1.3, 1.0) * flicker, lit);
     vec4 soft = texture2D(uMap, vUv, 4.0), wide = texture2D(uMap, vUv, 5.4);
     night += vec3(1.0, 0.52, 0.16) * (warm(soft.rgb) * 0.34 + warm(wide.rgb) * 0.30) * flicker;
-    vec3 colour = mix(c.rgb, night, uNight);
-    colour = mix(colour, mix(vec3(0.86, 0.42, 0.40), vec3(0.24, 0.14, 0.42), uNight), uHaze);
+    vec3 colour = mix(c.rgb, night, uNight * DUSK);
+    colour = mix(colour, mix(vec3(0.86, 0.42, 0.40), vec3(0.24, 0.14, 0.42), uNight * DUSK), uHaze);
     gl_FragColor = vec4(colour, c.a);
   }
 `;
@@ -247,8 +251,8 @@ export async function createHeroScene(canvas: HTMLCanvasElement): Promise<HeroSc
       mesh.position.set(0, -view.high / 2 + w / roofAspect / 2 - view.high * foot, -depth);
     };
     place(roofs, DEPTH.roofs, 1.06, 0.4, 0.015);
-    place(haze, DEPTH.haze, 0.86, 0.3, -0.13);
-    haze.position.x = fit(DEPTH.haze).wide * 0.05;
+    place(haze, DEPTH.haze, 1.12, 0.34, -0.07);
+    haze.position.x = fit(DEPTH.haze).wide * 0.04;
 
     const near = fit(DEPTH.elephants);
     const w = Math.min(near.wide * 0.205, near.high * 0.42), h = w * (887 / 1250);
@@ -271,7 +275,7 @@ export async function createHeroScene(canvas: HTMLCanvasElement): Promise<HeroSc
     const step = Math.min(0.05, (now - last) / 1000);
     last = now;
     time.value += step;
-    const ease = 1 - Math.exp(-step * 9);
+    const ease = 1 - Math.exp(-step * 18);
     progress += (target - progress) * ease;
     eased.lerp(pointer, 1 - Math.exp(-step * 3));
     render();

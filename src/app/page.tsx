@@ -21,8 +21,8 @@ export default function Home() {
             <Reveal><p className="h-lead"><Typed text={about.lead} /></p></Reveal>
             <Reveal delay={80}><p className="h-body">{about.home}</p></Reveal>
             <Reveal delay={140} className="btns">
-              <Link className="btn btn-maroon" href="/about">Walk through the venue</Link>
-              <Link className="btn btn-line" href="/passes">Get a pass</Link>
+              <Link className="btn btn-rani btn-big" href="/passes">Get your pass</Link>
+              <Link className="text-link" href="/about">More about Odyssey</Link>
             </Reveal>
           </div>
           <Reveal className="h-dancer">

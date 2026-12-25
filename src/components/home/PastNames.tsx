@@ -1,56 +1,26 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useRef, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { pastArtists, pastPhotos } from "@/content/fest";
-import { prefersStill } from "@/lib/hooks";
 import { Heading } from "../Heading";
 import { Reveal } from "../Reveal";
 
 const rows = [pastArtists.slice(0, 4), pastArtists.slice(4, 8), pastArtists.slice(8)];
 
-/** Past editions: the names slide sideways as the page scrolls. */
+/** Past editions: three rows of names run past each other, and the photos grow under the pointer. */
 export function PastNames() {
-  const section = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const element = section.current;
-    if (!element || prefersStill()) return;
-    const lines = [...element.querySelectorAll<HTMLElement>(".names-row")];
-    let frame = 0;
-    const move = () => {
-      frame = 0;
-      const box = element.getBoundingClientRect();
-      if (box.bottom < -200 || box.top > innerHeight + 200) return;
-      const passed = (innerHeight - box.top) / (innerHeight + box.height);
-      lines.forEach((line, i) => {
-        const spare = Math.max(line.scrollWidth - innerWidth, innerWidth * 0.12);
-        const share = i % 2 ? 1 - passed : passed;
-        line.style.transform = `translate3d(${-share * spare}px, 0, 0)`;
-      });
-    };
-    const queue = () => { if (!frame) frame = requestAnimationFrame(move); };
-    move();
-    addEventListener("scroll", queue, { passive: true });
-    addEventListener("resize", queue);
-    return () => {
-      cancelAnimationFrame(frame);
-      removeEventListener("scroll", queue);
-      removeEventListener("resize", queue);
-    };
-  }, []);
-
   return (
-    <section ref={section} className="h-past">
+    <section className="h-past">
       <img className="umbrella umbrella-left" src="/img/umbrella.webp" alt="" />
       <img className="umbrella" src="/img/umbrella.webp" alt="" />
       <div className="wrap h-past-head">
         <Heading text="past editions" />
-        <p>They have all been on our stage.</p>
       </div>
       <div className="names">
         {rows.map((row, i) => (
-          <p key={i} className="names-row">{row.map((name) => <span key={name}>{name}</span>)}</p>
+          <div key={i} className="names-row">
+            {/* The row is laid twice, so it can run on without a gap. */}
+            {[0, 1].map((copy) => <p key={copy} aria-hidden={copy === 1}>{[...row, ...row].map((name, n) => <span key={n} aria-hidden={n >= row.length}>{name}</span>)}</p>)}
+          </div>
         ))}
       </div>
       <div className="wrap h-past-foot">

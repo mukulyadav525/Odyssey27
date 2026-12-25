@@ -12,7 +12,8 @@
 ::view-transition-group(root) { animation-duration: .78s; }
 ::view-transition-old(root) { animation: step-back .78s var(--inout) both; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-@keyframes step-back { to { filter: brightness(.45); transform: scale(1.06); } }
+::view-transition { background: var(--night); }
+@keyframes step-back { to { opacity: .4; transform: scale(1.06); } }
 
 .shower { position: fixed; z-index: 90; inset: 0; pointer-events: none; overflow: hidden; }
 .shower i { position: absolute; left: 0; top: 0; width: 16px; height: 9px; border-radius: 80% 20% 80% 20%; }
@@ -33,6 +34,20 @@
   .h-photos .stamp:hover, .past-row .stamp:hover, .tier .stamp:hover, .pins li:hover, .luggage article:hover { translate: 0 -.5rem; }
   .envelope:not(.opened):hover .env-flap { transform: rotateX(24deg); }
 }
+
+/* The welcome screen. Without scripts it never shows. */
+.loader { display: none; }
+@media (scripting: enabled) {
+  .loader { position: fixed; z-index: 80; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2rem; color: var(--ivory); overflow: hidden; }
+  .loader > :not(.cloud) { position: relative; transition: opacity .3s; }
+  .cloud { position: absolute; inset: 0 49.9% 0 0; background: #b8505a url("/img/sky.webp") 0 40% / 100vw 100vh; transition: transform .9s var(--inout); } .cloud-r { inset: 0 0 0 49.9%; background-position: 100% 40%; }
+  .loader img { width: 10rem; animation: turn-round 9s linear infinite; }
+  .loader svg { width: min(30rem, 70vw); }
+  .loader i { width: 18rem; height: .6rem; background: radial-gradient(circle, var(--gold) .2rem, transparent .22rem) 0 0 / .9rem 100%; animation: string-fill 1.4s var(--inout) infinite; }
+  .loader-leaving { pointer-events: none; } .loader-leaving > :not(.cloud) { opacity: 0; } .loader-leaving .cloud-l { transform: translateX(-101%); } .loader-leaving .cloud-r { transform: translateX(101%); }
+  .loader-on ~ #content :is(.wm-top, .wm-bottom, .hero-base, .word-in path, .flank, [data-seen]) { animation-play-state: paused; }
+}
+@keyframes string-fill { from { clip-path: inset(0 100% 0 0); } 60%, to { clip-path: inset(0 0 0 0); } }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   /* Coming into view. Entrances.tsx marks each piece with data-seen. Its list and this one must match. */

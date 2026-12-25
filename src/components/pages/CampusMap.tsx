@@ -5,31 +5,28 @@ import { useEffect, useRef, useState } from "react";
 import { days, running } from "@/content/events";
 import { stops, type MapStop } from "@/content/getting-here";
 import { prefersStill } from "@/lib/hooks";
-import { Filters } from "../Filters";
-import { Word } from "../Word";
+import { Name } from "../Name";
 import type { CampusScene } from "./campus-scene";
 
 const SHOWN = 6;
 
-/** What happens at a stop on one day, first thing first. */
-function programme(stop: MapStop, day: 1 | 2) {
-  const sessions = running(day).filter(({ session }) => stop.venues.includes(session.venue));
-  return [
-    ...sessions.map(({ event, session }) => ({ label: `${session.from} to ${session.to}`, title: event.name, note: session.venue })),
-    ...(stop.always ?? []).filter((item) => !item.day || item.day === day),
-  ];
+/** What happens at a stop, over both days, first thing first. */
+function programme(stop: MapStop) {
+  return days.flatMap(({ day, name }) => [
+    ...running(day).filter(({ session }) => stop.venues.includes(session.venue)).map(({ event, session }) => ({ label: `${name}, ${session.from}`, title: event.name, note: session.venue })),
+    ...(stop.always ?? []).filter((item) => (item.day ?? 1) === day).map((item) => ({ ...item, label: item.day ? `${name}, ${item.label.toLowerCase()}` : "Both days" })),
+  ]);
 }
 
 /** The 3D campus. The model draws the ground; the name tags are real buttons placed over it. */
 export function CampusMap() {
   const [stopId, setStopId] = useState("mandap");
-  const [day, setDay] = useState<string>(days[0].name);
   const [failed, setFailed] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const tags = useRef<HTMLDivElement>(null);
   const scene = useRef<CampusScene | null>(null);
   const stop = stops.find((item) => item.id === stopId) ?? stops[0];
-  const now = programme(stop, days.find((item) => item.name === day)?.day ?? 1);
+  const now = programme(stop);
 
   useEffect(() => {
     let gone = false;
@@ -57,7 +54,6 @@ export function CampusMap() {
   return (
     <div className="wrap campus">
       <div className="campus-view">
-        <Filters label="Day" options={days.map((item) => item.name)} value={day} onChange={setDay} className="filters-left" />
         <canvas ref={canvas} aria-label="3D sketch of the campus. Drag to turn it." role="img" />
         <div ref={tags} className="campus-tags">
           {stops.map((item) => (
@@ -75,10 +71,10 @@ export function CampusMap() {
         {failed && <p className="card night">Your browser could not draw the 3D map. Pick a stop above to see what is on.</p>}
       </div>
       <section className="card cream campus-panel" aria-live="polite">
-        <div key={stop.id} className="campus-info"><h2><Word text={stop.name} /></h2><p>{stop.text}</p></div>
-        <ul key={stop.id + day}>{now.slice(0, SHOWN).map((item) => <li key={item.label + item.title}><span className="label accent">{item.label}</span><strong>{item.title}</strong><span>{item.note}</span></li>)}
+        <div key={`${stop.id}-about`} className="campus-info"><h2><Name text={stop.name} /></h2><p>{stop.text}</p></div>
+        <ul key={`${stop.id}-list`}>{now.slice(0, SHOWN).map((item) => <li key={item.label + item.title}><span className="label accent">{item.label}</span><strong>{item.title}</strong><span>{item.note}</span></li>)}
           {now.length > SHOWN && <li><Link href="/schedule">{now.length - SHOWN} more on the schedule</Link></li>}
-          {now.length === 0 && <li>Nothing planned here on {day}.</li>}
+          {now.length === 0 && <li>Nothing planned here yet.</li>}
         </ul>
         <button type="button" className="btn btn-maroon" onClick={() => { scene.current?.walk(stop.id); canvas.current?.scrollIntoView({ block: "center", behavior: "smooth" }); }}>Walk me there</button>
       </section>

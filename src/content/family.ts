@@ -2,17 +2,17 @@
 
 /** To add a photo, put the file in public/img/team and set `photo: "/img/team/name.webp"`. */
 export const team: { team: string; people: { name: string; role?: string; photo?: string }[] }[] = [
-  { team: "Convenors", people: [{ name: "Prerak Tanwar", role: "Convenor" }, { name: "Yuvraj Singh", role: "Convenor" }] },
-  { team: "Treasurer", people: [{ name: "Garv Jain", role: "Treasurer" }] },
+  { team: "Convenors", people: [{ name: "Prerak Tanwar", role: "Convenor", photo: "/img/team/prerak-tanwar.webp" }, { name: "Yuvraj Singh", role: "Convenor", photo: "/img/team/yuvraj-singh.webp" }] },
+  { team: "Treasurer", people: [{ name: "Garv Jain", role: "Treasurer", photo: "/img/team/garv-jain.webp" }] },
   { team: "Events", people: [{ name: "Daksha Hirani" }, { name: "Gaurav Jindal" }, { name: "Gaurav Goyal" }] },
   { team: "Operations", people: [{ name: "Dhruv Tanwar" }, { name: "Shaffil Saini" }] },
-  { team: "Logistics", people: [{ name: "Mukul Yadav" }, { name: "Navrun Singh" }] },
+  { team: "Logistics", people: [{ name: "Mukul Yadav", photo: "/img/team/mukul-yadav.webp" }, { name: "Navrun Singh" }] },
   { team: "Ambience", people: [{ name: "Ashnoor Wadhera" }, { name: "Krishna Agarwal" }, { name: "Ashita Singh" }] },
-  { team: "Security", people: [{ name: "Rudransh Choudhary" }, { name: "Piyush Bhambri" }] },
-  { team: "Public Relations", people: [{ name: "Vishakha Yadav" }] },
-  { team: "Design", people: [{ name: "Sumeet Redhu" }, { name: "Ashutosh M Singh" }] },
+  { team: "Security", people: [{ name: "Rudransh Choudhary" }, { name: "Piyush Bhambri", photo: "/img/team/piyush-bhambri.webp" }] },
+  { team: "Public Relations", people: [{ name: "Vishakha Yadav" }, { name: "Hemant Meena", photo: "/img/team/hemant-meena.webp" }] },
+  { team: "Design", people: [{ name: "Sumeet Redhu" }, { name: "Ashutosh M Singh", photo: "/img/team/ashutosh-m-singh.webp" }] },
   { team: "Web Development", people: [{ name: "Paramveer Singh" }, { name: "Vasu Mehta" }] },
-  { team: "Coverage", people: [{ name: "Nirmit Jain" }, { name: "Gauranshi Garg" }] },
+  { team: "Coverage", people: [{ name: "Nirmit Jain", photo: "/img/team/nirmit-jain.webp" }, { name: "Gauranshi Garg", photo: "/img/team/gauranshi-garg.webp" }] },
   { team: "Sponsorship", people: [{ name: "Parth Kumar" }, { name: "Ayush Kumar" }] },
 ];
 

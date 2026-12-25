@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { about, days, events, rupees, type FestEvent } from "@/content/events";
-import { categories, categoryOf, type EventCategory } from "@/content/functions";
+import { categories, categoryOf, countOf, type EventCategory } from "@/content/functions";
 import { DemoForm, type Field } from "../Form";
 import { Arch, Page } from "../Page";
+import { Name } from "../Name";
 import { Word } from "../Word";
 
 const groupFields: Field[] = [
@@ -24,23 +25,24 @@ export function EventPage({ slug }: { slug: string }) {
 function CategoryPage({ category }: { category: EventCategory }) {
   const inside = events.filter((item) => item.kind === category.kind);
   return (
-    <Page tint="indigo">
+    <Page tint={category.tint} className={`tone-${category.tone}`}>
       <div className="wrap event-top">
-        <Arch src={category.picture} />
+        <Arch src={category.picture} gate={category.gate} />
         <div className="stack">
           <p className="crumbs"><Link href="/events">Events</Link> / {category.name}</p>
           <h1 className="page-title"><Word text={category.word} /></h1>
           <p className="page-sub">{category.line}</p>
+          <span className="tag tone-tag">{countOf(category)}</span>
           <div className="event-list">
             {inside.map((event) => (
-              <Link key={event.slug} href={`/events/${event.slug}`}><Word text={event.name} still /><span>{event.line}</span></Link>
+              <Link key={event.slug} href={`/events/${event.slug}`}><Name text={event.name} /><span>{event.line}</span></Link>
             ))}
           </div>
         </div>
       </div>
       <nav className="wrap more-doors" aria-label="Other events">
         {categories.filter((item) => item.slug !== category.slug).map((item) => (
-          <Link key={item.slug} href={`/events/${item.slug}`}><Arch src={item.picture} /><Word text={item.word} still /></Link>
+          <Link key={item.slug} href={`/events/${item.slug}`}><Arch src={item.picture} tone={item.tone} gate={item.gate} /><Word text={item.word} still /></Link>
         ))}
       </nav>
     </Page>
@@ -50,18 +52,18 @@ function CategoryPage({ category }: { category: EventCategory }) {
 function SingleEvent({ event }: { event: FestEvent }) {
   const home = categoryOf(event);
   const facts = [
-    ...event.sessions.map((session) => [days[session.day - 1].long, `${session.from} to ${session.to}, ${session.venue}`]),
+    ...event.sessions.map((session) => [days[session.day - 1].name, `${session.from} to ${session.to}, ${session.venue}`]),
     ["Group size", event.group ?? "To be announced"],
     ["Prize pool", event.prize ? rupees(event.prize) : "No prize pool"],
     ["Run by", event.club],
   ];
   return (
-    <Page tint="indigo">
+    <Page tint={home.tint} className={`tone-${home.tone}`}>
       <div className="wrap event-top">
-        <Arch src={home.picture} />
+        <Arch src={home.picture} gate={home.gate} />
         <div className="stack">
           <p className="crumbs"><Link href="/events">Events</Link> / <Link href={`/events/${home.slug}`}>{home.name}</Link></p>
-          <h1 className="page-title"><Word text={event.name} /></h1>
+          <h1 className="page-title"><Name text={event.name} /></h1>
           <p className="page-sub">{event.line}</p>
           <p>{about(event)}</p>
           <dl className="facts">

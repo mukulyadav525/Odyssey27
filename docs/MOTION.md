@@ -19,8 +19,8 @@ Movement should feel like a well-run wedding: lively, never clumsy. It comes fro
 
 | Movement | Where |
 | --- | --- |
-| Home opening: 3D sunset to night, lanterns rise, invitation and countdown | `src/components/home/Hero.tsx`, `hero-scene.ts` |
-| Past artists' names slide sideways, photos dealt like cards | `src/components/home/PastNames.tsx`, `motion.css` |
+| Home opening: 3D sunset to dusk, lanterns rise, invitation and countdown | `src/components/home/Hero.tsx`, `hero-scene.ts` |
+| Past artists' names run past in three rows, photos grow under the pointer | `src/components/home/PastNames.tsx`, `motion.css` |
 | Sideways walk past the seven event windows | `src/components/home/EventsWalk.tsx` |
 | Pop-up card that unfolds into six rooms | `src/components/PopupCard.tsx`, `globals.css` |
 | 3D campus you can turn and walk | `src/components/pages/CampusMap.tsx`, `campus-scene.ts` |
@@ -29,7 +29,10 @@ Movement should feel like a well-run wedding: lively, never clumsy. It comes fro
 | Petals when something is sent or won (`shower`, `showerFrom`) | `src/components/Motion.tsx` |
 | Titles write themselves in, letter by letter | `src/components/Word.tsx`, `Heading.tsx` |
 | Pieces arrive as you scroll, numbers count up | `src/components/Entrances.tsx`, `motion.css` |
-| Menu hides on the way down and returns on the way up, marigold string shows progress | `src/components/Shell.tsx`, `motion.css` |
+| Menu stays in view and turns solid once you scroll, marigold string shows progress | `src/components/Shell.tsx`, `motion.css` |
+| Loading screen: sunset clouds part (first visit only, 3 seconds at most) | `src/components/Loader.tsx`, `motion.css` |
+| Countdown, sealed until the dates are out | `src/components/home/Countdown.tsx` |
+| Coins dropped in the shagun envelope | `src/components/pages/Give.tsx`, `pages.css` |
 | Smooth scrolling | Lenis, in `src/components/Shell.tsx` |
 
 ## Adding to it

@@ -65,13 +65,13 @@ export function PopupCard({ onLeave }: { onLeave?: () => void }) {
             if (Math.abs(moved) > 60) step(moved < 0 ? 1 : -1);
           }}
         >
-          <div className="popup-card" style={{ "--turn": `${turn * 90}deg` } as CSSProperties}>
+          <div className="popup-card" style={{ "--turn": `${turn * -90}deg` } as CSSProperties}>
             {filled.map((roomIndex, quadrant) => {
               const room = rooms[roomIndex];
               const isFront = quadrant === front;
               const wallInk = LIGHT_WALLS.includes(room.wall) ? "#5d1004" : "#fbe8cf";
               return (
-                <div key={quadrant} className={`quad ${isFront ? "front" : ""}`} inert={!isFront} style={{ "--at": `${quadrant * -90}deg` } as CSSProperties}>
+                <div key={quadrant} className={`quad ${isFront ? "front" : ""}`} inert={!isFront} style={{ "--at": `${quadrant * 90}deg` } as CSSProperties}>
                   <div className="quad-floor" style={{ "--floor": room.floor } as CSSProperties} />
                   <div className="wall wall-left" style={{ background: room.wall, color: wallInk }}>
                     <span className="wall-arch" />

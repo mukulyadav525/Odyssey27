@@ -22,7 +22,7 @@ Reference shots of the approved look are in [`docs/reference`](reference):
 | [events-walk.jpg](reference/events-walk.jpg) | Jharokha windows, one per event category |
 | [popup-card.jpg](reference/popup-card.jpg) | The "All pages" pop-up card |
 | [page-red.jpg](reference/page-red.jpg) | Schedule, a red page |
-| [page-plum.jpg](reference/page-plum.jpg) | Team, a plum page |
+| [page-plum.jpg](reference/page-plum.jpg) | Gallery, a plum page |
 | [page-indigo.jpg](reference/page-indigo.jpg) | Campus Map, an indigo page |
 
 ## The idea
@@ -64,20 +64,24 @@ Every page except Home uses `<Page tint="...">`, which brings the painted sky, m
 
 | Tint | Feels like | Pages |
 | --- | --- | --- |
-| `red` | Late sunset, ceremony | About, Announcements, Schedule, Competitions, Guests, Passes, My Passes, Guestbook, Merchandise, Campus Ambassador, Shagun, Emergency, Refunds |
-| `plum` | Dusk, people and memories | Past Editions, Gallery, Workshops, Travel, Photo Booth, Leaderboard, Team, Sponsors, Press, Feedback, Lost & Found, Code of Conduct, Privacy |
-| `indigo` | Night, going places | Events and single events, Artists, Aftermovies, My Registrations, Accommodation, Map, Treasure Hunt, Live Updates, Sponsor Odyssey, Contact, FAQs, Terms |
+| `red` | Late sunset, ceremony | About, Announcements, Schedule, Events (and dance, art, literature, food), Competitions, Guests, Passes, My Passes, Guestbook, Merchandise, Team, Sponsors, Contact, Campus Ambassador, Shagun, Emergency, Refunds |
+| `plum` | Dusk, people and memories | Music, games and finance events, Past Editions, Gallery, Workshops, Travel, Photo Booth, Leaderboard, Press, Feedback, Lost & Found, Code of Conduct, Privacy |
+| `indigo` | Night, going places | Artists, Aftermovies, My Registrations, Accommodation, Map, Treasure Hunt, Live Updates, Sponsor Odyssey, FAQs, Terms |
 
 A new page takes one of these three. Don't add a fourth.
+
+### Event categories
+
+Each category has a colour (`tone`) and an arch shape (`gate`), both set in `src/content/functions.ts`. The same colour marks it on the window, its tag, the schedule and the competitions list. The seven tones are the `.tone-*` classes in `globals.css`. Use them for categories only.
 
 ## Type
 
 | Voice | What it is | Where |
 | --- | --- | --- |
-| Odyssey lettering | The team's Devanagari-style letters, drawn as outlines by `<Word>` and `<Heading>` | Page titles, section titles, menu |
-| DM Sans | Self-hosted | Everything you read: text, buttons, forms, names, numbers |
+| Odyssey lettering | The team's Devanagari-style letters, drawn as outlines by `<Word>` and `<Heading>` | Page titles, section titles |
+| DM Sans | Self-hosted | Everything you read: text, menu, buttons, forms, numbers, and all names of events, people and places (`<Name>`) |
 | Caveat | Self-hosted, handwriting | Only where someone "wrote" it, such as guestbook notes |
-| The Band Baaja Odyssey wordmark | `<Wordmark>` | Home opening, menu, footer. Don't retype it in another font |
+| The Band Baaja Odyssey wordmark | `<Wordmark>` | Loading screen, Home opening, menu, footer. Don't retype it in another font |
 
 - The letters **j, x and z and all numbers were never drawn**. A title that uses one is set whole in DM Sans. Never mix the two in one title.
 - Titles are written in lower case in the code. Use the lettering for short titles only, not sentences or buttons.
@@ -99,7 +103,11 @@ A new page takes one of these three. Don't add a fourth.
 | Page background | `<Page tint>` |
 | Page title, intro, side artwork | `<PageHead title sub flank>`; `flank` is `elephants` or `baraat` |
 | Section title | `<Heading text>` |
-| Picture in a window | `<Arch src>` |
+| Picture in a window | `<Arch src tone gate>`; `gate` is 1, 2 or 3 |
+| Name of an event, pass or place | `<Name text>` |
+| Category label | `.tone-tag` with a `.tone-*` class |
+| Sponsor plaque | `.plaque` |
+| Border between two sections | `.swirl` |
 | Cards | `.card` with `.cream .maroon .gold .night .indigo .rani` |
 | Buttons | `.btn` with `.btn-cream .btn-maroon .btn-gold .btn-rani .btn-line` |
 | Filters | `<Filters>` and `.pill` |
@@ -127,6 +135,7 @@ All of it is in `public/img`: rooftops, sky, mandala, rosettes, arch, elephants,
 - Write like a friend at the wedding: short, warm, a little cheeky. "Get in, get around, stay over."
 - Say plainly what happens. The wedding joke comes second to the information on passes, travel, rules and emergency pages.
 - Sentence case. Plain labels such as "See all events" and "Register".
+- **No fest dates** until the team announces them. Write "Revealing soon", "Day 1" and "Day 2".
 - **Never make up facts.** If a price, name or time isn't confirmed, use `<Draft>` or say it is to be announced.
 - Forms, payments and passes are demos and must say so when used, until they are connected.
 

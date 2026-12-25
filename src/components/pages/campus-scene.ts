@@ -1,15 +1,14 @@
 import {
   BoxGeometry, CanvasTexture, CatmullRomCurve3, Color, ConeGeometry, CylinderGeometry, DirectionalLight, Group, HemisphereLight, InstancedMesh,
-  Matrix4, Mesh, MeshLambertMaterial, MeshBasicMaterial, NearestFilter, PCFShadowMap, PerspectiveCamera, RepeatWrapping,
-  Scene, SphereGeometry, SRGBColorSpace, TorusGeometry, Vector3, WebGLRenderer, type BufferGeometry, type Material,
+  BufferAttribute, Matrix4, Mesh, MeshLambertMaterial, MeshBasicMaterial, NearestFilter, PCFShadowMap, PerspectiveCamera, RepeatWrapping,
+  Scene, SphereGeometry, SRGBColorSpace, TorusGeometry, Vector3, WebGLRenderer, BufferGeometry, type Material,
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { buildings, stops } from "@/content/getting-here";
+import { buildings, lawns, road, stops } from "@/content/getting-here";
 
 export type CampusScene = { select(id: string): void; walk(id: string): void; zoom(by: number): void; turn(): void; reset(): void; dispose(): void };
 
-const ROAD_Z = 4.5;
-const HOME = new Vector3(41, 37, 41);
+const HOME = new Vector3(17, 41, 50);
 
 function windowTexture(wall: string) {
   const canvas = document.createElement("canvas");
@@ -45,7 +44,7 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
   sun.position.set(-12, 22, 14);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 60 });
+  Object.assign(sun.shadow.camera, { left: -25, right: 25, top: 20, bottom: -20, near: 1, far: 60 });
   sun.shadow.bias = -0.0006;
   sun.shadow.normalBias = 0.03;
   scene.add(sun);
@@ -63,19 +62,34 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
   };
   const box = (w: number, h: number, d: number) => new BoxGeometry(w, h, d);
 
-  // Ground, lawns and the road
-  add(box(31, 1.4, 31), [paint("#4a2d7e"), paint("#4a2d7e"), paint("#7a57b8"), shade.night, paint("#3b2268"), paint("#3b2268")], 0, -0.7, 0);
-  add(box(9, 0.08, 8), shade.green, -10, 0.04, 10.4);
-  add(box(8, 0.08, 6), shade.green, 9.2, 0.04, -10.6);
-  add(box(31, 0.1, 2.6), shade.cream, 0, 0.05, ROAD_Z);
-  add(box(1.6, 0.1, 17), shade.cream, -8.3, 0.05, -5.2);
-  add(box(1.6, 0.1, 17), shade.cream, 4.1, 0.05, -5.2 + 1);
-  add(box(1.4, 0.1, 6), shade.cream, 1.2, 0.05, 8);
+  // Ground, lawns and the road, which runs from the gate to the R&D block
+  add(box(38, 1.4, 25), [paint("#4a2d7e"), paint("#4a2d7e"), paint("#7a57b8"), shade.night, paint("#3b2268"), paint("#3b2268")], 0, -0.7, 0);
+  lawns.forEach(([x, z, w, d]) => add(box(w, 0.08, d), shade.green, x, 0.04, z));
+  const way = new CatmullRomCurve3(road.map(([x, z]) => new Vector3(x, 0, z)), false, "catmullrom", 0.2);
+  const UP = new Vector3(0, 1, 0);
+  /** A point on the road, `side` units to the right of its middle. */
+  const onRoad = (t: number, side: number, height: number) => {
+    const at = way.getPointAt(t), across = way.getTangentAt(t).cross(UP);
+    return at.addScaledVector(across, side).setY(height);
+  };
+  const ribbon = new BufferGeometry(), edge: number[] = [], faces: number[] = [];
+  for (let i = 0; i <= 120; i++) {
+    for (const side of [-0.95, 0.95]) edge.push(...onRoad(i / 120, side, 0.1).toArray());
+    if (i) faces.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2 - 1, i * 2 + 1, i * 2);
+  }
+  ribbon.setAttribute("position", new BufferAttribute(new Float32Array(edge), 3));
+  ribbon.setIndex(faces);
+  ribbon.computeVertexNormals();
+  add(ribbon, shade.cream, 0, 0, 0).castShadow = false;
 
   // Buildings
   const walls = [windowTexture("#7d62c4"), windowTexture("#c76a86"), windowTexture("#8f79d6")].map(keep);
   const roofs = [paint("#a996ee"), paint("#e79aa6"), paint("#b9a8f4")];
-  buildings.forEach(([, x, z, w, d, h], i) => {
+  buildings.forEach(([, x, z, w, d, h, turned], i) => {
+    const block = new Group();
+    block.position.set(x, 0, z);
+    block.rotation.y = turned;
+    scene.add(block);
     const kind = [0, 0, 1, 2, 1, 2, 1, 0, 2][i % 9];
     const geometry = box(w, h, d);
     const uv = geometry.attributes.uv, normal = geometry.attributes.normal;
@@ -84,14 +98,14 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
       uv.setXY(v, uv.getX(v) * Math.max(1, Math.round(across / 2.2)), uv.getY(v) * Math.max(0.5, Math.round(h / 1.1) / 2));
     }
     const side = keep(new MeshLambertMaterial({ map: walls[kind], emissiveMap: walls[kind], emissive: new Color("#5a4048") }));
-    add(geometry, [side, side, roofs[kind], shade.night, side, side], x, h / 2, z);
-    add(box(w + 0.2, 0.16, d + 0.2), roofs[kind], x, h + 0.05, z);
-    add(box(w * 0.24, 0.45, d * 0.26), roofs[kind], x - w * 0.2, h + 0.3, z - d * 0.15);
+    add(geometry, [side, side, roofs[kind], shade.night, side, side], 0, h / 2, 0, block);
+    add(box(w + 0.2, 0.16, d + 0.2), roofs[kind], 0, h + 0.05, 0, block);
+    add(box(w * 0.24, 0.45, d * 0.26), roofs[kind], -w * 0.2, h + 0.3, -d * 0.15, block);
   });
 
   // The Mandap: stage, pillars, canopy and a crowd
   const mandap = new Group();
-  mandap.position.set(-12.4, 0, 9.6);
+  mandap.position.set(-16.6, 0, -1.2);
   mandap.rotation.y = Math.PI / 2;
   scene.add(mandap);
   add(box(5.4, 0.7, 2.6), shade.maroon, 0, 0.35, 0, mandap);
@@ -102,7 +116,7 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
 
   // The OAT, stepped like a bowl
   const oat = new Group();
-  oat.position.set(-2.6, 0, 10.8);
+  oat.position.set(-3.2, 0, 2.9);
   scene.add(oat);
   [3, 2.45, 1.9].forEach((r, i) => {
     const step = add(new TorusGeometry(r, 0.28, 4, 40, Math.PI * 1.35).rotateX(-Math.PI / 2).rotateY(-Math.PI * 0.42), i % 2 ? shade.gold : shade.cream, 0, 0.75 - i * 0.24, 0, oat);
@@ -113,27 +127,31 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
   // Halwai Gali: a double row of stalls
   const tops = [shade.rani, shade.gold, shade.cream, shade.maroon];
   for (let i = 0; i < 8; i++) {
-    const x = 2.7 + (i % 4) * 1.45, z = 7.7 + Math.floor(i / 4) * 2.3;
+    const x = -9.6 + (i % 4) * 1.35, z = 1.7 + Math.floor(i / 4) * 2;
     add(box(1.05, 0.7, 0.9), shade.cream, x, 0.35, z);
     add(new ConeGeometry(0.92, 0.6, 4).rotateY(Math.PI / 4), tops[i % 4], x, 1.35, z);
     add(box(0.06, 0.6, 0.06), shade.trunk, x - 0.45, 0.9, z + 0.4);
     add(box(0.06, 0.6, 0.06), shade.trunk, x + 0.45, 0.9, z + 0.4);
   }
 
-  // Swagat Dwaar
-  for (const z of [ROAD_Z - 1.7, ROAD_Z + 1.7]) {
-    add(box(0.8, 3.3, 0.8), shade.gold, 13.2, 1.65, z);
-    add(new SphereGeometry(0.46, 20, 14), shade.rani, 13.2, 3.55, z);
+  // Swagat Dwaar, across the road at the main gate
+  const gate = new Group();
+  gate.position.copy(way.getPointAt(0.03));
+  gate.rotation.y = Math.atan2(way.getTangentAt(0.03).x, way.getTangentAt(0.03).z);
+  scene.add(gate);
+  for (const x of [-1.6, 1.6]) {
+    add(box(0.8, 3.3, 0.8), shade.gold, x, 1.65, 0, gate);
+    add(new SphereGeometry(0.46, 20, 14), shade.rani, x, 3.55, 0, gate);
   }
-  add(box(0.7, 0.65, 4.2), shade.rani, 13.2, 3.1, ROAD_Z);
+  add(box(4, 0.65, 0.7), shade.rani, 0, 3.1, 0, gate);
   for (let i = 0; i <= 12; i++) {
     const t = i / 12;
-    add(new SphereGeometry(0.17, 10, 8), i % 2 ? shade.gold : keep(new MeshLambertMaterial({ color: "#e0701f" })), 13.7, 2.65 - Math.sin(t * Math.PI) * 0.55, ROAD_Z - 1.3 + t * 2.6);
+    add(new SphereGeometry(0.17, 10, 8), i % 2 ? shade.gold : keep(new MeshLambertMaterial({ color: "#e0701f" })), -1.3 + t * 2.6, 2.65 - Math.sin(t * Math.PI) * 0.55, -0.5, gate);
   }
 
   // Trees, bulbs over the road and people
   const matrix = new Matrix4();
-  const treesAt = [[-14, 1.5], [-14, -1.8], [-7, 1.6], [-3.4, 1.4], [0.2, 2.2], [4.2, 6.6], [6.8, 1.7], [11, 1.7], [13.8, -6], [12.6, -9], [9.5, -12.5], [6.8, -13.6], [-2.6, -8], [-3.4, -12.8], [-14, 14], [-6.3, 13.9], [0.9, 13.9], [4.9, 13.7], [14, 14], [13.8, 7], [-9, -13.8], [-14.2, -13.9], [12.5, 1.8], [-14, 6]];
+  const treesAt = [[-18, -9.5], [-14.6, -10], [-8.4, -10.4], [-7.9, -4.2], [-1.6, -8.6], [-2, -3.4], [4, -9], [9, -8.4], [13, -7.6], [17, -4.5], [17.4, -1], [-18, 6], [-17.4, 9.6], [-12.2, 10], [-6.4, 7.6], [-0.2, 6.2], [1.4, 1.9], [3.2, 5], [3, 9.6], [6.4, 9.8], [9.2, 9.6], [12.4, 9.4], [6.7, 2.9], [12.7, 2.7]];
   const crowns = new InstancedMesh(keep(new SphereGeometry(0.62, 10, 8)), shade.leaf, treesAt.length);
   const trunks = new InstancedMesh(keep(new CylinderGeometry(0.09, 0.12, 0.7, 6)), shade.trunk, treesAt.length);
   treesAt.forEach(([x, z], i) => {
@@ -147,7 +165,7 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
   const bulbs = new InstancedMesh(keep(new SphereGeometry(0.075, 8, 6)), keep(new MeshBasicMaterial({ color: "#ffdf94" })), 120);
   for (let i = 0; i < 120; i++) {
     const t = (i % 60) / 59, dip = Math.abs(Math.sin(t * Math.PI * 6)) * 0.55;
-    bulbs.setMatrixAt(i, matrix.identity().setPosition(-14 + t * 27, 2.5 - dip, ROAD_Z + (i < 60 ? -1.45 : 1.45)));
+    bulbs.setMatrixAt(i, matrix.identity().setPosition(onRoad(0.05 + t * 0.9, i < 60 ? -1.35 : 1.35, 2.5 - dip)));
   }
   scene.add(bulbs);
 
@@ -158,7 +176,7 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
     people.setColorAt(i, clothes[(i * 5 + (i >> 2)) % clothes.length]);
     if (i < CROWD) {
       const a = (i * 0.61803) % 1, b = (i * 0.75488) % 1;
-      people.setMatrixAt(i, matrix.identity().setPosition(-10.5 + a * 4.7, 0.35, 7.1 + b * 5.2));
+      people.setMatrixAt(i, matrix.identity().setPosition(-15 + a * 3, 0.35, -3.4 + b * 4.6));
     }
   }
   people.castShadow = true;
@@ -166,9 +184,9 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
   scene.add(people);
   const movePeople = (time: number) => {
     for (let i = 0; i < WALKERS; i++) {
-      const way = i % 2 ? 1 : -1, pace = 0.5 + ((i * 13) % 7) / 16;
-      const x = (((i * 1.87 + time * pace) % 28) + 28) % 28 - 14;
-      people.setMatrixAt(CROWD + i, matrix.identity().setPosition(way * x, 0.4 + Math.abs(Math.sin(time * 6 * pace + i)) * 0.05, ROAD_Z + way * (0.25 + ((i * 7) % 8) / 11)));
+      const back = i % 2, pace = 0.5 + ((i * 13) % 7) / 16;
+      const gone = (i * 0.0618 + (time * pace) / way.getLength()) % 1;
+      people.setMatrixAt(CROWD + i, matrix.identity().setPosition(onRoad(back ? 1 - gone : gone, (back ? 1 : -1) * (0.2 + ((i * 7) % 8) / 13), 0.4 + Math.abs(Math.sin(time * 6 * pace + i)) * 0.05)));
     }
     people.instanceMatrix.needsUpdate = true;
   };
@@ -183,7 +201,7 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
   scene.add(dots);
   let path: CatmullRomCurve3 | null = null, walked = 0;
 
-  const labels = stops.map((stop) => ({ stop, tag: tags.querySelector<HTMLElement>(`[data-stop="${stop.id}"]`), at: new Vector3(stop.at[0], ({ halwai: 2.2, sangeet: 1.7, lectures: 3.6, academic: 4.2, rnd: 5.2 } as Record<string, number>)[stop.id] ?? 4.9, stop.at[1]) }));
+  const labels = stops.map((stop) => ({ stop, tag: tags.querySelector<HTMLElement>(`[data-stop="${stop.id}"]`), at: new Vector3(stop.at[0], ({ halwai: 2.2, sangeet: 1.7, lectures: 3.6, academic: 4.2, rnd: 5.4 } as Record<string, number>)[stop.id] ?? 4.9, stop.at[1]) }));
   const wanted = HOME.clone();
   let moving = false, frame = 0, last = 0, time = 0, visible = true;
   camera.position.copy(HOME);
@@ -228,7 +246,8 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
     camera.aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
-    camera.fov = camera.aspect < 1 ? 42 : 24;
+    // Narrow screens open the lens until the whole plate fits across.
+    camera.fov = Math.max(24, (Math.atan(0.335 / camera.aspect) * 360) / Math.PI);
     camera.updateProjectionMatrix();
     draw(performance.now());
   };
@@ -251,14 +270,21 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
     },
     walk(id) {
       const [x, z] = find(id).at;
-      path = new CatmullRomCurve3([new Vector3(15, 0.3, ROAD_Z), new Vector3((15 + x) / 2, 0.3, ROAD_Z), new Vector3(x + (x < 12 ? 0.6 : 0), 0.3, ROAD_Z), new Vector3(x, 0.3, z)], false, "catmullrom", 0.12);
+      // Along the road to the point nearest the stop, then across to it.
+      const steps = Array.from({ length: 41 }, (_, i) => way.getPointAt(i / 40));
+      const near = steps.reduce((best, at, i) => (Math.hypot(at.x - x, at.z - z) < Math.hypot(steps[best].x - x, steps[best].z - z) ? i : best), 0);
+      path = new CatmullRomCurve3([...steps.slice(0, Math.max(1, near + 1)).map((at) => at.clone().setY(0.3)), new Vector3(x, 0.3, z)], false, "catmullrom", 0.12);
       path.getSpacedPoints(DOTS - 1).forEach((at, i) => dots.setMatrixAt(i, matrix.identity().setPosition(at)));
       dots.instanceMatrix.needsUpdate = true;
       walked = 0;
       go(HOME);
     },
     zoom(by) { go((moving ? wanted : camera.position).clone().multiplyScalar(by).clampLength(28, 76)); },
-    turn() { go((moving ? wanted : camera.position).clone().applyAxisAngle(new Vector3(0, 1, 0), Math.PI / 4)); },
+    turn() {
+      // Step back a little, so the corners of the plate stay in view.
+      const from = (moving ? wanted : camera.position).clone().applyAxisAngle(new Vector3(0, 1, 0), Math.PI / 4);
+      go(from.setLength(Math.max(from.length(), 76)));
+    },
     reset() { go(HOME); },
     dispose() {
       cancelAnimationFrame(frame);
