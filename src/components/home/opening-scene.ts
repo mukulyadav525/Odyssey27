@@ -2,12 +2,14 @@
 // Every picture is a function of time, so the same moment always looks the same.
 
 /** Seconds from the moment the curtain starts to move until it is out of the way. */
-export const LENGTH = 4.3;
+export const LENGTH = 4;
 /** When Home’s own title starts to arrive. */
-export const MARK_AT = 3.05;
+export const MARK_AT = 3.15;
 
 const PART = 1.5; // how long one string takes to reach its side
 const WALK_FROM = 1.75; // when we start to walk through the mandap
+const WALK_TO = 3.6; // when we are through. The mandap has faded by then, so it never covers the title
+const SHAFT = 720; // the arch picture is only straight pillar from this row down
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const range = (value: number, from: number, to: number) => clamp((value - from) / (to - from));
@@ -117,6 +119,8 @@ export async function createCurtain(canvas: HTMLCanvasElement) {
     blossom = Math.max(46, Math.min(h * 0.088, w * 0.15));
     const random = dice(41);
     threads = [];
+    // On a tall, narrow screen the pillars stand at the very edge, so the curtain is pulled right out of the picture.
+    const aside = w < h * 0.84 ? 0.56 : 0.36;
     // Two layers. The back one hangs in the gaps of the front one.
     for (const back of [true, false]) {
       const half = Math.ceil(w / 2 / (blossom * 1.34));
@@ -126,7 +130,7 @@ export async function createCurtain(canvas: HTMLCanvasElement) {
           threads.push({
             home: side * (out * 0.5 * w + (random() - 0.5) * blossom * 0.16),
             // Gathered like cloth: the order is kept, the spacing is not.
-            rest: side * w * (0.36 + out * 0.17),
+            rest: side * w * (aside + out * 0.17),
             late: out * 0.32 + random() * 0.08,
             kind: (i * 2 + (side > 0 ? 1 : 0) + (back ? 1 : 0)) % 5,
             shift: random() * 14,
@@ -179,16 +183,20 @@ export async function createCurtain(canvas: HTMLCanvasElement) {
   };
 
   const mandap = (time: number) => {
-    const walk = range(time, WALK_FROM, LENGTH - 0.15) ** 2.1;
+    const walk = range(time, WALK_FROM, WALK_TO) ** 2.1;
     // A slow lean in from the first moment, then the walk itself.
     const scale = (1 + 0.05 * range(time, 0, WALK_FROM)) * (1 + walk * 3.2);
-    const high = h * 1.12 * scale;
-    const wide = Math.min(h * 1.12 * (arch.width / arch.height), w * 1.12) * scale;
-    const left = w / 2 - wide / 2, top = h * 0.62 - high * 0.555;
-    g.globalAlpha = 1 - range(walk, 0.7, 1);
+    const reach = h * 1.12 * scale; // from the top of the arch to the ground
+    const wide = Math.min(h * 1.12 * (arch.width / arch.height), w) * scale;
+    const high = wide * (arch.height / arch.width);
+    const left = w / 2 - wide / 2, top = h * 0.62 - reach * 0.555;
+    g.globalAlpha = 1 - range(walk, 0.45, 0.8);
     // The picture has half a pillar on each edge, so copies side by side make a row of arches.
     const around = Math.ceil((w / 2 - wide / 2) / wide);
     for (let i = -around; i <= around; i++) g.drawImage(arch, left + i * wide, top, wide + 1, high);
+    // On a tall screen the picture ends above the ground. More pillar goes underneath, so the arch keeps its shape.
+    const shaft = high * (1 - SHAFT / arch.height);
+    for (let y = top + high; y < top + reach - 1; y += shaft) g.drawImage(arch, 0, SHAFT, arch.width, arch.height - SHAFT, left, y - 1, wide + 1, shaft + 1);
     for (let i = -around; i <= around; i++) swag(left + i * wide, top, wide, high);
     level();
     g.globalAlpha = 1;
@@ -196,7 +204,7 @@ export async function createCurtain(canvas: HTMLCanvasElement) {
 
   const curtain = (time: number, sway: number, back: boolean) => {
     // The curtain hangs nearer than the mandap, so it leaves the picture first.
-    const scale = 1 + range(time, WALK_FROM - 0.35, LENGTH - 0.7) ** 2 * 2.6;
+    const scale = 1 + range(time, WALK_FROM - 0.35, WALK_TO) ** 2 * 2.6;
     for (const thread of threads) {
       if (thread.back !== back) continue;
       const size = thread.size * scale, gap = size * (thread.kind === 4 ? 0.4 : 0.47);
