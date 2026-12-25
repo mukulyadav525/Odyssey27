@@ -95,6 +95,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 /* Page shell */
 .page { position: relative; isolation: isolate; overflow: clip; padding-top: 7.5rem; min-height: 100vh; }
 .page > :not(.page-bg, .rooftops) { position: relative; }
+.page > dialog[open] { position: fixed; }
 .wrap { width: min(100% - 2 * var(--gutter), 100rem); margin-inline: auto; }
 .section { padding-block: 5.5rem; }
 .page-bg { position: absolute; inset: 0; z-index: -1; overflow: clip; }

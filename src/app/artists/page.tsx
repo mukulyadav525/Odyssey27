@@ -12,7 +12,7 @@ export default function Artists() {
   return (
     <Page tint="indigo" className="artists">
       <section className="nirvana">
-        <img className="nirvana-stage" src="/img/past4.webp" alt="" />
+        <img className="nirvana-stage" src="/img/past/fireworks.webp" alt="" />
         <div className="nirvana-beams" aria-hidden><i /><i /><i /><i /><i /></div>
         <h1 className="page-title"><Word text="nirvana night" /></h1>
         <p className="nirvana-ask">Who walks out last?</p>

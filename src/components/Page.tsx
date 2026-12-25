@@ -47,7 +47,7 @@ export function PageHead({ title, sub, align = "centre", flank, children, tag }:
           <img className={`flank flank-r flank-${flank}`} src={`/img/${flank === "elephants" ? "elephant" : "baraat"}.webp`} alt="" />
         </>
       )}
-      <h1 className="page-title"><Word text={title} /></h1>
+      <h1 className={`page-title ${/^\S{12,}$/.test(title) ? "long-title" : ""}`}><Word text={title} /></h1>
       {tag && <Draft>{tag}</Draft>}
       {sub && <p className="page-sub">{sub}</p>}
       {children}

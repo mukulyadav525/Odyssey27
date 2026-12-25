@@ -11,7 +11,7 @@ Pictures of every page design, the pop-up card, the lettering and the artwork ar
 
 What a link opens depends on the Figma file's sharing setting. Ask the design team if you can't get in.
 
-Figma is the source for artwork, lettering, colours and the list of pages. The site is **not** a frame-by-frame copy of it. Where the two differ, the live site and this guide win.
+Figma is the source for artwork, lettering, colours and the list of pages. Every page follows its Figma screen for background, lettering and layout. Where the site differs on purpose (no fest dates, the red Team page, the team's changes to Contact), [DECISIONS.md](DECISIONS.md) says so and wins.
 
 Reference shots of the approved look are in [`docs/reference`](reference):
 
@@ -64,11 +64,13 @@ Every page except Home uses `<Page tint="...">`, which brings the painted sky, m
 
 | Tint | Feels like | Pages |
 | --- | --- | --- |
-| `red` | Late sunset, ceremony | About, Announcements, Schedule, Events (and dance, art, literature, food), Competitions, Guests, Passes, My Passes, Guestbook, Merchandise, Team, Sponsors, Contact, Campus Ambassador, Shagun, Emergency, Refunds |
-| `plum` | Dusk, people and memories | Music, games and finance events, Past Editions, Gallery, Workshops, Travel, Photo Booth, Leaderboard, Press, Feedback, Lost & Found, Code of Conduct, Privacy |
-| `indigo` | Night, going places | Artists, Aftermovies, My Registrations, Accommodation, Map, Treasure Hunt, Live Updates, Sponsor Odyssey, FAQs, Terms |
+| `red` | Late sunset, ceremony | About, Announcements, Schedule, Competitions, Guests, Passes, My Passes, Guestbook, Merchandise, Team (with indigo rosettes), Campus Ambassador, Shagun, Emergency, Refunds |
+| `plum` | Dusk, people and memories | Past Editions, Gallery, Workshops, Travel, Photo Booth, Leaderboard, Press, Feedback, Lost & Found, Sponsors, Privacy |
+| `indigo` | Night, going places | Events and every event page, Contact, Code of Conduct, Artists, Aftermovies, My Registrations, Accommodation, Map, Treasure Hunt, Live Updates, Sponsor Odyssey, FAQs, Terms |
 
-A new page takes one of these three. Don't add a fourth.
+A new page takes one of these three. Don't add a fourth. The sky (`sky-red`, `sky-plum`, `sky-indigo`) is one picture stretched over the whole page, dark at the top and bright behind the rooftops, as in Figma. Long pages take a second pair of rosettes with `<Page long>`.
+
+Where a page opens on its own flat colour (Merchandise, Emergency), give `<Page>` the class `solid-nav` so the menu bar stays readable.
 
 ### Event categories
 
@@ -78,14 +80,14 @@ Each category has a colour (`tone`) and an arch shape (`gate`), both set in `src
 
 | Voice | What it is | Where |
 | --- | --- | --- |
-| Odyssey lettering | The team's Devanagari-style letters, drawn as outlines by `<Word>` and `<Heading>` | Page titles, section titles, the menu bar (links, Menu and Passes buttons) |
-| DM Sans | Self-hosted | Everything you read: text, buttons, forms, numbers, and all names of events, people and places (`<Name>`) |
+| Odyssey lettering | The team's Devanagari-style letters, drawn as outlines by `<Word>` and `<Heading>` | Page titles, section titles, names of events, passes and places (`<Name>`), the menu bar (links, Menu and Passes buttons) |
+| DM Sans | Self-hosted | Everything you read: text, buttons, forms, numbers, and names of people |
 | Caveat | Self-hosted, handwriting | Only where someone "wrote" it, such as guestbook notes |
 | The Band Baaja Odyssey wordmark | `<Wordmark>` | Loading screen, Home opening, footer. The menu bar carries the Odyssey logo instead. Don't retype it in another font |
 
 - The letters **j, x and z and all numbers were never drawn**. A title that uses one is set whole in DM Sans. Never mix the two in one title.
 - Titles are written in lower case in the code. Use the lettering for short titles only, not sentences or buttons. The menu bar is the one exception.
-- Common sizes: page title 9rem, section title 5rem (7rem on Home), big line 2.5rem, text 1.5rem. Keep running text at 1.2rem or more.
+- Common sizes: page title 11rem, section title 7rem (5rem inside a ticket), big line 2.5rem, text 1.5rem. Keep running text at 1.2rem or more.
 - Headings are bold with slightly tight spacing. No all-caps labels above headings.
 
 ## Layout
@@ -125,7 +127,7 @@ All of it is in `public/img`: rooftops, sky, mandala, rosettes, arch, elephants,
 
 - Use the team's artwork. Don't add stock pictures, icon packs, emoji or art in another style.
 - Line icons are drawn inline: rounded ends, `currentColor`, stroke about 2.4 on a 24 box.
-- Never show a picture larger than its real size. Check on a high-resolution screen. The past-edition photos are small, so keep them small until the team has the originals.
+- Never show a picture larger than its real size. Check on a high-resolution screen. Past-edition photos are in `public/img/past`, at most 1280px. They come from the fest's Instagram posts, so keep the photographer's credit and link in `src/content/fest.ts`, and don't crop out a photographer's mark.
 - Cutouts need clean edges. If a figure has a halo or a cropped limb, fix the file or leave it out.
 - The seven event pictures were made with an image generator in the site's sunset style. Each has a small sparkle mark near the lower right. Don't edit it out.
 - New event pictures: painted, sunset orange, maroon, marigold and deep purple, 3:4, with the subject clear of the bottom third, where the title sits.

@@ -13,8 +13,10 @@ What was decided, why, and what was tried and dropped. The newest decision wins.
 | The Team page follows the Figma design: arches, a big first row, then teams | Asked for by the team. This wins over the review note to remove the arches | 25 Dec 2026 |
 | Each event category has its own colour and one of three arch shapes | All-purple windows looked the same | 25 Dec 2026 |
 | The menu bar is set in the Odyssey lettering, in lower case, on laptop and phone | As in the Figma design. Asked for by the team | 25 Dec 2026 |
-| Odyssey lettering is for page and section titles and the menu bar only. Event, person and place names are in DM Sans | Names were hard to read in the lettering | 25 Dec 2026 |
-| Events, Sponsors and Contact sit on the red sky. No event page is indigo | The team wanted warmer, brighter backgrounds | 25 Dec 2026 |
+| Every page matches its Figma screen: background, lettering, layout. This replaces the earlier choices to set event names in DM Sans and to put Events, Sponsors and Contact on the red sky | Asked for by the team | 25 Dec 2026, evening |
+| Names of events, passes and places are in the Odyssey lettering again. A name with j, x, z or a number stays in DM Sans | As in Figma | 25 Dec 2026, evening |
+| Events and Contact are indigo and Sponsors is plum, as in Figma. Team stays red | As in Figma; the red Team page was asked for by name | 25 Dec 2026, evening |
+| The Gallery, Past Editions and Aftermovies use 2023 and 2024 posts from the fest's Instagram, with credits. Films open on Instagram and are not hosted here | Asked for by the team; the college server has little space | 25 Dec 2026, evening |
 | "All pages" is in the footer and on Home, not in the laptop menu. On phones it is the "Menu" button | The menu was crowded | 25 Dec 2026 |
 | Contact opens with common questions, then the form, then Google Maps. No phone number or office list | Team review | 25 Dec 2026 |
 | The 3D campus is traced from the team's campus map, to scale | Outlines, roads and paths are in `src/content/campus-plan.ts`. Some building heights are estimates. The main stage and Halwai Gali spots still need checking. Keep the OpenStreetMap credit under the map | 25 Dec 2026 |
@@ -58,6 +60,6 @@ Prize pools, timings, venues and official contact addresses are fine.
 
 ## Still needed from the team
 
-Pass names, prices and refund rules. Workshop details. Artists and guests. The remaining team photos. Sponsor logos. Full-size past photos. Aftermovie links. The campus plan. An institute review of the privacy and conduct pages. Until then these stay marked as draft or sample.
+Pass names, prices and refund rules. Workshop details. Artists and guests. The remaining team photos. Sponsor logos. An institute review of the privacy and conduct pages. Until then these stay marked as draft or sample.
 
 Forms, payments, passes, sign-in and shared guestbook notes also need real services behind them.

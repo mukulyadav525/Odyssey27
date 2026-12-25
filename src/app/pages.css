@@ -51,7 +51,7 @@
 .film { position: relative; display: block; width: 100%; height: 30rem; border-radius: 1.25rem; overflow: hidden; background: linear-gradient(#54306f, #1d0c3a); text-align: left; }
 .film-big { height: 54rem; border-radius: 1.75rem; }
 .film img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--out); }
-.film img[src*="roofs"] { object-fit: contain; object-position: bottom; }
+.film img[src*="roofs"] { object-position: 30% bottom; }
 .film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgb(20 6 30 / .88)); }
 .film-play { position: absolute; z-index: 1; left: 1.5rem; top: 1.5rem; width: 4rem; height: 4rem; border-radius: 50%; background: var(--cream); color: var(--ink); display: grid; place-items: center; transition: transform .2s var(--out); }
 .film-play svg { width: 55%; fill: currentColor; }
@@ -63,11 +63,9 @@
 @media (hover: hover) and (pointer: fine) { .film:hover img { transform: scale(1.03); } }
 .films { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
 .gallery { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 11.5rem; gap: 2rem; margin-bottom: 5rem; grid-auto-flow: dense; animation: rise .4s var(--out); }
-.gallery .stamp { grid-column: span 3; grid-row: span 2; transition: transform .2s var(--out); }
+.gallery .stamp { grid-column: span 4; grid-row: span 2; transition: transform .2s var(--out); }
 .gallery .tall { grid-column: span 4; grid-row: span 4; }
-.gallery .wide { grid-column: span 8; grid-row: span 2; }
-.gallery .stamp:not(.tall, .wide) { grid-column: span 4; }
-.gallery .stamp[aria-label*="folk"] { grid-row: span 4; }
+.gallery .big { grid-column: span 8; grid-row: span 4; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; }
 .gallery .stamp:active { transform: scale(.985); }
 .viewer { border: 0; background: none; padding: 0; color: var(--cream); max-width: 90vw; max-height: 94vh; text-align: center; }
@@ -180,7 +178,7 @@
   .venue-stop { gap: 2rem; } .venue-stop .arch { width: 12rem; } .venue-stop h3 { font-size: 3rem; } .venue-path { display: none; }
   .past-row, .films, .more-doors { grid-template-columns: repeat(2, 1fr); } .they ul { font-size: 3rem; gap: .2rem 1.5rem; } .they .they-first { font-size: 4rem; }
   .film-big { height: 30rem; } .film-big .film-text strong { font-size: 2.6rem; }
-  .gallery .stamp, .gallery .tall, .gallery .wide { grid-column: 1 / -1; }
+  .gallery { gap: 1rem; } .gallery .stamp, .gallery .big { grid-column: 1 / -1; grid-row: span 2; } .gallery .tall { grid-column: span 6; }
   .day-bar { top: 6.8rem; padding-left: 1.5rem; } .day-bar { flex-wrap: wrap; gap: .75rem; } .day-parts { order: 1; width: 100%; justify-content: flex-start; gap: .4rem; } .day-parts .pill { padding: .3rem .8rem; } .day-bar h2 { font-size: 2.4rem; }
   .slot { grid-template-columns: 1fr; mask: none; border-left: .7rem solid var(--gate); } .slot-pic { display: none; } .slot-main { border: 0; } .slot-time { text-align: left; padding: 0 2.5rem 1.5rem; justify-self: start; }
   .event-grid > *, .event-grid > :nth-child(-n+3) { grid-column: span 6; } .event-door h2, .event-grid > :nth-child(n+4) h2 { font-size: 3.4rem; }
@@ -461,4 +459,21 @@ html:has(.solid-nav) .nav::before { background: var(--ink); opacity: 1; }
   .feedback { padding: 2rem; } .ratings { gap: .4rem; } .ratings b { width: 4.75rem; height: 4.75rem; } .ratings span { font-size: 1.1rem; }
   .hunt-top .page-title .word, .partners .btns { flex-wrap: wrap; }
   .tier h2 { font-size: 4.6rem; } .tier .stamp { flex: 1 1 14rem; padding: 1.5rem; } .venue-band { background: rgb(93 22 10 / .7); }
+}
+
+/* Phone: last word on the pieces above whose laptop columns come later in this file */
+@media (max-width: 860px) {
+  .press-top, .logos, .classical, .booth, .merch-top .wrap { grid-template-columns: minmax(0, 1fr); }
+  .press-top { padding-top: 5rem; } .press-top .lanyard { display: none; }
+  .classical .heading { font-size: 5rem; }
+  .long-title, .merch-top .page-title { font-size: min(11.2vw, 8rem); }
+  .merch-top .btns { flex-wrap: wrap; }
+  .booth > * { min-width: 0; } .booth-side { grid-template-columns: minmax(0, 1fr); } .booth-main { padding: 1.5rem; } .booth-side .card { padding: 1.25rem; } .backdrops { gap: .5rem; } .backdrops button { width: 3.2rem; height: 3.2rem; } .shutter { flex: none; width: 5.5rem; height: 5.5rem; } .booth-bar { gap: .5rem; } .booth-bar .btn { padding-inline: .8rem; font-size: 1.1rem; }
+  .wstrip.open { height: auto; } .wstrip.open .wstrip-body { position: relative; }
+  .day-parts .pill { padding-inline: .65rem; font-size: 1.1rem; }
+  .security a:not(.btn) { font-size: 2.6rem; }
+  .podium span { font-size: 1.1rem; }
+  .ratings { gap: .2rem; } .ratings b { width: 4.4rem; height: 4.4rem; } .ratings span { font-size: 1rem; }
+  .page-sky { height: calc(100% - 3rem); }
+  .viewer figcaption { font-size: 1.3rem; }
 }
