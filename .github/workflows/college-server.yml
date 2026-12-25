@@ -29,6 +29,7 @@ jobs:
       - run: npm run build
         env:
           STATIC_EXPORT: "1"
+      - run: node deploy/direct-links.mjs out
       - name: Put the finished site on the college-server branch
         env:
           GH_TOKEN: ${{ github.token }}

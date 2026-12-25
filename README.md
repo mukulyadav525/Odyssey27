@@ -57,6 +57,8 @@ Titles are drawn from outlines of the team's lettering (`src/lib/glyphs.ts`), so
 
 Every push to `main` is checked, built into plain files and saved on the `college-server` branch by `.github/workflows/college-server.yml`. On the server, `deploy/update.sh` fetches that branch into the folder the web server shows. Run it from cron so nobody copies files by hand. If a build fails, the server keeps the last working site. To undo a change, revert it on `main`.
 
+That web server shows Home for any address that isn't a file, so `deploy/direct-links.mjs` adds a small script that makes addresses such as `/team/` open the right page.
+
 The git data is kept outside the folder the web server shows, so visitors can't download it. None of this needs sudo. `STATIC_EXPORT=1 npm run build` makes the same files in `out/` on your computer. The server copy leaves out `public/possibleUsableAssets`, so move a picture to `public/img` before using it on a page.
 
 ## Not connected yet
