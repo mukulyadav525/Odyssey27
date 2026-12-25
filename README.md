@@ -57,7 +57,7 @@ Titles are drawn from outlines of the team's lettering (`src/lib/glyphs.ts`), so
 
 Every push to `main` is checked, built into plain files and saved on the `college-server` branch by `.github/workflows/college-server.yml`. The server runs `deploy/update.sh` every few minutes to fetch them, so nobody copies files by hand. If a build fails, the server keeps the last working site. To undo a change, revert it on `main`.
 
-The web server must serve the `site` folder inside the clone, not the clone itself, and show `404.html` for missing pages. `STATIC_EXPORT=1 npm run build` makes the same files in `out/` on your computer.
+The git data is kept outside the folder the web server shows, so visitors can't download it. None of this needs sudo. `STATIC_EXPORT=1 npm run build` makes the same files in `out/` on your computer.
 
 ## Not connected yet
 

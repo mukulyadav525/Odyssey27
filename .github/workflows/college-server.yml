@@ -33,9 +33,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir "$RUNNER_TEMP/publish"
-          mv out "$RUNNER_TEMP/publish/site"
-          cd "$RUNNER_TEMP/publish"
+          cd out
           git init -q -b college-server
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
