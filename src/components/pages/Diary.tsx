@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { diary } from "@/content/getting-here";
-import { Word } from "../Word";
+import { Name } from "../Name";
 
 const FIRST = 10, LAST = 22;
 const hour = (value: number) => `${((value + 11) % 12) + 1} ${value < 12 ? "am" : "pm"}`;
@@ -19,7 +19,7 @@ export function Diary() {
   return (
     <div className="wrap diary-grid">
       <div className="card cream diary">
-        <div className="diary-days"><span /><strong>Saturday 30</strong><strong>Sunday 31</strong></div>
+        <div className="diary-days"><span /><strong>Day 1</strong><strong>Day 2</strong></div>
         <div className="diary-body">
           {Array.from({ length: (LAST - FIRST) / 2 }, (_, i) => (
             <div key={i} className="diary-hour" style={{ top: `${(i * 2 * 100) / (LAST - FIRST)}%` }}><span>{hour(FIRST + i * 2)}</span></div>
@@ -32,7 +32,7 @@ export function Diary() {
                 className={`diary-item ${item.tone} day-${item.day} lane-${lane}`}
                 style={{ top: `${((item.from - FIRST) / (LAST - FIRST)) * 100}%`, height: `${((item.to - item.from) / (LAST - FIRST)) * 100}%` }}
               >
-                <h3><Word text={item.id} still /></h3><p>{item.note}</p>
+                <h3><Name text={item.id} /></h3><p>{item.note}</p>
               </article>
             );
           })}
@@ -43,7 +43,7 @@ export function Diary() {
           {clash ? (
             <>
               <h2 className="mid">Two things at once</h2>
-              <p>Rangoli and debate overlap on Sunday for an hour and a half.</p>
+              <p>Rangoli and debate overlap on Day 2 for an hour and a half.</p>
               {choosing ? (
                 <div className="btns">
                   <button type="button" className="btn btn-maroon btn-small" onClick={() => setDropped("rangoli")}>Drop rangoli</button>
@@ -59,7 +59,7 @@ export function Diary() {
           ) : (
             <>
               <h2 className="mid">{dropped ? `${label(dropped)} dropped` : "Keeping both"}</h2>
-              <p>{dropped ? "Sunday is clear." : "Leave rangoli early, or walk into the debate late."}</p>
+              <p>{dropped ? "Day 2 is clear." : "Leave rangoli early, or walk into the debate late."}</p>
               <button type="button" className="btn btn-line btn-small" onClick={() => { setDropped(""); setKept(false); setChoosing(false); }}>Undo</button>
             </>
           )}

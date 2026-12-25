@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Heading } from "@/components/Heading";
 import { Arch, Page } from "@/components/Page";
 import { Reveal } from "@/components/Reveal";
+import { Name } from "@/components/Name";
 import { Word } from "@/components/Word";
 import { about, venue } from "@/content/fest";
 
@@ -34,7 +35,7 @@ export default function About() {
             <li key={stop.name}>
               <Reveal className="venue-stop">
                 <Arch src={stop.picture} className={stop.fit === "contain" ? "arch-contain" : ""} />
-                <div><h3><Word text={stop.name} still /></h3><p>{stop.text}</p></div>
+                <div><h3><Name text={stop.name} /></h3><p>{stop.text}</p></div>
               </Reveal>
               {i < venue.length - 1 && (
                 <svg className="venue-path" viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden><path d={i % 2 ? "M100 0C40 90 40 210 100 300" : "M100 0C160 90 160 210 100 300"} /></svg>

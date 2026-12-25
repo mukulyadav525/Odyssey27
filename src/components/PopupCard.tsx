@@ -15,18 +15,22 @@ function foldAngle(position: number, turn: number) {
   const otherAngle = 270 / (rooms.length - 1);
   const turns = Math.floor((position - turn) / rooms.length);
   const center = offset === 0 ? 0 : 45 + (offset - 0.5) * otherAngle;
-  return -(turns * 360 + center);
+  // Positive, so the next room comes in from the right, the way its arrow points.
+  return turns * 360 + center;
 }
 
 export function PopupCard({ onLeave }: { onLeave?: () => void }) {
   const [holder, seen] = useSeen<HTMLDivElement>("0px 0px -30% 0px");
   const [open, setOpen] = useState(false);
   const [asList, setAsList] = useState(false);
+  const [phone, setPhone] = useState(false);
   const [turn, setTurn] = useState(0);
   const drag = useRef<number | null>(null);
 
   useEffect(() => {
-    if (prefersStill()) setAsList(true);
+    const phone = matchMedia("(max-width: 860px)").matches;
+    setPhone(phone);
+    if (phone || prefersStill()) setAsList(true);
   }, []);
   useEffect(() => {
     if (!seen) return;
@@ -43,13 +47,28 @@ export function PopupCard({ onLeave }: { onLeave?: () => void }) {
 
   return (
     <div ref={holder} className={`popup ${open ? "is-open" : ""}`}>
+      <div className="popup-controls">
+        {!asList && (
+          <>
+            <button type="button" className="round" onClick={() => step(-1)} aria-label="Previous room"><svg viewBox="0 0 24 24" aria-hidden><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
+            <div className="pills">
+              {rooms.map((room, i) => (
+                <button key={room.name} type="button" className="pill" aria-pressed={i === current} onClick={() => show(i)}>{room.name}</button>
+              ))}
+            </div>
+            <button type="button" className="round" onClick={() => step(1)} aria-label="Next room"><svg viewBox="0 0 24 24" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+          </>
+        )}
+        <button type="button" className="pill pill-list" onClick={() => setAsList(!asList)}>{asList ? "Show the pop-up card" : "Show as a list"}</button>
+      </div>
       {asList ? (
         <div className="popup-list">
           {rooms.map((room) => (
             <nav key={room.name} aria-label={room.name}>
-              <h3>{room.name}</h3>
-              <p>{room.line}</p>
-              {room.pages.map((page) => <Link key={page.href} href={page.href} onClick={onLeave}>{page.name}</Link>)}
+              <details open={!phone || room === rooms[0]}>
+                <summary><h3>{room.name}</h3><p>{room.line}</p></summary>
+                {room.pages.map((page) => <Link key={page.href} href={page.href} onClick={onLeave}>{page.name}</Link>)}
+              </details>
             </nav>
           ))}
         </div>
@@ -95,20 +114,6 @@ export function PopupCard({ onLeave }: { onLeave?: () => void }) {
           </div>
         </div>
       )}
-      <div className="popup-controls">
-        {!asList && (
-          <>
-            <button type="button" className="round" onClick={() => step(-1)} aria-label="Previous room"><svg viewBox="0 0 24 24" aria-hidden><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
-            <div className="pills">
-              {rooms.map((room, i) => (
-                <button key={room.name} type="button" className="pill" aria-pressed={i === current} onClick={() => show(i)}>{room.name}</button>
-              ))}
-            </div>
-            <button type="button" className="round" onClick={() => step(1)} aria-label="Next room"><svg viewBox="0 0 24 24" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
-          </>
-        )}
-        <button type="button" className="pill pill-list" onClick={() => setAsList(!asList)}>{asList ? "Show the pop-up card" : "Show as a list"}</button>
-      </div>
     </div>
   );
 }

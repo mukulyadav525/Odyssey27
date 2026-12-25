@@ -3,19 +3,21 @@
 
 export const site = {
   name: "Band Baaja Odyssey",
-  dates: "30 and 31 January 2027",
+  /** Shown wherever the fest dates go. Put the real dates back here once they are announced. */
+  dates: "Revealing soon",
   place: "IIIT-Delhi, Okhla Phase III, New Delhi",
   email: "odyssey@iiitd.ac.in",
   instagram: "https://instagram.com/iiitdodyssey",
   handle: "@iiitdodyssey",
-  startsAt: "2027-01-30T09:00:00+05:30",
+  /** When the countdown ends, such as "2027-03-01T09:00:00+05:30". While it is empty, Home says "Revealing soon" and gives no dates away. */
+  startsAt: "",
   maps: "https://www.google.com/maps/search/?api=1&query=IIIT-Delhi+Okhla+Phase+III",
 };
 
 export const mainNav = [
   { word: "schedule", href: "/schedule" },
   { word: "events", href: "/events" },
-  { word: "spons", href: "/sponsors", label: "Sponsors" },
+  { word: "sponsors", href: "/sponsors" },
   { word: "team", href: "/team" },
   { word: "contact", href: "/contact" },
   { word: "donate", href: "/shagun" },
@@ -121,4 +123,12 @@ export const rooms: Room[] = [
       { name: "Refund Policy", href: "/refunds" },
     ],
   },
+];
+
+/** The short list in the footer. Everything else is in the pop-up card. */
+export const footerGroups = [
+  { name: "The wedding", links: [{ name: "Schedule", href: "/schedule" }, { name: "Events", href: "/events" }, { name: "Passes", href: "/passes" }] },
+  { name: "Getting here", links: [{ name: "Travel guide", href: "/travel" }, { name: "Campus map", href: "/map" }, { name: "Accommodation", href: "/accommodation" }] },
+  { name: "The family", links: [{ name: "Team", href: "/team" }, { name: "Sponsors", href: "/sponsors" }, { name: "Contact us", href: "/contact" }] },
+  { name: "Help", links: [{ name: "FAQs", href: "/faqs" }, { name: "Emergency contacts", href: "/emergency" }, { name: "Privacy policy", href: "/privacy" }] },
 ];

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DemoButton } from "@/components/Form";
 import { Draft, Page, PageHead } from "@/components/Page";
-import { Word } from "@/components/Word";
+import { Name } from "@/components/Name";
 import { live } from "@/content/play";
 
 export const metadata: Metadata = { title: "Live Updates" };
@@ -14,7 +14,7 @@ export default function Live() {
       <div className="wrap">
         <section className="live-now">
           <img src="/img/dance.webp" alt="" />
-          <div className="stack"><p className="label">{live.now.where}</p><h2><Word text={live.now.title} /></h2><p>{live.now.text}</p></div>
+          <div className="stack"><p className="label">{live.now.where}</p><h2><Name text={live.now.title} /></h2><p>{live.now.text}</p></div>
           <Link className="btn btn-gold" href="/map">Walk me there</Link>
         </section>
         <div className="live-grid">
@@ -26,7 +26,7 @@ export default function Live() {
             <section className="card gold stack"><h2 className="mid">Don’t keep refreshing</h2><p>Get a ping when your events move, start or fill up.</p><DemoButton className="btn btn-maroon btn-small" what="Alerts are not connected yet.">Turn on alerts</DemoButton></section>
           </div>
         </div>
-        <Draft>Sample feed. It goes live on 30 January.</Draft>
+        <Draft>Sample feed. It goes live when the fest does.</Draft>
       </div>
     </Page>
   );

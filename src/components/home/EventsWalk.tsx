@@ -3,7 +3,7 @@
 import { animate, stagger, utils } from "animejs";
 import Link from "next/link";
 import { useEffect } from "react";
-import { categories } from "@/content/functions";
+import { categories, eventCount } from "@/content/functions";
 import { wedding } from "@/content/fest";
 import { prefersStill, useScrollProgress } from "@/lib/hooks";
 import { Heading } from "../Heading";
@@ -52,11 +52,12 @@ export function EventsWalk() {
               <Link key={category.slug} href={`/events/${category.slug}`} className="window">
                 <div className="window-arch">
                   <img className="window-picture" src={category.picture} alt="" loading="lazy" />
-                  <img src="/img/arch-dusk.webp" alt="" loading="lazy" />
+                  <img src={`/img/gate-${category.slug}.webp`} alt="" loading="lazy" />
                 </div>
                 <div className="window-text">
                   <h3>{category.name}</h3>
                   <p>{category.line}</p>
+                  <p className="event-count">{eventCount(category)}</p>
                 </div>
               </Link>
             ))}

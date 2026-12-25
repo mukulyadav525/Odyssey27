@@ -1,18 +1,19 @@
 // Organising Team, Campus Ambassador, Sponsors, Sponsor Odyssey, Media & Press and Shagun.
 
-/** To add a photo, put the file in public/img/team and set `photo: "/img/team/name.webp"`. */
+/** In the order the filters show them. To add a photo, put a 3:4 picture in public/img/team and set `photo: "/img/team/name.webp"`. */
 export const team: { team: string; people: { name: string; role?: string; photo?: string }[] }[] = [
-  { team: "Convenors", people: [{ name: "Prerak Tanwar", role: "Convenor" }, { name: "Yuvraj Singh", role: "Convenor" }] },
-  { team: "Treasurer", people: [{ name: "Garv Jain", role: "Treasurer" }] },
-  { team: "Events", people: [{ name: "Daksha Hirani" }, { name: "Gaurav Jindal" }, { name: "Gaurav Goyal" }] },
-  { team: "Operations", people: [{ name: "Dhruv Tanwar" }, { name: "Shaffil Saini" }] },
-  { team: "Logistics", people: [{ name: "Mukul Yadav" }, { name: "Navrun Singh" }] },
+  { team: "Convenor", people: [{ name: "Prerak Tanwar", photo: "/img/team/prerak-tanwar.webp" }, { name: "Yuvraj Singh", photo: "/img/team/yuvraj-singh.webp" }] },
+  { team: "Design", people: [{ name: "Sumeet Redhu", photo: "/img/team/sumeet-redhu.webp" }, { name: "Ashutosh M Singh", photo: "/img/team/ashutosh-m-singh.webp" }] },
+  { team: "PR", people: [{ name: "Hemant Meena", photo: "/img/team/hemant-meena.webp" }, { name: "Vishakha Yadav" }] },
+  { team: "Operations", people: [
+    { name: "Mukul Yadav", role: "Logistics", photo: "/img/team/mukul-yadav.webp" }, { name: "Piyush Bhambri", role: "Security", photo: "/img/team/piyush-bhambri.webp" },
+    { name: "Dhruv Tanwar" }, { name: "Shaffil Saini" }, { name: "Navrun Singh", role: "Logistics" }, { name: "Rudransh Choudhary", role: "Security" },
+  ] },
+  { team: "Treasurer", people: [{ name: "Garv Jain", photo: "/img/team/garv-jain.webp" }] },
+  { team: "Web Dev", people: [{ name: "Paramveer Singh" }, { name: "Vasu Mehta" }] },
   { team: "Ambience", people: [{ name: "Ashnoor Wadhera" }, { name: "Krishna Agarwal" }, { name: "Ashita Singh" }] },
-  { team: "Security", people: [{ name: "Rudransh Choudhary" }, { name: "Piyush Bhambri" }] },
-  { team: "Public Relations", people: [{ name: "Vishakha Yadav" }] },
-  { team: "Design", people: [{ name: "Sumeet Redhu" }, { name: "Ashutosh M Singh" }] },
-  { team: "Web Development", people: [{ name: "Paramveer Singh" }, { name: "Vasu Mehta" }] },
-  { team: "Coverage", people: [{ name: "Nirmit Jain" }, { name: "Gauranshi Garg" }] },
+  { team: "Events", people: [{ name: "Daksha Hirani" }, { name: "Gaurav Jindal" }, { name: "Gaurav Goyal" }] },
+  { team: "Coverage", people: [{ name: "Nirmit Jain", photo: "/img/team/nirmit-jain.webp" }, { name: "Gauranshi Garg", photo: "/img/team/gauranshi-garg.webp" }] },
   { team: "Sponsorship", people: [{ name: "Parth Kumar" }, { name: "Ayush Kumar" }] },
 ];
 

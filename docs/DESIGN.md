@@ -60,13 +60,15 @@ There is no pure black, grey or white surface. White appears only as a hover sta
 
 ### Page tints
 
+Each event category has its own colour, `tone` in `src/content/functions.ts`, used on its gate and its schedule cards. The gate pictures are `public/img/gate-*.webp`.
+
 Every page except Home uses `<Page tint="...">`, which brings the painted sky, mandala lines, rosettes and rooftops.
 
 | Tint | Feels like | Pages |
 | --- | --- | --- |
-| `red` | Late sunset, ceremony | About, Announcements, Schedule, Competitions, Guests, Passes, My Passes, Guestbook, Merchandise, Campus Ambassador, Shagun, Emergency, Refunds |
-| `plum` | Dusk, people and memories | Past Editions, Gallery, Workshops, Travel, Photo Booth, Leaderboard, Team, Sponsors, Press, Feedback, Lost & Found, Code of Conduct, Privacy |
-| `indigo` | Night, going places | Events and single events, Artists, Aftermovies, My Registrations, Accommodation, Map, Treasure Hunt, Live Updates, Sponsor Odyssey, Contact, FAQs, Terms |
+| `red` | Late sunset, ceremony | Events and single events, Team, About, Announcements, Schedule, Competitions, Guests, Passes, My Passes, Guestbook, Merchandise, Campus Ambassador, Shagun, Emergency, Refunds |
+| `plum` | Dusk, people and memories | Past Editions, Gallery, Workshops, Travel, Photo Booth, Leaderboard, Sponsors, Press, Feedback, Lost & Found, Code of Conduct, Privacy |
+| `indigo` | Night, going places | Artists, Aftermovies, My Registrations, Accommodation, Map, Treasure Hunt, Live Updates, Sponsor Odyssey, Contact, FAQs, Terms |
 
 A new page takes one of these three. Don't add a fourth.
 
@@ -74,12 +76,13 @@ A new page takes one of these three. Don't add a fourth.
 
 | Voice | What it is | Where |
 | --- | --- | --- |
-| Odyssey lettering | The team's Devanagari-style letters, drawn as outlines by `<Word>` and `<Heading>` | Page titles and section titles |
+| Odyssey lettering | The team's Devanagari-style letters, drawn as outlines by `<Word>` and `<Heading>` | Page titles and section titles only |
 | DM Sans | Self-hosted | Everything you read: text, buttons, forms, names, numbers |
 | Caveat | Self-hosted, handwriting | Only where someone "wrote" it, such as guestbook notes |
 | The Band Baaja Odyssey wordmark | `<Wordmark>` | Home opening, menu, footer. Don't retype it in another font |
 
 - The letters **j, x and z and all numbers were never drawn**. A title that uses one is set whole in DM Sans. Never mix the two in one title.
+- Names of events, passes, places and cards use `<Name>`, which is always DM Sans, so a list never mixes the two voices.
 - Titles are written in lower case in the code. Use the lettering for short titles only, not sentences or buttons.
 - Common sizes: page title 9rem, section title 5rem (7rem on Home), big line 2.5rem, text 1.5rem. Keep running text at 1.2rem or more.
 - Headings are bold with slightly tight spacing. No all-caps labels above headings.
@@ -99,7 +102,8 @@ A new page takes one of these three. Don't add a fourth.
 | Page background | `<Page tint>` |
 | Page title, intro, side artwork | `<PageHead title sub flank>`; `flank` is `elephants` or `baraat` |
 | Section title | `<Heading text>` |
-| Picture in a window | `<Arch src>` |
+| Picture in a gate | `<Arch src tone>`; `tone` is `purple` or an event category slug |
+| Name of an event, pass or card | `<Name text>` |
 | Cards | `.card` with `.cream .maroon .gold .night .indigo .rani` |
 | Buttons | `.btn` with `.btn-cream .btn-maroon .btn-gold .btn-rani .btn-line` |
 | Filters | `<Filters>` and `.pill` |

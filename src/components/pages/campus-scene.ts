@@ -68,15 +68,16 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
   add(box(9, 0.08, 8), shade.green, -10, 0.04, 10.4);
   add(box(8, 0.08, 6), shade.green, 9.2, 0.04, -10.6);
   add(box(31, 0.1, 2.6), shade.cream, 0, 0.05, ROAD_Z);
-  add(box(1.6, 0.1, 17), shade.cream, -8.3, 0.05, -5.2);
-  add(box(1.6, 0.1, 17), shade.cream, 4.1, 0.05, -5.2 + 1);
+  add(box(1.1, 0.1, 17), shade.cream, -6.35, 0.05, -5.2);
+  add(box(1.1, 0.1, 17), shade.cream, 9.55, 0.05, -5.2);
+  add(box(1.6, 0.1, 3), shade.cream, 11.7, 0.05, 7.2);
   add(box(1.4, 0.1, 6), shade.cream, 1.2, 0.05, 8);
 
   // Buildings
   const walls = [windowTexture("#7d62c4"), windowTexture("#c76a86"), windowTexture("#8f79d6")].map(keep);
   const roofs = [paint("#a996ee"), paint("#e79aa6"), paint("#b9a8f4")];
   buildings.forEach(([, x, z, w, d, h], i) => {
-    const kind = [0, 0, 1, 2, 1, 2, 1, 0, 2][i % 9];
+    const kind = [0, 0, 1, 2, 1, 1, 2, 0, 2][i % 9];
     const geometry = box(w, h, d);
     const uv = geometry.attributes.uv, normal = geometry.attributes.normal;
     for (let v = 0; v < uv.count; v++) {
@@ -122,18 +123,18 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
 
   // Swagat Dwaar
   for (const z of [ROAD_Z - 1.7, ROAD_Z + 1.7]) {
-    add(box(0.8, 3.3, 0.8), shade.gold, 13.2, 1.65, z);
-    add(new SphereGeometry(0.46, 20, 14), shade.rani, 13.2, 3.55, z);
+    add(box(0.8, 3.3, 0.8), shade.gold, -13.2, 1.65, z);
+    add(new SphereGeometry(0.46, 20, 14), shade.rani, -13.2, 3.55, z);
   }
-  add(box(0.7, 0.65, 4.2), shade.rani, 13.2, 3.1, ROAD_Z);
+  add(box(0.7, 0.65, 4.2), shade.rani, -13.2, 3.1, ROAD_Z);
   for (let i = 0; i <= 12; i++) {
     const t = i / 12;
-    add(new SphereGeometry(0.17, 10, 8), i % 2 ? shade.gold : keep(new MeshLambertMaterial({ color: "#e0701f" })), 13.7, 2.65 - Math.sin(t * Math.PI) * 0.55, ROAD_Z - 1.3 + t * 2.6);
+    add(new SphereGeometry(0.17, 10, 8), i % 2 ? shade.gold : keep(new MeshLambertMaterial({ color: "#e0701f" })), -12.7, 2.65 - Math.sin(t * Math.PI) * 0.55, ROAD_Z - 1.3 + t * 2.6);
   }
 
   // Trees, bulbs over the road and people
   const matrix = new Matrix4();
-  const treesAt = [[-14, 1.5], [-14, -1.8], [-7, 1.6], [-3.4, 1.4], [0.2, 2.2], [4.2, 6.6], [6.8, 1.7], [11, 1.7], [13.8, -6], [12.6, -9], [9.5, -12.5], [6.8, -13.6], [-2.6, -8], [-3.4, -12.8], [-14, 14], [-6.3, 13.9], [0.9, 13.9], [4.9, 13.7], [14, 14], [13.8, 7], [-9, -13.8], [-14.2, -13.9], [12.5, 1.8], [-14, 6]];
+  const treesAt = [[-14, 1.5], [-14, -1.8], [-10, 2.2], [-3.4, 2], [0.2, 2.2], [4.2, 6.6], [6.8, 2], [10.8, 2], [13.8, -6], [12.6, -9], [9.6, -13.9], [6.8, -13.6], [-1.6, -7], [-1.4, -12.8], [-14, 14], [-6.3, 13.9], [0.9, 13.9], [4.9, 13.7], [14, 14], [8.9, 7], [-8.4, -13.8], [-14.2, -13.9], [12.9, 2], [-14, 7.4]];
   const crowns = new InstancedMesh(keep(new SphereGeometry(0.62, 10, 8)), shade.leaf, treesAt.length);
   const trunks = new InstancedMesh(keep(new CylinderGeometry(0.09, 0.12, 0.7, 6)), shade.trunk, treesAt.length);
   treesAt.forEach(([x, z], i) => {
@@ -251,7 +252,7 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
     },
     walk(id) {
       const [x, z] = find(id).at;
-      path = new CatmullRomCurve3([new Vector3(15, 0.3, ROAD_Z), new Vector3((15 + x) / 2, 0.3, ROAD_Z), new Vector3(x + (x < 12 ? 0.6 : 0), 0.3, ROAD_Z), new Vector3(x, 0.3, z)], false, "catmullrom", 0.12);
+      path = new CatmullRomCurve3([new Vector3(-15, 0.3, ROAD_Z), new Vector3((x - 15) / 2, 0.3, ROAD_Z), new Vector3(x - (x > -12 ? 0.6 : 0), 0.3, ROAD_Z), new Vector3(x, 0.3, z)], false, "catmullrom", 0.12);
       path.getSpacedPoints(DOTS - 1).forEach((at, i) => dots.setMatrixAt(i, matrix.identity().setPosition(at)));
       dots.instanceMatrix.needsUpdate = true;
       walked = 0;

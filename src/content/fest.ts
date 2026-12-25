@@ -3,14 +3,14 @@
 export const homeInvitation = "Shaadi mein aapka swagat hai";
 
 export const about = {
-  lead: "For two days in January, a college campus becomes the biggest wedding venue in Delhi.",
+  lead: "For two days, a college campus becomes the biggest wedding venue in Delhi.",
   home: "Odyssey is IIIT-Delhi’s annual cultural festival. Students run the shows, host the competitions and turn the campus into a wedding venue for two days.",
   baraat: "Catch a street play, cheer for a dance crew or join the baraat. Keep an eye on the groom’s shoes.",
   body: "Odyssey is IIIT-Delhi’s annual cultural festival: dance, music, fashion, theatre, food and games, run by students. This year it dresses up as Band Baaja Odyssey, a grand Indian wedding where every guest is family.",
   numbers: [
     { value: "40,000+", label: "people came in 2024" },
     { value: "50+", label: "events planned for 2027" },
-    { value: "50,000+", label: "guests expected this January" },
+    { value: "50,000+", label: "guests expected this time" },
   ],
 };
 
@@ -66,11 +66,11 @@ export const gallery = [
 
 export const announcements = {
   pinned: {
-    title: "The wedding date is set: 30 and 31 January 2027",
+    title: "The wedding dates: revealing soon",
     text: "Odyssey returns as Band Baaja Odyssey. Two days, over 50 events and one very large guest list at IIIT-Delhi, Okhla.",
   },
   items: [
-    { kind: "Team", title: "The organising committee is here", text: "24 people across 10 teams are planning the wedding.", href: "/team" },
+    { kind: "Team", title: "The organising committee is here", text: "25 people across 10 teams are planning the wedding.", href: "/team" },
     { kind: "Campus", title: "Campus ambassador applications", text: "Opening soon. Bring your college to the baraat.", href: "/campus-ambassador" },
     { kind: "Artists", title: "Nirvana Night artist", text: "To be announced. You will hear it here first.", href: "/artists" },
     { kind: "Passes", title: "Pass prices and dates", text: "To be announced.", href: "/passes" },
@@ -85,6 +85,8 @@ export const wedding = {
   view: "View passes",
   huntIntro: "Tap the juttis to start a round. Find the hidden potli five times.",
   countdownIntro: "The baraat arrives in",
+  dateSoon: "Revealing soon",
+  dateSoonNote: "The wedding date is under wraps. Keep your sherwani ironed.",
   countdown: ["Days", "Hours", "Minutes"],
   start: "Churao joote",
   hidden: "Joote gayab! Find the potli somewhere on the site.",

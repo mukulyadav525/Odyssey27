@@ -1,11 +1,11 @@
-// Every event on 30 and 31 January 2027, from the two-day plan.
+// Every event, from the two-day plan. The dates are not announced yet, so days are only ever Day 1 and Day 2.
 // Leave `group` or `prize` out and the site shows "To be announced" or "No prize pool".
 
 export type Kind = "Dance and drama" | "Music" | "Art" | "Games" | "Literature" | "Food" | "Finance";
 
 export const days = [
-  { day: 1, name: "Saturday 30", long: "Saturday 30 January" },
-  { day: 2, name: "Sunday 31", long: "Sunday 31 January" },
+  { day: 1, name: "Day 1" },
+  { day: 2, name: "Day 2" },
 ] as const;
 
 export type Session = { day: 1 | 2; from: string; to: string; venue: string };
@@ -106,7 +106,7 @@ export const events: FestEvent[] = [
   {
     slug: "card-games", name: "Card Games", kind: "Games", club: "Finnexia and Evariste", entry: "open",
     line: "Lucky 7, 3 Patti, Poker and Blackjack.",
-    text: "Lucky 7, 3 Patti, Poker and Blackjack, by Finnexia and Evariste. On Saturday there are tables in the RnD parking area and in the ground floor lobby.",
+    text: "Lucky 7, 3 Patti, Poker and Blackjack, by Finnexia and Evariste. On Day 1 there are tables in the RnD parking area and in the ground floor lobby.",
     sessions: [{ day: 1, from: "11 am", to: "4 pm", venue: "RnD Parking and Lobby" }, { day: 2, from: "10:30 am", to: "2:30 pm", venue: "RnD Parking Area" }],
   },
   {
@@ -207,7 +207,7 @@ export const events: FestEvent[] = [
   },
   {
     slug: "canvas-and-mandala-exhibition", name: "Canvas and Mandala Exhibition", kind: "Art", club: "Meraki",
-    line: "Saturday’s canvases and mandalas, up on show.",
+    line: "Day 1’s canvases and mandalas, up on show.",
     text: "An exhibition of the canvas paintings and the mandala art, by Meraki.",
     sessions: [{ day: 2, from: "10:30 am", to: "2 pm", venue: "Lift Lobby" }],
   },
@@ -275,6 +275,9 @@ const minutes = (time: string) => {
 };
 
 /** Everything on one day, in the order it starts. */
+/** Morning up to noon, afternoon up to 5 pm, evening after that. */
+export const partOfDay = (time: string) => (minutes(time) < 12 * 60 ? "Morning" : minutes(time) < 17 * 60 ? "Afternoon" : "Evening");
+
 export const running = (day: 1 | 2) =>
   events
     .flatMap((event) => event.sessions.filter((session) => session.day === day).map((session) => ({ event, session })))

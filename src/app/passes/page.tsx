@@ -5,7 +5,7 @@ import { Heading } from "@/components/Heading";
 import { Page, PageHead } from "@/components/Page";
 import { Reveal } from "@/components/Reveal";
 import { GetPass } from "@/components/pages/GetPass";
-import { Word } from "@/components/Word";
+import { Name } from "@/components/Name";
 import { passes, passSteps } from "@/content/getting-here";
 import { site } from "@/content/site";
 
@@ -18,17 +18,17 @@ export default function Passes() {
       <div className="wrap g3 grid">
         {passes.map((pass, i) => (
           <Reveal key={pass.slug} delay={i * 70}>
-            <article className="pass cream">
+            <article className={`pass ${pass.tone}`}>
               <div className="pass-top">
                 <img src={pass.picture} alt="" className={`fit-${pass.fit}`} />
-                <h2><Word text={pass.name} still /></h2>
+                <h2><Name text={pass.name} /></h2>
                 <p className="label accent">{pass.days}</p>
                 <p>{pass.text}</p>
               </div>
               <div className="pass-stub">
                 <p className="mid">{pass.price}</p>
-                <p>{site.dates}</p>
-                <a className="btn btn-maroon" href="#get-a-pass">Get this pass</a>
+                <p>Dates: {site.dates.toLowerCase()}</p>
+                <a className={`btn ${pass.tone === "indigo" ? "btn-gold" : "btn-maroon"}`} href="#get-a-pass">Get this pass</a>
               </div>
             </article>
           </Reveal>

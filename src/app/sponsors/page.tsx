@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Heading } from "@/components/Heading";
 import { Draft, Page, PageHead } from "@/components/Page";
 import { Reveal } from "@/components/Reveal";
-import { Word } from "@/components/Word";
+import { Name } from "@/components/Name";
 import { sponsorTiers } from "@/content/family";
 import { site } from "@/content/site";
 
@@ -18,7 +18,7 @@ export default function Sponsors() {
       <div className="wrap tiers">
         {announcedTiers.map((tier) => (
           <Reveal key={tier.tier} className={`tier tier-${tier.tier}`}>
-            <h2><Word text={tier.tier} still /></h2>
+            <h2><Name text={tier.tier} /></h2>
             <div>
               {tier.logos.map((item) => <div key={item.name} className="stamp"><div className="logo-slot"><img src={item.logo} alt={item.name} /></div></div>)}
             </div>
@@ -26,7 +26,7 @@ export default function Sponsors() {
         ))}
       </div>
       <section className="wrap card cream strip top-gap partners">
-        <div><Heading text="partners" /><p>Put your brand in front of students from across Delhi on 30 and 31 January 2027. Our sponsorship team, Parth Kumar and Ayush Kumar, will share the brochure.</p></div>
+        <div><Heading text="partners" /><p>Put your brand in front of students from across Delhi. Our sponsorship team, Parth Kumar and Ayush Kumar, will share the brochure.</p></div>
         <div className="btns"><a className="btn btn-maroon" href={`mailto:${site.email}?subject=Odyssey%202027%20sponsorship%20brochure`}>Ask for the brochure</a><Link className="btn btn-line" href="/sponsor-us">See the roles</Link></div>
       </section>
     </Page>

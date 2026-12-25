@@ -4,7 +4,7 @@ import Lenis from "lenis";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { mainNav, site } from "@/content/site";
+import { footerGroups, mainNav, site } from "@/content/site";
 import { prefersStill } from "@/lib/hooks";
 import { Entrances } from "./Entrances";
 import { Motion } from "./Motion";
@@ -89,7 +89,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <nav aria-label="Main">
           {mainNav.map((item) => (
             <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
-              {item.label ?? item.word}
+              {item.word}
             </Link>
           ))}
         </nav>
@@ -119,6 +119,11 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 }
 
+/** The footer groups start folded on a phone. Without scripts they are simply open. */
+function closeOnPhone(group: HTMLDetailsElement | null) {
+  if (group && matchMedia("(max-width: 860px)").matches) group.open = false;
+}
+
 function Footer() {
   return (
     <footer className="footer">
@@ -133,11 +138,14 @@ function Footer() {
         </address>
       </div>
       <div className="footer-cols">
-        <Link href="/faqs">FAQs</Link>
-        <Link href="/emergency">Emergency contacts</Link>
-        <Link href="/privacy">Privacy policy</Link>
-        <PagesButton>All pages</PagesButton>
+        {footerGroups.map((group) => (
+          <details key={group.name} ref={closeOnPhone} open>
+            <summary>{group.name}</summary>
+            {group.links.map((link) => <Link key={link.href} href={link.href}>{link.name}</Link>)}
+          </details>
+        ))}
       </div>
+      <PagesButton>All pages</PagesButton>
     </footer>
   );
 }

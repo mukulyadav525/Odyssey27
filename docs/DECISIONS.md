@@ -9,12 +9,16 @@ What was decided, why, and what was tried and dropped. The newest decision wins.
 | The **first version** of the site is the approved look, with the later animations added | It had the most life of all the versions tried | 24 Dec 2026 |
 | Theme: Band Baaja Odyssey, the biggest wedding of the season | The fest's theme; the campus is the venue and guests are family | Dec 2026 |
 | Colours and artwork come from the design team's sunset-to-purple screens | Newer looks were tried and the original was better | 23 Dec 2026 |
-| The fest is on **30 and 31 January 2027** (Saturday and Sunday) | Confirmed by the team. Some older documents say 29 and 30 | 23 Dec 2026 |
+| Dates are **"Revealing soon"** everywhere, and days are Day 1 and Day 2. Don't put a date in the code before it is announced: set `dates` and `startsAt` in `src/content/site.ts` on the day | Asked for by the team | 25 Dec 2026 |
+| The Team page follows the design team's Figma screen: red sky, baraat on both sides, three large purple gates to a row, name bars, opening on the convenors | Asked for by the team | 25 Dec 2026 |
+| Every event category has its own colour, and pictures sit in a gate with no square corners | Seven purple boxes looked the same | 25 Dec 2026 |
+| The drawn lettering is for page and section titles only | Names with j, x, z or a number fell back to DM Sans and lists looked mixed | 25 Dec 2026 |
+| Passes are cream, marigold and indigo | So guests can tell them apart | 25 Dec 2026 |
 | All 42 sessions, venues and prize pools come from the team's plan and live in `src/content/events.ts` | One place to change them, used by Schedule, Events, Competitions and the Map | 23 Dec 2026 |
 | Small colour changes, animations and additions are welcome if they fit the theme | The site should feel alive | 24 Dec 2026 |
 | Home opens on the morning skyline | A fort-gate intro was built and removed | 24 Dec 2026 |
 | 39 pages in six groups, all reachable from the pop-up card via the mobile Menu or footer | Too many for a menu; the card makes finding them fun | 23 Dec 2026 |
-| Menu: Schedule, Events, Spons, Team, Contact, Donate, Passes | The design team's list | 23 Dec 2026 |
+| Menu: Schedule, Events, Sponsors, Team, Contact, Donate, Passes | The design team's list | 23 Dec 2026 |
 | Laptop first, phones get one column | Asked for at the start | 23 Dec 2026 |
 | Next.js, TypeScript and plain CSS, with no UI kit | Kits pull every site towards the same look | 23 Dec 2026 |
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Page, PageHead } from "@/components/Page";
 import { Give } from "@/components/pages/Give";
-import { Word } from "@/components/Word";
+import { Name } from "@/components/Name";
 import { giveElse } from "@/content/family";
 
 export const metadata: Metadata = { title: "Shagun" };
@@ -13,7 +13,7 @@ export default function Shagun() {
       <Give />
       <section className="wrap section">
         <h2 className="big">Or give something else</h2>
-        <div className="g3 grid else">{giveElse.map((item) => <article key={item.name} className={`card ${item.tone}`}><h3><Word text={item.name} still /></h3><p>{item.text}</p><p className="label">Date to be announced</p></article>)}</div>
+        <div className="g3 grid else">{giveElse.map((item) => <article key={item.name} className={`card ${item.tone}`}><h3><Name text={item.name} /></h3><p>{item.text}</p><p className="label">Date to be announced</p></article>)}</div>
       </section>
     </Page>
   );

@@ -39,6 +39,7 @@ export function Hero() {
 
   useEffect(() => {
     const startsAt = Date.parse(site.startsAt);
+    if (Number.isNaN(startsAt)) return;
     let timer = 0;
     function updateCountdown() {
       const remaining = Math.max(0, startsAt - Date.now());
@@ -85,10 +86,13 @@ export function Hero() {
           <img className="hs-distant" src="/img/roofs.webp" alt="" />
           <div className="winter-mist" aria-hidden="true" />
           <div className="hero-mark">
-            <h1>
-              <span><Wordmark part="top" /></span>
-              <span><Wordmark part="bottom" /></span>
-            </h1>
+            <div className="hero-title">
+              <p className="hero-when"><strong>{site.dates}</strong><span>{site.place}</span></p>
+              <h1>
+                <span><Wordmark part="top" /></span>
+                <span><Wordmark part="bottom" /></span>
+              </h1>
+            </div>
           </div>
           <img className="hs-roofs" src="/img/roofs.webp" alt="" />
           <img className="hs-elephant hs-left" src="/img/elephant.webp" alt="" />
@@ -103,7 +107,6 @@ export function Hero() {
           ))}
         </div>
         <div className="hero-base">
-          <p>{site.dates}<span>IIIT-Delhi, Okhla</span></p>
           <PassInvite />
         </div>
         <div className="clouds" aria-hidden="true">
@@ -123,6 +126,15 @@ export function Hero() {
         <div className="invite-content">
           <img src="/img/flourish.svg" className="flourish" alt="" />
           <h2 id="hero-welcome" className="welcome"><Word text={homeInvitation} still /></h2>
+          {!site.startsAt && (
+            <div className="baraat">
+              <p>{wedding.countdownIntro}</p>
+              <div className="hero-countdown" aria-hidden="true">
+                {wedding.countdown.map((label) => <div key={label} className="countdown-pennant"><span className="pennant-label">{label}</span><b>?</b></div>)}
+              </div>
+              <p className="baraat-soon"><strong>{wedding.dateSoon}</strong><span>{wedding.dateSoonNote}</span></p>
+            </div>
+          )}
           {minutesLeft !== null && minutesLeft > 0 && (
             <div className="baraat">
               <p id="baraat-time">{wedding.countdownIntro}</p>
