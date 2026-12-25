@@ -73,8 +73,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .nav:not(.nav-home)::before, .nav-shown::before, .nav:has(:focus-visible)::before { opacity: 1; }
 .nav-hidden { transform: translateY(-101%); }
 .nav:has(:focus-visible) { transform: none; }
-.nav-mark { display: flex; align-items: center; gap: .65rem; width: 11.4rem; color: var(--ivory); }
-.nav-mark svg { min-width: 0; }
+.nav-mark { flex: none; }
+.nav-mark img { width: auto; height: 4.6rem; margin-block: -.4rem; }
 .nav-all { display: none; align-items: center; gap: .6rem; min-height: 3.1rem; padding: 0 1.25rem; border-radius: 99rem; background: var(--indigo); border: 1.5px solid rgb(251 232 207 / .75); transition: background-color .2s, transform .16s var(--out); }
 .nav-all:active { transform: scale(.97); }
 .nav nav { display: flex; gap: clamp(1rem, 2.35vw, 2.9rem); margin-left: auto; }
@@ -275,7 +275,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   html { font-size: 11.5px; }
   :root { --gutter: 1.75rem; }
   .nav { padding: 1.25rem 1.25rem; gap: .9rem; }
-  .nav-all { display: flex; margin-left: auto; white-space: nowrap; padding: 0 1rem; } .nav-mark { width: 9.5rem; } .nav .nav-pass { font-size: 1.65rem; padding: 0 1.4rem; }
+  .nav-all { display: flex; margin-left: auto; white-space: nowrap; padding: 0 1rem; } .nav .nav-pass { font-size: 1.65rem; padding: 0 1.4rem; }
   .nav nav { display: none; }
 
   .page-title { font-size: clamp(4.6rem, 15vw, 8rem); }

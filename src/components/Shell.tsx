@@ -82,7 +82,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <OpenPages.Provider value={openPages}>
       <a className="skip" href="#content">Skip to the page</a>
       <header className={`nav nav-${navState}${pathname === "/" ? " nav-home" : ""}`}>
-        <Link href="/" className="nav-mark" aria-label="Odyssey home"><Wordmark /></Link>
+        <Link href="/" className="nav-mark" aria-label="Odyssey home"><img src="/img/odyssey-logo.webp" alt="" width="797" height="851" /></Link>
         <button type="button" className="nav-all" onClick={openPages}>
           Menu
         </button>

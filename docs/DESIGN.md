@@ -79,7 +79,7 @@ A new page takes one of these three. Don't add a fourth.
 | Odyssey lettering | The team's Devanagari-style letters, drawn as outlines by `<Word>` and `<Heading>` | Page titles and section titles only |
 | DM Sans | Self-hosted | Everything you read: text, buttons, forms, names, numbers |
 | Caveat | Self-hosted, handwriting | Only where someone "wrote" it, such as guestbook notes |
-| The Band Baaja Odyssey wordmark | `<Wordmark>` | Home opening, menu, footer. Don't retype it in another font |
+| The Band Baaja Odyssey wordmark | `<Wordmark>` | Home opening, footer. Don't retype it in another font |
 
 - The letters **j, x and z and all numbers were never drawn**. A title that uses one is set whole in DM Sans. Never mix the two in one title.
 - Names of events, passes, places and cards use `<Name>`, which is always DM Sans, so a list never mixes the two voices.
@@ -92,7 +92,7 @@ A new page takes one of these three. Don't add a fourth.
 - **1rem is 16px on a 1920px-wide window and shrinks with the window** (`html { font-size: clamp(11.5px, .8333vw, 21px) }`), so a laptop keeps the proportions of the design. Size things in `rem`, never `px`, apart from hairlines.
 - `.wrap` sets the page width and `--gutter` the side space. `.section` sets the space between sections.
 - Laptop first. Check 1280×720, 1440×810 and 2560×1440.
-- Below 860px, layouts use one column and the Menu button opens the pop-up card. On wider screens, the footer provides access to the card. Set navigation links in DM Sans at weight 580. Use sand for hover and the current page. Keep the drawn Odyssey lettering for the welcome line. Keep the wordmark alone in the header. Check 390×844 too. No page may scroll sideways.
+- Below 860px, layouts use one column and the Menu button opens the pop-up card. On wider screens, the footer provides access to the card. Set navigation links in DM Sans at weight 580. Use sand for hover and the current page. Keep the drawn Odyssey lettering for the welcome line. Keep the Odyssey logo alone in the header. Check 390×844 too. No page may scroll sideways.
 - Lay a page out around what it holds. The schedule is a list by time, the team is a wall of portraits, travel is a route. Don't turn every page into the same grid of cards.
 
 ## Pieces to reuse

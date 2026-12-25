@@ -161,7 +161,7 @@
   box-shadow: inset 0 0 0 .22rem var(--cream), inset 0 0 0 .29rem var(--brown);
 }
 
-.nav-home .nav-mark { width: min(13.25rem, 14vw); }
+.nav-home .nav-mark img { height: 3.9rem; margin-block: 0; }
 
 .cord { position: absolute; top: 100%; width: 0; }
 .cord[data-side="left"] { left: max(3rem, 6%); }
@@ -573,7 +573,6 @@ body:has(.home) .footer { background: var(--indigo); }
 .h-inside .wall-left::after { background: linear-gradient(to left,rgb(30 5 40 / .42), transparent), url("/img/brocade.svg") center / cover; opacity: .21; }
 @media (max-width: 860px) {
   .hero-mark::before { --sun-position: 43% 65%; }
-  .nav-home .nav-mark { width: min(10rem, 31vw); }
 
   .nav-home .nav-pass, .nav-home .nav-all { padding-inline: 1rem; font-size: 1.4rem; min-height: 3.75rem; }
   .nav-home .nav-all { color: var(--ivory); background: none; box-shadow: none; border-color: transparent; }
