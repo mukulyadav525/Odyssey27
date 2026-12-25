@@ -10,7 +10,7 @@ export const team: { team: string; people: { name: string; role?: string; photo?
   { team: "Ambience", people: [{ name: "Ashnoor Wadhera" }, { name: "Krishna Agarwal" }, { name: "Ashita Singh" }] },
   { team: "Security", people: [{ name: "Rudransh Choudhary" }, { name: "Piyush Bhambri", photo: "/img/team/piyush-bhambri.webp" }] },
   { team: "Public Relations", people: [{ name: "Vishakha Yadav" }, { name: "Hemant Meena", photo: "/img/team/hemant-meena.webp" }] },
-  { team: "Design", people: [{ name: "Sumeet Redhu" }, { name: "Ashutosh M Singh", photo: "/img/team/ashutosh-m-singh.webp" }] },
+  { team: "Design", people: [{ name: "Sumeet Redhu", photo: "/img/team/sumeet-redhu.webp" }, { name: "Ashutosh M Singh", photo: "/img/team/ashutosh-m-singh.webp" }] },
   { team: "Web Development", people: [{ name: "Paramveer Singh" }, { name: "Vasu Mehta" }] },
   { team: "Coverage", people: [{ name: "Nirmit Jain", photo: "/img/team/nirmit-jain.webp" }, { name: "Gauranshi Garg", photo: "/img/team/gauranshi-garg.webp" }] },
   { team: "Sponsorship", people: [{ name: "Parth Kumar" }, { name: "Ayush Kumar" }] },
