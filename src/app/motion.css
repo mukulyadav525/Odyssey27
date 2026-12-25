@@ -1,10 +1,19 @@
 /* Movement that belongs to the whole site. Only opacity, transforms and clips move, and nobody who asked for less motion sees it. */
 
+/* The marigold string under the menu fills as the page is read */
+.nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.25rem; height: .5rem; background: radial-gradient(circle at 50% 50%, var(--gold) 0 .2rem, transparent .22rem) 0 0 / .7rem 100%; clip-path: inset(0 100% 0 0); opacity: 0; transition: opacity .25s; }
+.nav-shown::after { opacity: 1; }
+@supports (animation-timeline: scroll()) {
+  .nav::after { animation: string-up linear both; animation-timeline: scroll(root); }
+}
+@keyframes string-up { to { clip-path: inset(0 0 0 0); } }
+
 /* Between pages: the next page opens through the design's arch */
 ::view-transition-group(root) { animation-duration: .78s; }
 ::view-transition-old(root) { animation: step-back .78s var(--inout) both; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-@keyframes step-back { to { filter: brightness(.45); transform: scale(1.06); } }
+::view-transition { background: var(--night); }
+@keyframes step-back { to { opacity: .4; transform: scale(1.06); } }
 
 .shower { position: fixed; z-index: 90; inset: 0; pointer-events: none; overflow: hidden; }
 .shower i { position: absolute; left: 0; top: 0; width: 16px; height: 9px; border-radius: 80% 20% 80% 20%; }
@@ -21,10 +30,24 @@
   a:hover .arch-pic, .slot:hover .slot-pic img { scale: 1.05; }
   .footer-cols a { transition: translate .2s var(--out); }
   .footer-cols a:hover { translate: .3rem 0; }
-  .past-row .stamp, .tier .stamp, .pins li, .luggage article { transition: translate .25s var(--out); }
-  .past-row .stamp:hover, .tier .stamp:hover, .pins li:hover, .luggage article:hover { translate: 0 -.5rem; }
+  .h-photos .stamp, .past-row .stamp, .tier .stamp, .pins li, .luggage article { transition: translate .25s var(--out); }
+  .h-photos .stamp:hover, .past-row .stamp:hover, .tier .stamp:hover, .pins li:hover, .luggage article:hover { translate: 0 -.5rem; }
   .envelope:not(.opened):hover .env-flap { transform: rotateX(24deg); }
 }
+
+/* The welcome screen. Without scripts it never shows. */
+.loader { display: none; }
+@media (scripting: enabled) {
+  .loader { position: fixed; z-index: 80; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2rem; color: var(--ivory); overflow: hidden; }
+  .loader > :not(.cloud) { position: relative; transition: opacity .3s; }
+  .cloud { position: absolute; inset: 0 49.9% 0 0; background: #b8505a url("/img/sky.webp") 0 40% / 100vw 100vh; transition: transform .9s var(--inout); } .cloud-r { inset: 0 0 0 49.9%; background-position: 100% 40%; }
+  .loader img { width: 10rem; animation: turn-round 9s linear infinite; }
+  .loader svg { width: min(30rem, 70vw); }
+  .loader i { width: 18rem; height: .6rem; background: radial-gradient(circle, var(--gold) .2rem, transparent .22rem) 0 0 / .9rem 100%; animation: string-fill 1.4s var(--inout) infinite; }
+  .loader-leaving { pointer-events: none; } .loader-leaving > :not(.cloud) { opacity: 0; } .loader-leaving .cloud-l { transform: translateX(-101%); } .loader-leaving .cloud-r { transform: translateX(101%); }
+  .loader-on ~ #content :is(.wm-top, .wm-bottom, .hero-base, .word-in path, .flank, [data-seen]) { animation-play-state: paused; }
+}
+@keyframes string-fill { from { clip-path: inset(0 100% 0 0); } 60%, to { clip-path: inset(0 0 0 0); } }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   /* Coming into view. Entrances.tsx marks each piece with data-seen. Its list and this one must match. */
@@ -52,11 +75,9 @@
   .hunt-map[data-seen] .hunt-stop { animation: appear .4s linear .5s backwards; }
   .table > img { animation: turn-round 140s linear infinite; }
 
-  .past-playback { display: grid; }
-  .past-filmstrip { animation: film-marquee 62s linear infinite; }
-  .past-strip[data-direction="reverse"] .past-filmstrip { animation-duration: 76s; animation-direction: reverse; }
-  .h-photos[data-paused] .past-filmstrip { animation-play-state: paused; }
-  @keyframes film-marquee { to { transform: translateX(-50%); } }
+  /* Home: the photos are dealt out like cards */
+  .h-photos .reveal:not(.seen) { transform: translate(calc((1.5 - var(--n)) * 9rem), 6rem) rotate(calc((var(--n) - 1.5) * -7deg)); }
+  .h-photos .reveal { transition: opacity .7s var(--out), transform 1.1s var(--out); }
 
   @supports (animation-timeline: view()) {
     .h-dancer-figure { animation: rise-past linear both; animation-timeline: view(); }

@@ -1,4 +1,4 @@
-// Every event, from the two-day plan. The dates are not announced yet, so days are only ever Day 1 and Day 2.
+// Every event of the two days, from the team's plan. The dates are not announced yet, so the site says Day 1 and Day 2.
 // Leave `group` or `prize` out and the site shows "To be announced" or "No prize pool".
 
 export type Kind = "Dance and drama" | "Music" | "Art" | "Games" | "Literature" | "Food" | "Finance";
@@ -269,16 +269,16 @@ export const rupees = (amount: number) => `INR ${amount.toLocaleString("en-IN")}
 const ENTRY = { open: "Open to all.", shortlisted: "Participants are shortlisted before the fest." };
 export const about = (event: FestEvent) => (event.entry ? `${event.text} ${ENTRY[event.entry]}` : event.text);
 
-const minutes = (time: string) => {
+export const minutes = (time: string) => {
   const [, hour, half, part] = /^(\d+)(?::(\d+))? (am|pm)$/.exec(time) ?? [];
   return (Number(hour) % 12) * 60 + Number(half ?? 0) + (part === "pm" ? 720 : 0);
 };
 
 /** Everything on one day, in the order it starts. */
-/** Morning up to noon, afternoon up to 5 pm, evening after that. */
-export const partOfDay = (time: string) => (minutes(time) < 12 * 60 ? "Morning" : minutes(time) < 17 * 60 ? "Afternoon" : "Evening");
-
 export const running = (day: 1 | 2) =>
   events
     .flatMap((event) => event.sessions.filter((session) => session.day === day).map((session) => ({ event, session })))
     .sort((a, b) => minutes(a.session.from) - minutes(b.session.from) || minutes(a.session.to) - minutes(b.session.to));
+
+/** Morning before 12, evening from 5 pm. */
+export const partOfDay = (time: string) => (minutes(time) < 720 ? "Morning" : minutes(time) < 1020 ? "Afternoon" : "Evening");

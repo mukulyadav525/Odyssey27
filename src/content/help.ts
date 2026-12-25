@@ -14,7 +14,7 @@ export type Faq = { q: string; a: string; group: string; draft?: boolean };
 const pending = "The team is still settling this one. The answer goes up here before passes open.";
 export const faqGroups = ["The basics", "Passes", "Events", "Getting here", "Staying over", "On the day"];
 export const faqs: Faq[] = [
-  { group: "The basics", q: "When is it, and where?", a: "The dates are revealing soon. The place is IIIT-Delhi in Okhla Phase III, New Delhi. The gate is a short trip from Govind Puri Metro Station." },
+  { group: "The basics", q: "When is it, and where?", a: "The dates are revealing soon. It runs for two days at IIIT-Delhi in Okhla Phase III, New Delhi. The gate is a short trip from Govind Puri Metro Station." },
   { group: "The basics", q: "I’m not a student. Can I come?", a: pending, draft: true },
   { group: "The basics", q: "Is there a dress code?", a: "None that anyone will enforce. It is a wedding, though, so nobody will stop you from overdressing." },
   { group: "Passes", q: "Do I need a pass for daytime events?", a: pending, draft: true },

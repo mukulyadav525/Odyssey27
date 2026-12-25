@@ -9,15 +9,18 @@ What was decided, why, and what was tried and dropped. The newest decision wins.
 | The **first version** of the site is the approved look, with the later animations added | It had the most life of all the versions tried | 24 Dec 2026 |
 | Theme: Band Baaja Odyssey, the biggest wedding of the season | The fest's theme; the campus is the venue and guests are family | Dec 2026 |
 | Colours and artwork come from the design team's sunset-to-purple screens | Newer looks were tried and the original was better | 23 Dec 2026 |
-| Dates are **"Revealing soon"** everywhere, and days are Day 1 and Day 2. Don't put a date in the code before it is announced: set `dates` and `startsAt` in `src/content/site.ts` on the day | Asked for by the team | 25 Dec 2026 |
-| The Team page follows the design team's Figma screen: red sky, baraat on both sides, three large purple gates to a row, name bars, opening on the convenors | Asked for by the team | 25 Dec 2026 |
-| Every event category has its own colour, and pictures sit in a gate with no square corners | Seven purple boxes looked the same | 25 Dec 2026 |
-| The drawn lettering is for page and section titles only | Names with j, x, z or a number fell back to DM Sans and lists looked mixed | 25 Dec 2026 |
-| Passes are cream, marigold and indigo | So guests can tell them apart | 25 Dec 2026 |
+| **No fest dates anywhere on the site.** It says "Revealing soon", days are "Day 1" and "Day 2", and the countdown is sealed | The team is holding the dates back. To announce them, set `dates` and `startsAt` in `src/content/site.ts` | 25 Dec 2026 |
+| The Team page follows the Figma design: arches, a big first row, then teams | Asked for by the team. This wins over the review note to remove the arches | 25 Dec 2026 |
+| Each event category has its own colour and one of three arch shapes | All-purple windows looked the same | 25 Dec 2026 |
+| Odyssey lettering is for page and section titles only. Event, person and place names are in DM Sans | Names were hard to read in the lettering | 25 Dec 2026 |
+| Events, Sponsors and Contact sit on the red sky. No event page is indigo | The team wanted warmer, brighter backgrounds | 25 Dec 2026 |
+| "All pages" is in the footer and on Home, not in the laptop menu. On phones it is the "Menu" button | The menu was crowded | 25 Dec 2026 |
+| Contact opens with common questions, then the form, then Google Maps. No phone number or office list | Team review | 25 Dec 2026 |
+| The 3D campus follows the real campus layout | The first one was a guess. Sangeet Stage and Halwai Gali still need checking | 25 Dec 2026 |
 | All 42 sessions, venues and prize pools come from the team's plan and live in `src/content/events.ts` | One place to change them, used by Schedule, Events, Competitions and the Map | 23 Dec 2026 |
 | Small colour changes, animations and additions are welcome if they fit the theme | The site should feel alive | 24 Dec 2026 |
-| Home opens on the morning skyline | A fort-gate intro was built and removed | 24 Dec 2026 |
-| 39 pages in six groups, all reachable from the pop-up card via the mobile Menu or footer | Too many for a menu; the card makes finding them fun | 23 Dec 2026 |
+| Home opens straight on the sunset | A fort-gate intro was built and removed | 24 Dec 2026 |
+| 39 pages in six groups, all reachable from the "All pages" pop-up card | Too many for a menu; the card makes finding them fun | 23 Dec 2026 |
 | Menu: Schedule, Events, Sponsors, Team, Contact, Donate, Passes | The design team's list | 23 Dec 2026 |
 | Laptop first, phones get one column | Asked for at the start | 23 Dec 2026 |
 | Next.js, TypeScript and plain CSS, with no UI kit | Kits pull every site towards the same look | 23 Dec 2026 |
@@ -48,15 +51,12 @@ Anyone can read it, including its history. Never commit:
 - internal planning notes, requirements or artist names that aren't announced
 - personal phone numbers, or private photos and documents
 - passwords, keys or payment details
+- the fest dates, until the team announces them
 
 Prize pools, timings, venues and official contact addresses are fine.
 
 ## Still needed from the team
 
-Pass names, prices and refund rules. Workshop details. Artists and guests. Team photos. Sponsor logos. Full-size past photos. Aftermovie links. The campus plan. An institute review of the privacy and conduct pages. Until then these stay marked as draft or sample.
+Pass names, prices and refund rules. Workshop details. Artists and guests. The remaining team photos. Sponsor logos. Full-size past photos. Aftermovie links. The campus plan. An institute review of the privacy and conduct pages. Until then these stay marked as draft or sample.
 
 Forms, payments, passes, sign-in and shared guestbook notes also need real services behind them.
-
-## Shaadi activities · 24 Dec 2026
-
-Home starts Joote Churana. Each round hides one potli on a randomly chosen page. Only the find count is saved in the browser. The current hiding place and previous choices stay in memory. Every find resets the cushion and empty potli on Home, for five rounds. The on-campus treasure hunt has its own clues. The supplied Joote Churana scene follows About. The header cord releases petals. The pass invitation uses the Odyssey wordmark on a fold. The invitation above the footer uses the supplied Unfold book’s shared spine and room angles with six navigation groups. The mobile menu and footer open the same directory. The header uses the Odyssey logo alone (25 Dec 2026). The pass button carries the supplied emblem.

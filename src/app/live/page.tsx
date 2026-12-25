@@ -26,7 +26,7 @@ export default function Live() {
             <section className="card gold stack"><h2 className="mid">Don’t keep refreshing</h2><p>Get a ping when your events move, start or fill up.</p><DemoButton className="btn btn-maroon btn-small" what="Alerts are not connected yet.">Turn on alerts</DemoButton></section>
           </div>
         </div>
-        <Draft>Sample feed. It goes live when the fest does.</Draft>
+        <Draft>Sample feed. It goes live when the fest begins.</Draft>
       </div>
     </Page>
   );

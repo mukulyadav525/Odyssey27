@@ -4,11 +4,11 @@ import Lenis from "lenis";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { footerGroups, mainNav, site } from "@/content/site";
+import { mainNav, rooms, site } from "@/content/site";
 import { prefersStill } from "@/lib/hooks";
 import { Entrances } from "./Entrances";
+import { Loader } from "./Loader";
 import { Motion } from "./Motion";
-import { PetalCord } from "./home/PetalCord";
 import { PopupCard } from "./PopupCard";
 import { Wordmark } from "./Wordmark";
 
@@ -19,7 +19,7 @@ export const useOpenPages = () => useContext(OpenPages);
 
 export function Shell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const [navState, setNavState] = useState<"top" | "shown" | "hidden">("top");
+  const [scrolled, setScrolled] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const lenis = useRef<Lenis | null>(null);
   const pathname = usePathname();
@@ -40,15 +40,8 @@ export function Shell({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    let last = scrollY;
-    const onScroll = () => {
-      const y = scrollY;
-      if (y < 40) setNavState("top");
-      else if ((document.querySelector(".hero")?.getBoundingClientRect().bottom ?? 0) > innerHeight) setNavState("shown");
-      else if (y - last > 6) setNavState("hidden");
-      else if (last - y > 6 && !document.querySelector(".cord")?.getClientRects().length) setNavState("shown");
-      last = y;
-    };
+    const onScroll = () => setScrolled(scrollY > 8);
+    onScroll();
     addEventListener("scroll", onScroll, { passive: true });
     return () => removeEventListener("scroll", onScroll);
   }, []);
@@ -76,30 +69,22 @@ export function Shell({ children }: { children: ReactNode }) {
   }, [open]);
 
   const openPages = useCallback(() => setOpen(true), []);
-  const showNav = useCallback(() => setNavState("shown"), []);
 
   return (
     <OpenPages.Provider value={openPages}>
+      <Loader />
       <a className="skip" href="#content">Skip to the page</a>
-      <header className={`nav nav-${navState}${pathname === "/" ? " nav-home" : ""}`}>
+      <header className={`nav ${scrolled ? "nav-shown" : ""}`}>
         <Link href="/" className="nav-mark" aria-label="Odyssey home"><img src="/img/odyssey-logo.webp" alt="" width="797" height="851" /></Link>
         <button type="button" className="nav-all" onClick={openPages}>
-          Menu
+          <CardIcon /> Menu
         </button>
         <nav aria-label="Main">
           {mainNav.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
-              {item.word}
-            </Link>
+            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.name}</Link>
           ))}
         </nav>
         <Link href="/passes" className="nav-pass">Passes</Link>
-        {pathname === "/" && (
-          <>
-            <PetalCord side="left" onUse={showNav} />
-            <PetalCord side="right" onUse={showNav} />
-          </>
-        )}
       </header>
       <div id="content">{children}</div>
       <Entrances />
@@ -119,33 +104,48 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 }
 
-/** The footer groups start folded on a phone. Without scripts they are simply open. */
-function closeOnPhone(group: HTMLDetailsElement | null) {
-  if (group && matchMedia("(max-width: 860px)").matches) group.open = false;
+export function CardIcon() {
+  return (
+    <svg className="card-icon" viewBox="0 0 24 24" aria-hidden>
+      <path d="M12 6.5V21M12 6.5C9.5 4.2 6.5 3.5 3 3.8v14.4c3.500-.3 6.5.4 9 2.8M12 6.5c2.500-2.3 5.5-3 9-2.7v14.400c-3.5-.3-6.5.4-9 2.8" />
+    </svg>
+  );
 }
 
+/** The six groups fold away. They start open on a laptop, where they fold together, and closed on a phone, where they open one by one. */
 function Footer() {
+  const [open, setOpen] = useState<string[] | null>(null);
+  const openPages = useOpenPages();
+  const small = () => matchMedia("(max-width: 860px)").matches;
+  const all = rooms.map((room) => room.name);
+  useEffect(() => setOpen(small() ? [] : rooms.map((room) => room.name)), []);
+
+  const fold = (name: string) => setOpen((before) => {
+    const now = before ?? [];
+    if (!small()) return now.length ? [] : all;
+    return now.includes(name) ? now.filter((item) => item !== name) : [...now, name];
+  });
+
   return (
     <footer className="footer">
       <div className="footer-top">
         <Wordmark className="footer-mark" />
         <address>
-          <p>{site.dates}<br />{site.place}</p>
-          <p>
-            <a href={`mailto:${site.email}`}>{site.email}</a><br />
-            <a href={site.instagram} target="_blank" rel="noreferrer">{site.handle}</a>
-          </p>
+          <p><strong>Dates</strong>{site.dates}</p>
+          <p><strong>Venue</strong><a href={site.maps} target="_blank" rel="noreferrer">{site.place}</a></p>
+          <p><strong>Write to us</strong><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          <p><strong>Instagram</strong><a href={site.instagram} target="_blank" rel="noreferrer">{site.handle}</a></p>
         </address>
       </div>
       <div className="footer-cols">
-        {footerGroups.map((group) => (
-          <details key={group.name} ref={closeOnPhone} open>
-            <summary>{group.name}</summary>
-            {group.links.map((link) => <Link key={link.href} href={link.href}>{link.name}</Link>)}
-          </details>
+        {rooms.map((room) => (
+          <nav key={room.name} aria-label={room.name} className={open === null ? "" : open.includes(room.name) ? "is-open" : "is-shut"}>
+            <h2><button type="button" aria-expanded={open?.includes(room.name) ?? true} onClick={() => fold(room.name)}>{room.name}<svg viewBox="0 0 24 24" aria-hidden><path d="M6 9l6 6 6-6" /></svg></button></h2>
+            <div>{room.pages.filter((page) => !page.minor).map((page) => <Link key={page.href} href={page.href}>{page.name}</Link>)}</div>
+          </nav>
         ))}
       </div>
-      <PagesButton>All pages</PagesButton>
+      <button type="button" className="btn btn-line btn-small footer-all" onClick={openPages}><CardIcon /> All {rooms.reduce((sum, room) => sum + room.pages.length, 0)} pages</button>
     </footer>
   );
 }

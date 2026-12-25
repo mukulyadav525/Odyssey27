@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { workshops } from "@/content/functions";
 import { DemoButton } from "../Form";
 import { Name } from "../Name";
@@ -13,7 +13,7 @@ export function WorkshopStrips() {
   return (
     <div className="wrap strips">
       {workshops.map((item, i) => (
-        <section key={item.name} className={`wstrip ${item.tone} ${i === open ? "open" : ""}`}>
+        <section key={item.name} className={`wstrip ${item.tone} ${i === open ? "open" : ""}`} style={{ "--i": i, "--after": i > open ? 1 : 0 } as CSSProperties}>
           <button type="button" className="wstrip-tab" aria-expanded={i === open} aria-controls={`workshop-${i}`} onClick={() => setOpen(i)}>
             <svg viewBox="0 0 24 24" aria-hidden><circle cx="12" cy="12" r="10" /><path d="M12 7.5v9M7.500 12h9" /></svg>
             <Name text={item.name} />

@@ -20,7 +20,7 @@ export default function Press() {
           <p>Student journalists, bloggers, photographers and newsrooms are welcome. Ask for a press pass and we’ll get back to you before the fest.</p>
           <a className="btn btn-cream" href="#press-pass">Request a press pass</a>
         </div>
-        <div className="lanyard" aria-hidden><i /><div className="cream"><Wordmark /><b>PRESS</b><p>Your name<br />Your publication</p><small>IIIT-Delhi</small></div></div>
+        <div className="lanyard" aria-hidden><i /><div className="cream"><Wordmark /><b>PRESS</b><p>Your name<br />Your publication</p><small>{site.dates}</small></div></div>
       </div>
       <CopyParagraph />
       <section className="wrap section">

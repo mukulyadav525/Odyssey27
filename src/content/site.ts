@@ -3,24 +3,24 @@
 
 export const site = {
   name: "Band Baaja Odyssey",
-  /** Shown wherever the fest dates go. Put the real dates back here once they are announced. */
+  /** Shown wherever a date would stand. Put the dates here once they are announced. */
   dates: "Revealing soon",
   place: "IIIT-Delhi, Okhla Phase III, New Delhi",
   email: "odyssey@iiitd.ac.in",
   instagram: "https://instagram.com/iiitdodyssey",
   handle: "@iiitdodyssey",
-  /** When the countdown ends, such as "2027-03-01T09:00:00+05:30". While it is empty, Home says "Revealing soon" and gives no dates away. */
+  /** Set this to the opening time, such as "2030-01-01T09:00:00+05:30", and the sealed countdown on Home starts running. */
   startsAt: "",
   maps: "https://www.google.com/maps/search/?api=1&query=IIIT-Delhi+Okhla+Phase+III",
 };
 
 export const mainNav = [
-  { word: "schedule", href: "/schedule" },
-  { word: "events", href: "/events" },
-  { word: "sponsors", href: "/sponsors" },
-  { word: "team", href: "/team" },
-  { word: "contact", href: "/contact" },
-  { word: "donate", href: "/shagun" },
+  { name: "Schedule", href: "/schedule" },
+  { name: "Events", href: "/events" },
+  { name: "Sponsors", href: "/sponsors" },
+  { name: "Team", href: "/team" },
+  { name: "Contact", href: "/contact" },
+  { name: "Donate", href: "/shagun" },
 ];
 
 export type Room = {
@@ -32,7 +32,8 @@ export type Room = {
   sideInk: string;
   floor: string;
   picture: string;
-  pages: { name: string; href: string }[];
+  /** `minor` pages are left out of the footer. They stay in the pop-up card. */
+  pages: { name: string; href: string; minor?: true }[];
 };
 
 export const rooms: Room[] = [
@@ -42,12 +43,12 @@ export const rooms: Room[] = [
     wall: "#a6133a", side: "#f0a93b", sideInk: "#5d1004", floor: "#7d1f2a",
     picture: "/img/elephant.webp",
     pages: [
-      { name: "Home", href: "/" },
+      { name: "Home", href: "/", minor: true },
       { name: "About Odyssey", href: "/about" },
       { name: "Past Editions", href: "/past-editions" },
-      { name: "Aftermovies", href: "/aftermovies" },
+      { name: "Aftermovies", href: "/aftermovies", minor: true },
       { name: "Gallery", href: "/gallery" },
-      { name: "Announcements", href: "/announcements" },
+      { name: "Announcements", href: "/announcements", minor: true },
     ],
   },
   {
@@ -59,9 +60,9 @@ export const rooms: Room[] = [
       { name: "Schedule", href: "/schedule" },
       { name: "Events", href: "/events" },
       { name: "Competitions", href: "/competitions" },
-      { name: "Workshops", href: "/workshops" },
+      { name: "Workshops", href: "/workshops", minor: true },
       { name: "Artist Lineup", href: "/artists" },
-      { name: "Special Guests", href: "/guests" },
+      { name: "Special Guests", href: "/guests", minor: true },
     ],
   },
   {
@@ -71,8 +72,8 @@ export const rooms: Room[] = [
     picture: "/img/baraat.webp",
     pages: [
       { name: "Passes", href: "/passes" },
-      { name: "My Passes", href: "/my-passes" },
-      { name: "My Registrations", href: "/my-registrations" },
+      { name: "My Passes", href: "/my-passes", minor: true },
+      { name: "My Registrations", href: "/my-registrations", minor: true },
       { name: "Accommodation", href: "/accommodation" },
       { name: "Travel Guide", href: "/travel" },
       { name: "Campus Map", href: "/map" },
@@ -80,29 +81,29 @@ export const rooms: Room[] = [
   },
   {
     name: "Play along",
-    line: "Find the shoes or leave a wish.",
+    line: "Games, photos and bragging rights.",
     wall: "#f0a93b", side: "#2a1650", sideInk: "#fbe8cf", floor: "#5d1004",
     picture: "/img/juti.svg",
     pages: [
       { name: "Treasure Hunt", href: "/treasure-hunt" },
       { name: "Digital Photo Booth", href: "/photo-booth" },
-      { name: "Guestbook", href: "/guestbook" },
-      { name: "Leaderboard", href: "/leaderboard" },
+      { name: "Guestbook", href: "/guestbook", minor: true },
+      { name: "Leaderboard", href: "/leaderboard", minor: true },
       { name: "Merchandise", href: "/merch" },
-      { name: "Live Updates", href: "/live" },
+      { name: "Live Updates", href: "/live", minor: true },
     ],
   },
   {
     name: "The family",
-    line: "Meet the organisers and sponsors.",
+    line: "The people paying for and planning it.",
     wall: "#a6133a", side: "#fbe8cf", sideInk: "#5d1004", floor: "#fbe8cf",
-    picture: "/img/odyssey-logo.webp",
+    picture: "/img/emblem.webp",
     pages: [
       { name: "Organising Team", href: "/team" },
       { name: "Campus Ambassador", href: "/campus-ambassador" },
       { name: "Sponsors", href: "/sponsors" },
-      { name: "Sponsor Odyssey", href: "/sponsor-us" },
-      { name: "Media & Press", href: "/press" },
+      { name: "Sponsor Odyssey", href: "/sponsor-us", minor: true },
+      { name: "Media & Press", href: "/press", minor: true },
       { name: "Shagun", href: "/shagun" },
     ],
   },
@@ -110,25 +111,17 @@ export const rooms: Room[] = [
     name: "Help",
     line: "Rules, answers and numbers to call.",
     wall: "#2a1650", side: "#f0a93b", sideInk: "#5d1004", floor: "#5d1004",
-    picture: "/img/umbrella.webp",
+    picture: "/img/elephant.webp",
     pages: [
       { name: "Contact Us", href: "/contact" },
       { name: "FAQs", href: "/faqs" },
-      { name: "Feedback", href: "/feedback" },
-      { name: "Lost & Found", href: "/lost-and-found" },
+      { name: "Feedback", href: "/feedback", minor: true },
+      { name: "Lost & Found", href: "/lost-and-found", minor: true },
       { name: "Emergency Contacts", href: "/emergency" },
-      { name: "Code of Conduct", href: "/code-of-conduct" },
+      { name: "Code of Conduct", href: "/code-of-conduct", minor: true },
       { name: "Terms & Conditions", href: "/terms" },
       { name: "Privacy Policy", href: "/privacy" },
       { name: "Refund Policy", href: "/refunds" },
     ],
   },
-];
-
-/** The short list in the footer. Everything else is in the pop-up card. */
-export const footerGroups = [
-  { name: "The wedding", links: [{ name: "Schedule", href: "/schedule" }, { name: "Events", href: "/events" }, { name: "Passes", href: "/passes" }] },
-  { name: "Getting here", links: [{ name: "Travel guide", href: "/travel" }, { name: "Campus map", href: "/map" }, { name: "Accommodation", href: "/accommodation" }] },
-  { name: "The family", links: [{ name: "Team", href: "/team" }, { name: "Sponsors", href: "/sponsors" }, { name: "Contact us", href: "/contact" }] },
-  { name: "Help", links: [{ name: "FAQs", href: "/faqs" }, { name: "Emergency contacts", href: "/emergency" }, { name: "Privacy policy", href: "/privacy" }] },
 ];

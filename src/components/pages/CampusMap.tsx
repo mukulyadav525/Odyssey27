@@ -10,13 +10,12 @@ import type { CampusScene } from "./campus-scene";
 
 const SHOWN = 6;
 
-/** What happens at a stop, first thing first, with the day on each label. */
+/** What happens at a stop, over both days, first thing first. */
 function programme(stop: MapStop) {
-  const sessions = days.flatMap(({ day, name }) => running(day).filter(({ session }) => stop.venues.includes(session.venue)).map((item) => ({ ...item, name })));
-  return [
-    ...sessions.map(({ event, session, name }) => ({ label: `${name}, ${session.from}`, title: event.name, note: session.venue })),
-    ...(stop.always ?? []),
-  ];
+  return days.flatMap(({ day, name }) => [
+    ...running(day).filter(({ session }) => stop.venues.includes(session.venue)).map(({ event, session }) => ({ label: `${name}, ${session.from}`, title: event.name, note: session.venue })),
+    ...(stop.always ?? []).filter((item) => (item.day ?? 1) === day).map((item) => ({ ...item, label: item.day ? `${name}, ${item.label.toLowerCase()}` : "Both days" })),
+  ]);
 }
 
 /** The 3D campus. The model draws the ground; the name tags are real buttons placed over it. */
@@ -72,8 +71,8 @@ export function CampusMap() {
         {failed && <p className="card night">Your browser could not draw the 3D map. Pick a stop above to see what is on.</p>}
       </div>
       <section className="card cream campus-panel" aria-live="polite">
-        <div key={stop.id} className="campus-info"><h2><Name text={stop.name} /></h2><p>{stop.text}</p></div>
-        <ul key={stop.id}>{now.slice(0, SHOWN).map((item) => <li key={item.label + item.title}><span className="label accent">{item.label}</span><strong>{item.title}</strong><span>{item.note}</span></li>)}
+        <div key={`${stop.id}-about`} className="campus-info"><h2><Name text={stop.name} /></h2><p>{stop.text}</p></div>
+        <ul key={`${stop.id}-list`}>{now.slice(0, SHOWN).map((item) => <li key={item.label + item.title}><span className="label accent">{item.label}</span><strong>{item.title}</strong><span>{item.note}</span></li>)}
           {now.length > SHOWN && <li><Link href="/schedule">{now.length - SHOWN} more on the schedule</Link></li>}
           {now.length === 0 && <li>Nothing planned here yet.</li>}
         </ul>

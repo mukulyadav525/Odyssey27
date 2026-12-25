@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { events, flagship, rupees } from "@/content/events";
-import { categories } from "@/content/functions";
+import { categories, categoryOf } from "@/content/functions";
 import { Filters } from "../Filters";
 import { Arch } from "../Page";
 import { Name } from "../Name";
@@ -23,7 +23,7 @@ export function CompetitionList() {
       <div className="comps" key={kind}>
         {fits(flagship) && (
           <article className="card cream comp-flag">
-            <Arch src="/img/dance.webp" tone="dance" />
+            <Arch src="/img/dance.webp" tone="rani" />
             <div className="stack">
               <span className="tag">Flagship</span>
               <h2><Name text={flagship.name} /></h2>
@@ -38,7 +38,7 @@ export function CompetitionList() {
           </article>
         )}
         {rows.map((item) => (
-          <Link key={item.slug} href={`/events/${item.slug}`} className="comp">
+          <Link key={item.slug} href={`/events/${item.slug}`} className={`comp tone-${categoryOf(item).tone}`}>
             <Name text={item.name} />
             <span><strong>{item.kind}{item.prize ? `, ${rupees(item.prize)} prize pool` : ""}</strong>{item.line}</span>
             <span className="btn btn-line btn-small">Details</span>

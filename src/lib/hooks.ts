@@ -46,13 +46,10 @@ export function useScrollProgress<T extends HTMLElement>(onProgress: (progress: 
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(read);
     };
-    const observer = new ResizeObserver(queue);
-    observer.observe(element);
     read();
     addEventListener("scroll", queue, { passive: true });
     addEventListener("resize", queue);
     return () => {
-      observer.disconnect();
       cancelAnimationFrame(frame);
       removeEventListener("scroll", queue);
       removeEventListener("resize", queue);

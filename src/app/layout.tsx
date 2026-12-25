@@ -7,24 +7,17 @@ import "./pages.css";
 import "./motion.css";
 
 export const metadata: Metadata = {
-  title: { default: "Band Baaja Odyssey | IIIT-Delhi", template: "%s | Odyssey’27" },
+  title: { default: "Band Baaja Odyssey | IIIT-Delhi’s cultural fest", template: "%s | Odyssey’27" },
   description: "IIIT-Delhi’s annual cultural festival returns as the biggest wedding of the season. Two days, over 50 events. Dates revealing soon.",
-  icons: { icon: "/img/odyssey-logo.webp" },
+  icons: { icon: "/img/emblem.webp" },
 };
 
 export const viewport: Viewport = { themeColor: "#2a1650" };
 
-/** Covers the page until its pictures are in, and never for longer than four seconds. */
-const WAIT = `(function(c){c.add("waiting");function go(){c.remove("waiting")}addEventListener("load",go);setTimeout(go,4000)})(document.documentElement.classList)`;
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN" suppressHydrationWarning>
-      <body>
-        <script dangerouslySetInnerHTML={{ __html: WAIT }} />
-        <div className="loader" aria-hidden="true"><img src="/img/odyssey-logo.webp" alt="" /><p>The baraat is on its way</p></div>
-        <Shell>{children}</Shell>
-      </body>
+    <html lang="en-IN">
+      <body><Shell>{children}</Shell></body>
     </html>
   );
 }

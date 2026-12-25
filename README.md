@@ -53,12 +53,6 @@ Pictures are in `public/img`. Keep the file name to replace one everywhere. Team
 
 Titles are drawn from outlines of the team's lettering (`src/lib/glyphs.ts`), so no font file is needed. The letters j, x and z and the numbers were never drawn. A title that uses one is set in DM Sans.
 
-## Put it on the college server
-
-Every push to `main` is checked, built into plain files and saved on the `college-server` branch by `.github/workflows/college-server.yml`. On the server, `deploy/update.sh` fetches that branch into the folder the web server shows. Run it from cron so nobody copies files by hand. If a build fails, the server keeps the last working site. To undo a change, revert it on `main`.
-
-The git data is kept outside the folder the web server shows, so visitors can't download it. None of this needs sudo. `STATIC_EXPORT=1 npm run build` makes the same files in `out/` on your computer. The server copy leaves out `public/possibleUsableAssets`, so move a picture to `public/img` before using it on a page.
-
 ## Not connected yet
 
 - Every form checks its fields, then says that nothing was sent. The place to connect a service is `submit` in `src/components/Form.tsx`.

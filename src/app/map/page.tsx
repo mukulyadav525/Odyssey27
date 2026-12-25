@@ -9,7 +9,7 @@ export default function MapPage() {
     <Page tint="indigo">
       <PageHead title="campus map" sub="Every venue, every stall, one walk. Tap a stop to see what’s on." />
       <CampusMap />
-      <div className="wrap"><Draft>The order of the buildings follows the team’s campus map. Sizes and distances are a sketch.</Draft></div>
+      <div className="wrap"><Draft>A sketch, not to scale. The buildings follow the campus map. The spots for Sangeet Stage and Halwai Gali are still to be checked.</Draft></div>
     </Page>
   );
 }

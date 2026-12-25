@@ -27,7 +27,7 @@ export default function MyPasses() {
       <div className="mypass">
         <div className="mypass-main cream">
           <Wordmark />
-          <h2><Name text="shaadi" /></h2>
+          <h2><Name text="Shaadi" /></h2>
           <dl>{details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
         </div>
         <div className="mypass-code cream"><SampleCode /><p><strong>Sample code</strong><br />One entry per code</p></div>

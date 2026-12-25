@@ -1,3 +1,21 @@
+# Working on Band Baaja Odyssey
+
+For anyone changing this site, person or AI assistant. Read these first and keep to them:
+
+- [docs/DESIGN.md](docs/DESIGN.md): theme, colours, type, layout, pieces to reuse, wording, Figma links
+- [docs/MOTION.md](docs/MOTION.md): animation rules and where each movement lives
+- [docs/DECISIONS.md](docs/DECISIONS.md): what was decided, what was tried and dropped, what must stay private
+
+The short version:
+
+- Use the colour variables, the three page tints and the existing components. Don't add a new style, font, icon pack or UI kit.
+- Use the team's artwork in `public/img`. Wording lives in `src/content`.
+- Animate only transform, opacity and clip-path, with ease-out entrances. Support reduced motion.
+- Don't invent facts. Mark anything unconfirmed with `<Draft>`.
+- The repository is public. Keep budgets, prize splits, personal numbers and internal notes out of it.
+- `main` must always build: run `npm run typecheck` and `npm run build` before pushing.
+- When a design decision changes, update the docs in the same commit.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

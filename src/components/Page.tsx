@@ -4,15 +4,15 @@ import { Word } from "./Word";
 type Tint = "red" | "plum" | "indigo";
 
 /** The painted sky, mandalas and rooftops that every page except Home sits on. */
-export function Page({ tint, rosette = tint, children, className = "" }: { tint: Tint; rosette?: Tint; children: ReactNode; className?: string }) {
+export function Page({ tint, children, className = "" }: { tint: Tint; children: ReactNode; className?: string }) {
   const sky = { red: "sky", plum: "sky-plum", indigo: "sky-indigo" }[tint];
   return (
     <main className={`page tint-${tint} ${className}`}>
       <div className="page-bg" aria-hidden>
         <img className="page-sky" src={`/img/${sky}.webp`} alt="" />
         <div className="page-lines" />
-        <img className="rosette rosette-l" src={`/img/rosette-${rosette}.webp`} alt="" />
-        <img className="rosette rosette-r" src={`/img/rosette-${rosette}.webp`} alt="" />
+        <img className="rosette rosette-l" src={`/img/rosette-${tint}.webp`} alt="" />
+        <img className="rosette rosette-r" src={`/img/rosette-${tint}.webp`} alt="" />
       </div>
       {children}
       <Rooftops />
@@ -60,12 +60,15 @@ export function Draft({ children }: { children: ReactNode }) {
   return <p className="draft">{children}</p>;
 }
 
-/** A picture inside a jharokha gate. `tone` picks the gate: "purple" or the slug of an event category. */
-export function Arch({ src, alt = "", className = "", tone = "purple" }: { src: string; alt?: string; className?: string; tone?: string }) {
+/** The orange line of a gate. Its cut-outs are the `gate-1` to `gate-3` classes. */
+export const gateLine = (gate: 1 | 2 | 3) => `/img/arch-line${gate === 1 ? "" : `-${gate}`}.webp`;
+
+/** An event picture inside the jharokha gate. `tone` colours the gate; without it the gate is the design's violet. */
+export function Arch({ src, alt = "", className = "", tone = "", gate = 1 }: { src: string; alt?: string; className?: string; tone?: string; gate?: 1 | 2 | 3 }) {
   return (
-    <div className={`arch ${className}`}>
+    <div className={`arch gate-${gate} ${tone && `tone-${tone}`} ${className}`}>
       <img className="arch-pic" src={src} alt={alt} loading="lazy" />
-      <img className="arch-frame" src={`/img/gate-${tone}.webp`} alt="" loading="lazy" />
+      <img className="arch-frame" src={gateLine(gate)} alt="" loading="lazy" />
     </div>
   );
 }

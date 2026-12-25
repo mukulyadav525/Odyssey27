@@ -1,56 +1,61 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type CSSProperties } from "react";
+import { useRef, useState } from "react";
 import { days, partOfDay, running } from "@/content/events";
 import { categoryOf } from "@/content/functions";
-import { Filters } from "../Filters";
+import { prefersStill } from "@/lib/hooks";
 import { Name } from "../Name";
 
 export function DaySchedule() {
-  const [name, setName] = useState<string>(days[0].name);
-  const current = days.find((item) => item.name === name) ?? days[0];
-  const sessions = running(current.day);
-  const parts = (["Morning", "Afternoon", "Evening"] as const)
-    .map((part) => ({ part, sessions: sessions.filter(({ session }) => partOfDay(session.from) === part) }))
-    .filter((item) => item.sessions.length > 0);
-  const choose = (next: string) => {
-    setName(next);
-    // Changing the day half-way down starts the new day from its top.
-    const list = document.querySelector(".day-list");
-    if (list && list.getBoundingClientRect().top < 0) list.scrollIntoView();
+  const [day, setDay] = useState<1 | 2>(1);
+  const top = useRef<HTMLDivElement>(null);
+  const [part, setPart] = useState("All day");
+  const sessions = running(day);
+  const parts = ["All day", ...new Set(sessions.map(({ session }) => partOfDay(session.from)))];
+  const slots = sessions.filter(({ session }) => part === "All day" || partOfDay(session.from) === part);
+
+  const choose = (next: 1 | 2, time = "All day") => {
+    setDay(next);
+    setPart(time);
+    const box = top.current?.getBoundingClientRect();
+    // A new choice made halfway down starts from its first event.
+    if (box && box.top < 0) scrollTo({ top: scrollY + box.top, behavior: prefersStill() ? "instant" : "smooth" });
   };
+
   return (
-    <div className="wrap day-list">
+    <div className="wrap" ref={top}>
       <div className="day-bar">
-        <h2>{current.name}<span>{sessions.length} sessions</span></h2>
-        <Filters label="Day" options={days.map((item) => item.name)} value={name} onChange={choose} />
+        <h2 aria-live="polite">Day {day}</h2>
+        <div className="pills day-parts" role="group" aria-label="Time of day">
+          {parts.map((item) => <button key={item} type="button" className="pill" aria-pressed={item === part} onClick={() => choose(day, item)}>{item}</button>)}
+        </div>
+        <div className="pills" role="group" aria-label="Day">
+          {days.map((item) => <button key={item.day} type="button" className="pill" aria-pressed={item.day === day} onClick={() => choose(item.day)}>{item.name}</button>)}
+        </div>
       </div>
-      <div key={name}>
-        {parts.map(({ part, sessions: inPart }) => (
-          <section key={part} className="day-part" aria-label={`${current.name}, ${part.toLowerCase()}`}>
-            <h3>{part}</h3>
-            <ol className="slots">
-              {inPart.map(({ event, session }) => {
-                const category = categoryOf(event);
-                return (
-                  <li key={event.slug + session.from}>
-                    <Link href={`/events/${event.slug}`} className="slot" style={{ "--tone": category.tone } as CSSProperties}>
-                      <span className="slot-time"><strong>{session.from}</strong><span>to {session.to}</span></span>
-                      <span className="slot-main">
-                        <span className="slot-title"><Name text={event.name} /></span>
-                        <span>{event.line}</span>
-                        <span className="slot-tags"><span className="slot-kind">{category.name}</span><span>{session.venue}</span></span>
-                      </span>
-                      <span className="slot-pic"><img src={category.picture} alt="" loading="lazy" /></span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
-        ))}
-      </div>
+      <ol className="slots" key={day + part}>
+        {slots.map(({ event, session }) => {
+          const category = categoryOf(event);
+          return (
+            <li key={event.slug + session.from}>
+              <Link href={`/events/${event.slug}`} className={`slot tone-${category.tone}`}>
+                <span className="slot-pic"><img src={category.picture} alt="" loading="lazy" /></span>
+                <span className="slot-main">
+                  <span className="label"><span className="tag tone-tag">{event.kind}</span> {session.venue}</span>
+                  <span className="slot-title"><Name text={event.name} /></span>
+                  <span>{event.line}</span>
+                </span>
+                <span className="slot-time">
+                  <small>Day {day}, {partOfDay(session.from).toLowerCase()}</small>
+                  <strong>{session.from}</strong>
+                  <span>to {session.to}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }

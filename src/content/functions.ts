@@ -2,25 +2,26 @@
 
 import { events, type FestEvent, type Kind } from "./events";
 
-/** `tone` colours the category wherever it shows up. Its window frame is /img/gate-<slug>.webp. */
-export type EventCategory = { slug: string; tone: string; word: string; name: string; picture: string; line: string; kind: Kind };
+export type EventCategory = { slug: string; word: string; name: string; picture: string; line: string; kind: Kind; tone: string; tint: "red" | "plum" | "indigo"; gate: 1 | 2 | 3 };
 
+/** `tone` colours the category's gate, tags and rows. `tint` is the sky its pages sit under. `gate` is one of three arch shapes. */
 export const categories: EventCategory[] = [
-  { tone: "#a6133a", slug: "dance", word: "dance", name: "Dance and drama", picture: "/img/dance.webp", line: "Crews, solos and stage plays.", kind: "Dance and drama" },
-  { tone: "#3d4197", slug: "music", word: "music", name: "Music and lifestyle", picture: "/img/music.webp", line: "Dhol, bands and open mics.", kind: "Music" },
-  { tone: "#1f6a75", slug: "art", word: "art", name: "Art and photography", picture: "/img/art.webp", line: "Rangoli, walls and painted faces.", kind: "Art" },
-  { tone: "#7a3b7c", slug: "games", word: "games", name: "Games and esports", picture: "/img/games.webp", line: "Screens up, headsets on.", kind: "Games" },
-  { tone: "#7b2230", slug: "literature", word: "literature", name: "Literature and quizzing", picture: "/img/literature.webp", line: "Argue, recite and answer first.", kind: "Literature" },
-  { tone: "#a8640f", slug: "food", word: "food", name: "Food, fun and more", picture: "/img/food.webp", line: "Come hungry. Leave slowly.", kind: "Food" },
-  { tone: "#3f6d4c", slug: "finance", word: "finance", name: "Finance and entrepreneurship", picture: "/img/finance.webp", line: "Pitch it, price it, sell it.", kind: "Finance" },
+  { slug: "dance", word: "dance", name: "Dance and drama", picture: "/img/dance.webp", line: "Crews, solos and stage plays.", kind: "Dance and drama", tone: "rani", tint: "red", gate: 1 },
+  { slug: "music", word: "music", name: "Music and lifestyle", picture: "/img/music.webp", line: "Dhol, bands and open mics.", kind: "Music", tone: "violet", tint: "plum", gate: 2 },
+  { slug: "art", word: "art", name: "Art and photography", picture: "/img/art.webp", line: "Rangoli, walls and painted faces.", kind: "Art", tone: "saffron", tint: "red", gate: 3 },
+  { slug: "games", word: "games", name: "Games and esports", picture: "/img/games.webp", line: "Screens up, headsets on.", kind: "Games", tone: "indigo", tint: "plum", gate: 1 },
+  { slug: "literature", word: "literature", name: "Literature and quizzing", picture: "/img/literature.webp", line: "Argue, recite and answer first.", kind: "Literature", tone: "peacock", tint: "plum", gate: 2 },
+  { slug: "food", word: "food", name: "Food, fun and more", picture: "/img/food.webp", line: "Come hungry. Leave slowly.", kind: "Food", tone: "clay", tint: "red", gate: 3 },
+  { slug: "finance", word: "finance", name: "Finance and entrepreneurship", picture: "/img/finance.webp", line: "Pitch it, price it, sell it.", kind: "Finance", tone: "maroon", tint: "plum", gate: 1 },
 ];
 
-/** "6 events", counted from events.ts so it stays right as the plan changes. */
-export const eventCount = (category: EventCategory) => {
+export const categoryOf = (event: FestEvent) => categories.find((item) => item.kind === event.kind) as EventCategory;
+
+/** "8 events", for the label on each window. */
+export const countOf = (category: EventCategory) => {
   const count = events.filter((item) => item.kind === category.kind).length;
   return `${count} ${count === 1 ? "event" : "events"}`;
 };
-export const categoryOf = (event: FestEvent) => categories.find((item) => item.kind === event.kind) as EventCategory;
 
 export const workshops = [
   { name: "mehendi", tone: "gold", text: "Cones, patterns and a steady hand. Leave with one palm done and enough practice to do your friend’s.", when: "Day 1, time soon", bring: "Nothing. Cones are on us." },

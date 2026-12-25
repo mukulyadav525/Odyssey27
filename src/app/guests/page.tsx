@@ -12,7 +12,7 @@ export default function Guests() {
       <PageHead title="special guests" flank="baraat" sub="The table is set. The names go down as each guest says yes." />
       <div className="table">
         <img src="/img/rosette-red.webp" alt="" />
-        <div className="table-card cream"><Word text="be our guest" still /><p>Dates: {site.dates.toLowerCase()}</p></div>
+        <div className="table-card cream"><Word text="be our guest" still /><p>{site.dates}</p></div>
         <ul>
           {guests.map((guest, i) => {
             const angle = (i / guests.length) * Math.PI * 2 - Math.PI / 2;
