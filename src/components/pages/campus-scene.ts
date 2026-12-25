@@ -359,7 +359,7 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
   const fit = (way: Vector3) => {
     const eye = camera.clone(), target = new Vector3(-3, 0, 2), direction = way.clone().normalize(), side = new Vector3(), up = new Vector3();
     // The buttons stand in the right-hand margin, so a wide screen keeps that side clear.
-    const free = camera.aspect > 1.2 ? 1 - 300 / canvas.clientWidth : 0.94;
+    const free = camera.aspect > 1.2 ? 1 - 380 / canvas.clientWidth : 0.94;
     let length = 100;
     for (let i = 0; i < 12; i++) {
       eye.position.copy(target).addScaledVector(direction, length);
