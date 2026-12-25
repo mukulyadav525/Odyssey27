@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { about, days, events, rupees, type FestEvent } from "@/content/events";
+import { about, days, rupees, type FestEvent } from "@/content/events";
 import { categories, categoryOf, countOf, type EventCategory } from "@/content/functions";
 import { DemoForm, type Field } from "../Form";
 import { Arch, Page } from "../Page";
 import { Name } from "../Name";
 import { Word } from "../Word";
+import { FestivalNotices } from "./FestivalUpdates";
 
 const groupFields: Field[] = [
   { name: "group", label: "Group name", placeholder: "What do we announce you as?" },
@@ -15,14 +16,14 @@ const groupFields: Field[] = [
   { name: "people", label: "Number of people", type: "number", placeholder: "How many of you?" },
 ];
 
-export function EventPage({ slug }: { slug: string }) {
+export function EventPage({ slug, events }: { slug: string; events: FestEvent[] }) {
   const category = categories.find((item) => item.slug === slug);
-  if (category) return <CategoryPage category={category} />;
+  if (category) return <CategoryPage category={category} events={events} />;
   const event = events.find((item) => item.slug === slug);
   return event ? <SingleEvent event={event} /> : null;
 }
 
-function CategoryPage({ category }: { category: EventCategory }) {
+function CategoryPage({ category, events }: { category: EventCategory; events: FestEvent[] }) {
   const inside = events.filter((item) => item.kind === category.kind);
   return (
     <Page tint="indigo" className={`tone-${category.tone}`}>
@@ -32,7 +33,7 @@ function CategoryPage({ category }: { category: EventCategory }) {
           <p className="crumbs"><Link href="/events">Events</Link> / {category.name}</p>
           <h1 className="page-title"><Word text={category.word} /></h1>
           <p className="page-sub">{category.line}</p>
-          <span className="tag tone-tag">{countOf(category)}</span>
+          <span className="tag tone-tag">{countOf(category, events)}</span>
           <div className="event-list">
             {inside.map((event) => (
               <Link key={event.slug} href={`/events/${event.slug}`}><Name text={event.name} /><span>{event.line}</span></Link>
@@ -52,7 +53,7 @@ function CategoryPage({ category }: { category: EventCategory }) {
 function SingleEvent({ event }: { event: FestEvent }) {
   const home = categoryOf(event);
   const facts = [
-    ...event.sessions.map((session) => [days[session.day - 1].name, `${session.from} to ${session.to}, ${session.venue}`]),
+    ...event.sessions.map((session) => [days[session.day - 1].name, `${session.from} to ${session.to}, ${session.venue}${session.isCancelled ? " (cancelled)" : ""}`]),
     ["Group size", event.group ?? "To be announced"],
     ["Prize pool", event.prize ? rupees(event.prize) : "No prize pool"],
     ["Run by", event.club],
@@ -67,7 +68,7 @@ function SingleEvent({ event }: { event: FestEvent }) {
           <p className="page-sub">{event.line}</p>
           <p>{about(event)}</p>
           <dl className="facts">
-            {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            {facts.map(([label, value], index) => <div key={`${label}-${index}`}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
           <div className="btns">
             <a className="btn btn-cream" href="#register">Register</a>
@@ -75,6 +76,7 @@ function SingleEvent({ event }: { event: FestEvent }) {
           </div>
         </div>
       </div>
+      <FestivalNotices eventId={event.id} urgentOnly />
       <section id="register" className="wrap ticket cream top-gap">
         <div className="ticket-side stack">
           <h2 className="heading"><Word text="register" still /></h2>

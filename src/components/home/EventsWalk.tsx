@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { events } from "@/content/events";
-import { categories, countOf } from "@/content/functions";
+import { categories } from "@/content/functions";
 import { useScrollProgress } from "@/lib/hooks";
 import { Heading } from "../Heading";
 import { gateLine } from "../Page";
@@ -27,7 +26,7 @@ export function EventsWalk() {
         <div ref={track} className="walk-track">
           <div className="walk-intro">
             <Heading text="events" />
-            <p>Seven windows. {events.length} reasons to skip class.</p>
+            <p>Explore all seven event categories.</p>
             <Link className="btn btn-cream" href="/events">See all events</Link>
           </div>
           {categories.map((category) => (
@@ -37,7 +36,6 @@ export function EventsWalk() {
               <div className="window-text">
                 <h3><Word text={category.word} still /></h3>
                 <p>{category.line}</p>
-                <span className="tag">{countOf(category)}</span>
               </div>
             </Link>
           ))}

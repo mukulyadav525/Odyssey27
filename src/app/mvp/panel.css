@@ -1,0 +1,395 @@
+.odd {
+  --odd-background: #101114;
+  --odd-panel: #18191e;
+  --odd-input: #111217;
+  --odd-hover: #24262c;
+  --odd-border: #40424b;
+  --odd-text: #f3f4f6;
+  --odd-muted: #afb1bd;
+  --odd-focus: #ffadb9;
+  --odd-danger: #ffafad;
+  --odd-accent: #b75465;
+  --odd-active: #312327;
+  --odd-active-text: #ffdce2;
+  --odd-primary: #f1f2f5;
+  --odd-primary-hover: #d9dde7;
+  --odd-primary-text: #16171c;
+  --odd-radius: 8px;
+  --odd-padding: clamp(16px, 3vw, 32px);
+  min-height: 100svh;
+  padding: 24px max(var(--odd-padding), calc((100% - 1120px) / 2)) 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 16px;
+  background: var(--odd-background);
+  color: var(--odd-text);
+  color-scheme: dark;
+  font: 400 14px/1.5 system-ui, sans-serif;
+}
+
+.odd[data-theme="light"] {
+  --odd-background: #fff;
+  --odd-panel: #f8f8fa;
+  --odd-input: #fff;
+  --odd-hover: #eeeef1;
+  --odd-border: #d4d4da;
+  --odd-text: #201e21;
+  --odd-muted: #62616a;
+  --odd-focus: var(--rani);
+  --odd-danger: #981333;
+  --odd-accent: #ad5262;
+  --odd-active: #f4e8eb;
+  --odd-active-text: #702338;
+  --odd-primary: #762239;
+  --odd-primary-hover: #5d182b;
+  --odd-primary-text: #fff;
+  color-scheme: light;
+}
+
+html:has(.odd) {
+  background: #101114;
+  scrollbar-color: #565966 #101114;
+}
+
+html:has(.odd[data-theme="light"]) {
+  background: #fff;
+  scrollbar-color: #90919a #fff;
+}
+
+.odd-lock {
+  align-content: center;
+  justify-items: center;
+}
+
+.odd-lock .odd-editor {
+  width: min(100%, 360px);
+}
+
+.odd-header,
+.odd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.odd-header {
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--odd-accent);
+}
+
+.odd h1 {
+  font-size: 24px;
+}
+
+.odd h2 {
+  font-size: 18px;
+  text-wrap: wrap;
+}
+
+.odd h3 {
+  font-size: 15px;
+}
+
+.odd h2[tabindex="-1"]:focus,
+.odd-list li[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.odd-list li:target {
+  box-shadow: inset 0 0 0 1px var(--odd-focus);
+}
+
+.odd-editor,
+.odd-fields,
+.odd-editor label,
+.odd-fields label,
+.odd-list li > div:first-child,
+.odd-preview,
+.odd-upload {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.odd-editor,
+.odd-filters,
+.odd-status,
+.odd-preview {
+  background: var(--odd-panel);
+  border: 1px solid var(--odd-border);
+  border-radius: var(--odd-radius);
+}
+
+.odd-editor {
+  gap: 16px;
+  padding: clamp(14px, 3vw, 24px);
+}
+
+.odd-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 216px), 1fr));
+  align-items: end;
+  gap: 14px;
+}
+
+.odd-editor .odd-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.odd-editor fieldset.odd-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+}
+
+.odd-filters {
+  padding: 14px;
+  grid-template-columns: minmax(200px, 2fr) repeat(2, minmax(130px, 1fr)) max-content;
+}
+
+.odd label {
+  font-weight: 550;
+}
+
+.odd input,
+.odd select,
+.odd textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--odd-border);
+  background: var(--odd-input);
+  color: var(--odd-text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.odd input::-webkit-datetime-edit {
+  min-width: 0;
+  padding: 0;
+}
+
+.odd textarea {
+  resize: vertical;
+}
+
+.odd :focus-visible {
+  outline: 2px solid var(--odd-focus);
+  outline-offset: 2px;
+}
+
+.odd .odd-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+}
+
+.odd .odd-check input {
+  width: 16px;
+  min-height: 16px;
+  margin: 0;
+  accent-color: var(--odd-focus);
+}
+
+.odd fieldset {
+  min-width: 0;
+  border: 1px solid var(--odd-border);
+  border-radius: var(--odd-radius);
+  padding: 12px;
+}
+
+.odd fieldset legend {
+  padding: 0 4px;
+  color: var(--odd-muted);
+}
+
+.odd button,
+.odd .odd-file-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--odd-border);
+  border-radius: 6px;
+  background: var(--odd-panel);
+  color: var(--odd-text);
+  font-weight: 550;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.odd button:hover,
+.odd .odd-file-button:hover {
+  background: var(--odd-hover);
+}
+
+.odd button.odd-primary {
+  background: var(--odd-primary);
+  border-color: transparent;
+  color: var(--odd-primary-text);
+}
+
+.odd button.odd-primary:hover {
+  background: var(--odd-primary-hover);
+}
+
+.odd-lock button.odd-primary {
+  width: 100%;
+}
+
+.odd button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.odd-nav {
+  width: fit-content;
+  max-width: 100%;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--odd-radius);
+  background: var(--odd-panel);
+  border: 1px solid var(--odd-border);
+}
+
+.odd-nav button {
+  min-height: 32px;
+  border-color: transparent;
+  color: var(--odd-muted);
+}
+
+.odd-nav button[aria-pressed="true"] {
+  background: var(--odd-active);
+  color: var(--odd-active-text);
+}
+
+.odd-list {
+  border: 1px solid var(--odd-border);
+  border-radius: var(--odd-radius);
+  background: var(--odd-panel);
+}
+
+.odd-list:empty {
+  display: none;
+}
+
+.odd-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+
+.odd-list li + li {
+  border-top: 1px solid var(--odd-border);
+}
+
+.odd-list li > div:first-child {
+  flex: 1 1 220px;
+  gap: 2px;
+}
+
+.odd-list li span,
+.odd-caption {
+  color: var(--odd-muted);
+}
+
+.odd .odd-warning,
+.odd [role="alert"] {
+  color: var(--odd-danger);
+}
+
+.odd-status {
+  position: sticky;
+  top: 8px;
+  z-index: 2;
+  padding: 8px 12px;
+}
+
+.odd-artist-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.odd-artist-details {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+}
+
+.odd-upload {
+  padding: 12px;
+  border: 1px dashed var(--odd-border);
+  border-radius: var(--odd-radius);
+  overflow-wrap: anywhere;
+}
+
+.odd-file-button {
+  position: relative;
+  cursor: pointer;
+}
+
+.odd-file-button input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.odd-file-button:focus-within {
+  outline: 2px solid var(--odd-focus);
+  outline-offset: 2px;
+}
+
+.odd-preview {
+  padding: 12px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.odd-artist-preview {
+  background: var(--odd-input);
+}
+
+.odd-preview img {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+@media (max-width: 760px) {
+  .odd-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .odd-artist-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .odd-artist-preview {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 475px) {
+  .odd-editor .odd-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .odd-filters > label:first-child {
+    grid-column: 1 / -1;
+  }
+}

@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { days, running } from "@/content/events";
+import { days } from "@/content/events";
+import type { MapSession } from "@/lib/fest/model";
+import { clockTime } from "@/lib/fest/presentation";
+import { usePublicFeed } from "@/lib/fest/public-client";
 import { places } from "@/content/campus-plan";
 import { stops, type MapStop } from "@/content/getting-here";
 import { prefersStill } from "@/lib/hooks";
@@ -12,9 +15,9 @@ import type { CampusScene } from "./campus-scene";
 const SHOWN = 6;
 
 /** What happens at a stop, over both days, first thing first. */
-function programme(stop: MapStop) {
+function programme(stop: MapStop, sessions: MapSession[]) {
   return days.flatMap(({ day, name }) => [
-    ...running(day).filter(({ session }) => stop.venues.includes(session.venue)).map(({ event, session }) => ({ label: `${name}, ${session.from}`, title: event.name, note: session.venue })),
+    ...sessions.filter((session) => session.dayIndex === day - 1 && stop.venues.includes(session.venue)).map((session) => ({ label: `${name}, ${clockTime(session.startMinute)}`, title: session.title, note: session.venue })),
     ...(stop.always ?? []).filter((item) => (item.day ?? 1) === day).map((item) => ({ ...item, label: item.day ? `${name}, ${item.label.toLowerCase()}` : "Both days" })),
   ]);
 }
@@ -27,7 +30,9 @@ export function CampusMap() {
   const tags = useRef<HTMLDivElement>(null);
   const scene = useRef<CampusScene | null>(null);
   const stop = stops.find((item) => item.id === stopId) ?? stops[0];
-  const now = programme(stop);
+  const programmePanel = useRef<HTMLElement>(null);
+  const { items, error } = usePublicFeed("map", programmePanel);
+  const now = programme(stop, items ?? []);
 
   useEffect(() => {
     let gone = false;
@@ -74,11 +79,13 @@ export function CampusMap() {
         )}
         {failed && <p className="card night">Your browser could not draw the 3D map. Pick a stop above to see what is on.</p>}
       </div>
-      <section className="card cream campus-panel" aria-live="polite">
+      <section ref={programmePanel} className="card cream campus-panel" aria-live="polite">
         <div key={`${stop.id}-about`} className="campus-info"><h2><Name text={stop.name} /></h2><p>{stop.text}</p></div>
         <ul key={`${stop.id}-list`}>{now.slice(0, SHOWN).map((item) => <li key={item.label + item.title}><span className="label accent">{item.label}</span><strong>{item.title}</strong><span>{item.note}</span></li>)}
           {now.length > SHOWN && <li><Link href="/schedule">{now.length - SHOWN} more on the schedule</Link></li>}
-          {now.length === 0 && <li>Nothing planned here yet.</li>}
+          {error && !items && <li>The live schedule is temporarily unavailable.</li>}
+          {!items && !error && <li>Loading schedule…</li>}
+          {items && now.length === 0 && <li>Nothing planned here yet.</li>}
         </ul>
         <button type="button" className="btn btn-maroon" onClick={() => { scene.current?.walk(stop.id); canvas.current?.scrollIntoView({ block: "center", behavior: "smooth" }); }}>Walk me there</button>
       </section>

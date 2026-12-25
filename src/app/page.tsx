@@ -1,3 +1,4 @@
+import { ArtistLineup, HomeAnnouncements } from "@/components/pages/FestivalUpdates";
 import Link from "next/link";
 import { EventsWalk } from "@/components/home/EventsWalk";
 import { Hero } from "@/components/home/Hero";
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <main className="home">
       <Hero />
+      <HomeAnnouncements />
 
       <section className="h-about">
         <div className="wrap h-about-grid">
@@ -39,6 +41,7 @@ export default function Home() {
       </section>
 
       <PastNames />
+      <ArtistLineup compact />
       <EventsWalk />
 
       <section className="h-inside">

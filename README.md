@@ -17,11 +17,11 @@ Read these before changing how anything looks, so the site stays consistent:
 ## Run it
 
 ```
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
-Then open http://localhost:3000. `npm run build` makes the production version and `npm run typecheck` checks the types.
+Then open http://localhost:3000. `bun run build` makes the production version and `bun run typecheck` checks the types.
 
 ## Change the words
 
@@ -53,13 +53,9 @@ Pictures are in `public/img`. Keep the file name to replace one everywhere. Team
 
 Titles are drawn from outlines of the team's lettering (`src/lib/glyphs.ts`), so no font file is needed. The letters j, x and z and the numbers were never drawn. A title that uses one is set in DM Sans.
 
-## Put it on the college server
+## Deploy the site
 
-Every push to `main` is checked, built into plain files and saved on the `college-server` branch by `.github/workflows/college-server.yml`. On the server, `deploy/update.sh` fetches that branch into the folder the web server shows. Run it from cron so nobody copies files by hand. If a build fails, the server keeps the last working site. To undo a change, revert it on `main`.
-
-That web server shows Home for any address that isn't a file, so `deploy/direct-links.mjs` adds a small script that makes addresses such as `/team/` open the right page.
-
-The git data is kept outside the folder the web server shows, so visitors can't download it. None of this needs sudo. `STATIC_EXPORT=1 npm run build` makes the same files in `out/` on your computer. The server copy leaves out `public/possibleUsableAssets`, so move a picture to `public/img` before using it on a page.
+Deploy a Next.js runtime with `bun run build` and `bun run start`. See [backend setup](docs/BACKEND-PHASE-1.md#local-setup) for Turso, the staff route, and the schedule import.
 
 ## Not connected yet
 

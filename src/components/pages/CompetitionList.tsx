@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { events, flagship, rupees } from "@/content/events";
+import { rupees, type FestEvent } from "@/content/events";
 import { categories, categoryOf } from "@/content/functions";
 import { Filters } from "../Filters";
 import { Arch } from "../Page";
 import { Name } from "../Name";
 
-export function CompetitionList() {
+export function CompetitionList({ events }: { events: FestEvent[] }) {
   const [kind, setKind] = useState("All");
   // A link such as /competitions#food opens with that filter on.
   useEffect(() => {
@@ -16,12 +16,13 @@ export function CompetitionList() {
     if (asked) setKind(asked.kind);
   }, []);
   const fits = (item: { kind: string }) => kind === "All" || item.kind === kind;
+  const flagship = events.find((event) => event.slug === "crew-dance-battle");
   const rows = events.filter((item) => item !== flagship && fits(item));
   return (
     <div className="wrap">
       <Filters className="filters-gold" label="Show" options={["All", ...categories.map((item) => item.kind)]} value={kind} onChange={setKind} />
       <div className="comps" key={kind}>
-        {fits(flagship) && (
+        {flagship && fits(flagship) && (
           <article className="card cream comp-flag">
             <Arch src="/img/dance.webp" tone="rani" />
             <div className="stack">
@@ -31,7 +32,7 @@ export function CompetitionList() {
               <dl>
                 <div><dt>Team</dt><dd>{flagship.group ?? "To be announced"}</dd></div>
                 <div><dt>Prize pool</dt><dd>{flagship.prize ? rupees(flagship.prize) : "To be announced"}</dd></div>
-                <div><dt>Where</dt><dd>{flagship.sessions[0].venue}</dd></div>
+                <div><dt>Where</dt><dd>{flagship.sessions.find((session) => !session.isCancelled)?.venue ?? "To be announced"}</dd></div>
                 <Link className="btn btn-maroon" href={`/events/${flagship.slug}#register`}>Register your crew</Link>
               </dl>
             </div>

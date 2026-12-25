@@ -110,3 +110,42 @@
   .h-about .heading, .h-past-head .heading, .h-inside .heading { font-size: 4.6rem; } .h-lead { font-size: 2.3rem; }
   .walk { height: auto; } .walk-stage { height: auto; padding: 5rem 0; overflow-x: auto; } .walk-intro { width: 24rem; } .window { --high: 36rem; }
 }
+
+.h-announcements {
+  padding-block: 3.5rem;
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.h-announcements-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.h-announcements .heading {
+  font-size: clamp(3rem, 7vw, 5rem);
+}
+
+.h-announcements-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: 1rem;
+}
+
+.h-announcements-list:empty {
+  display: none;
+}
+
+.h-announcements-list .card.maroon {
+  border: 1px solid var(--sand);
+}
+
+.h-announcements-list .card.cream .notice-message {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}

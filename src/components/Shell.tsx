@@ -19,11 +19,15 @@ const OpenPages = createContext<() => void>(() => {});
 export const useOpenPages = () => useContext(OpenPages);
 
 export function Shell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  return pathname === "/mvp" ? children : <PublicShell pathname={pathname}>{children}</PublicShell>;
+}
+
+function PublicShell({ children, pathname }: { children: ReactNode; pathname: string }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const lenis = useRef<Lenis | null>(null);
-  const pathname = usePathname();
 
   useEffect(() => {
     if (prefersStill()) return;

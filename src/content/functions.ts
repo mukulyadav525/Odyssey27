@@ -18,8 +18,8 @@ export const categories: EventCategory[] = [
 export const categoryOf = (event: FestEvent) => categories.find((item) => item.kind === event.kind) as EventCategory;
 
 /** "8 events", for the label on each window. */
-export const countOf = (category: EventCategory) => {
-  const count = events.filter((item) => item.kind === category.kind).length;
+export const countOf = (category: EventCategory, schedule: FestEvent[] = events) => {
+  const count = schedule.filter((item) => item.kind === category.kind).length;
   return `${count} ${count === 1 ? "event" : "events"}`;
 };
 

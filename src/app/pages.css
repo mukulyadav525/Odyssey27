@@ -477,3 +477,8 @@ html:has(.solid-nav) .nav::before { background: var(--ink); opacity: 1; }
   .page-sky { height: calc(100% - 3rem); }
   .viewer figcaption { font-size: 1.3rem; }
 }
+
+.notice-message {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

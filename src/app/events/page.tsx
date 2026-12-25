@@ -3,15 +3,14 @@ import Link from "next/link";
 import { Arch, Page, PageHead } from "@/components/Page";
 import { Reveal } from "@/components/Reveal";
 import { Word } from "@/components/Word";
-import { events } from "@/content/events";
-import { categories, countOf } from "@/content/functions";
+import { categories } from "@/content/functions";
 
 export const metadata: Metadata = { title: "Events" };
 
 export default function Events() {
   return (
     <Page tint="indigo">
-      <PageHead title="events" flank="baraat" sub={`${events.length} of them, behind seven gates.`}>
+      <PageHead title="events" flank="baraat" sub="Explore seven event categories.">
         <div className="btns">
           <Link className="btn btn-cream" href="/competitions">All competitions</Link>
           <Link className="btn btn-line" href="/workshops">Workshops</Link>
@@ -25,7 +24,6 @@ export default function Events() {
               <Arch src={category.picture} tone={category.tone} gate={category.gate} />
               <h2><Word text={category.word} still /></h2>
               <p>{category.name}</p>
-              <span className={`tag tone-tag tone-${category.tone}`}>{countOf(category)}</span>
             </Link>
           </Reveal>
         ))}

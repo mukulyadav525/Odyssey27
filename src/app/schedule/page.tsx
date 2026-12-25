@@ -1,3 +1,7 @@
+import { Suspense } from "react";
+import { FestivalNotices } from "@/components/pages/FestivalUpdates";
+import { publicSchedule } from "@/lib/fest/db";
+import { eventViews } from "@/lib/fest/presentation";
 import type { Metadata } from "next";
 import { Page, PageHead } from "@/components/Page";
 import { DaySchedule } from "@/components/pages/DaySchedule";
@@ -8,7 +12,13 @@ export default function Schedule() {
   return (
     <Page tint="red">
       <PageHead title="schedule" flank="elephants" sub="Two days, one very long wedding." />
-      <DaySchedule />
+      <FestivalNotices urgentOnly />
+      <Suspense fallback={<p className="wrap" role="status">Loading schedule…</p>}><LiveSchedule /></Suspense>
     </Page>
   );
+}
+
+async function LiveSchedule() {
+  const schedule = await publicSchedule();
+  return schedule ? <DaySchedule events={eventViews(schedule)} /> : <p className="wrap">The schedule is temporarily unavailable.</p>;
 }
