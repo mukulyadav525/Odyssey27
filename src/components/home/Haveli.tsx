@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { events } from "@/content/events";
 import { categories, type EventCategory } from "@/content/functions";
 import { useSeen } from "@/lib/hooks";
 import { Heading } from "../Heading";
@@ -12,7 +13,7 @@ export function Haveli() {
     <section className="haveli">
       <div className="wrap haveli-head">
         <Heading text="events" />
-        <p>Seven windows. Over 50 reasons to skip class.</p>
+        <p>Seven windows. {events.length} reasons to skip class.</p>
         <Link className="btn btn-maroon" href="/events">See all events</Link>
       </div>
       <div className="haveli-roof" aria-hidden>

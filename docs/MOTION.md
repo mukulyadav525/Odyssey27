@@ -31,7 +31,10 @@ Movement should feel like a well-run wedding: lively, never clumsy. It comes fro
 | Petals when something is sent or won (`shower`, `showerFrom`) | `src/components/Motion.tsx` |
 | Titles write themselves in, letter by letter | `src/components/Word.tsx`, `Heading.tsx` |
 | Pieces arrive as you scroll, numbers count up | `src/components/Entrances.tsx`, `motion.css` |
-| Menu hides on the way down and returns on the way up, marigold string shows progress | `src/components/Shell.tsx`, `motion.css` |
+| Menu stays in view and turns solid once you scroll, marigold string shows progress | `src/components/Shell.tsx`, `motion.css` |
+| Loading screen: sunset clouds part (first visit only, 3 seconds at most) | `src/components/Loader.tsx`, `motion.css` |
+| Countdown, sealed until the dates are out | `src/components/home/Countdown.tsx` |
+| Coins dropped in the shagun envelope | `src/components/pages/Give.tsx`, `pages.css` |
 | Smooth scrolling | Lenis, in `src/components/Shell.tsx` |
 
 ## Adding to it

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import qrcode from "qrcode-generator";
 import { DemoButton } from "@/components/Form";
 import { Page, PageHead } from "@/components/Page";
+import { Name } from "@/components/Name";
 import { Word } from "@/components/Word";
 import { Wordmark } from "@/components/Wordmark";
 import { site } from "@/content/site";
@@ -26,7 +27,7 @@ export default function MyPasses() {
       <div className="mypass">
         <div className="mypass-main cream">
           <Wordmark />
-          <h2><Word text="shaadi" /></h2>
+          <h2><Name text="Shaadi" /></h2>
           <dl>{details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
         </div>
         <div className="mypass-code cream"><SampleCode /><p><strong>Sample code</strong><br />One entry per code</p></div>

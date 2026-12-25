@@ -58,13 +58,14 @@
 .hero-base .hero-line { font-size: 2.75rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
 .hero-base .btn { margin-top: 1.75rem; }
 @keyframes mark-in { from { opacity: 0; transform: translateY(2.5rem); } }
-.hero-invite { opacity: 0; visibility: hidden; color: var(--ink); padding-top: max(12.5rem, 15vh); }
-.hero-toran { position: absolute; left: 0; right: 0; top: 0; height: 12rem; background: url("/img/landing/toran.svg") 50% 0 / auto 100% repeat-x; }
+.hero-invite { opacity: 0; visibility: hidden; color: var(--ink); padding-top: max(16.5rem, 20vh); }
+.hero-toran { position: absolute; left: 0; right: 0; top: 5.9rem; height: 12rem; background: url("/img/landing/toran.svg") 50% 0 / auto 100% repeat-x; }
 .hero-invite-title { font-size: clamp(4.6rem, 9.5rem, 14vw); }
 .hero-invite-title .word { justify-content: center; }
 .hero-invite-line { font-size: 2.125rem; font-weight: 700; margin-top: -1rem; }
 .hero-invite .btn { margin-top: 2.25rem; }
-.count { margin-top: 1.75rem; }
+.count { margin-top: 1.25rem; }
+.count-title { font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; color: var(--rani); }
 .count-plates { display: flex; justify-content: center; gap: 1.25rem; }
 .count-plate { width: 11.5rem; aspect-ratio: 320 / 340; display: flex; flex-direction: column; align-items: center; justify-content: center; background: url("/img/landing/count-plate.svg") 50% / contain no-repeat; }
 .count-plate strong { font-size: 4.25rem; font-weight: 800; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--rani); }

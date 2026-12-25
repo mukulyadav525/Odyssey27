@@ -80,14 +80,14 @@ export function Hero() {
           <h1><Wordmark gradient /></h1>
           <div className="hero-base">
             <p className="hero-line">The biggest wedding of the season</p>
-            <p>{site.dates}, IIIT-Delhi</p>
+            <p>{site.startsAt ? site.dates : "Dates revealing soon"}, IIIT-Delhi</p>
             <Link className="btn btn-cream" href="/passes">Get your pass</Link>
           </div>
         </div>
         <div ref={invite} className="hero-invite">
           <div className="hero-toran" aria-hidden />
           <p className="hero-invite-title"><Word text="you are invited" still /></p>
-          <p className="hero-invite-line">Two days. Over 50 events. Every guest is family.</p>
+          <p className="hero-invite-line">Two days. One campus. Every guest is family.</p>
           <Countdown />
           <Link className="btn btn-rani btn-large" href="/passes">Get your pass</Link>
         </div>

@@ -12,7 +12,8 @@
 ::view-transition-group(root) { animation-duration: .78s; }
 ::view-transition-old(root) { animation: step-back .78s var(--inout) both; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-@keyframes step-back { to { filter: brightness(.45); transform: scale(1.06); } }
+::view-transition { background: var(--night); }
+@keyframes step-back { to { opacity: .4; transform: scale(1.06); } }
 
 .shower { position: fixed; z-index: 90; inset: 0; pointer-events: none; overflow: hidden; }
 .shower i { position: absolute; left: 0; top: 0; width: 16px; height: 9px; border-radius: 80% 20% 80% 20%; }

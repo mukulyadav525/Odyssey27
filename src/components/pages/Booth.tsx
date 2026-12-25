@@ -185,7 +185,7 @@ export function Booth() {
     pen.fillStyle = "#a6133a";
     pen.font = "700 40px 'DM Sans', sans-serif";
     pen.textAlign = "right";
-    pen.fillText("30.01.27", 1520, 576);
+    pen.fillText("Odyssey’27", 1520, 576);
     setStrip(sheet.toDataURL("image/jpeg", 0.92));
   };
 

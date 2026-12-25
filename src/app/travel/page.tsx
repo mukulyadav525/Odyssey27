@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Page, PageHead } from "@/components/Page";
 import { Reveal } from "@/components/Reveal";
-import { Word } from "@/components/Word";
+import { Name } from "@/components/Name";
 import { routes } from "@/content/getting-here";
 import { site } from "@/content/site";
 
@@ -16,7 +16,7 @@ export default function Travel() {
         {routes.map((route) => (
           <Reveal key={route.from}>
             <article className="route">
-              <div className={`route-from ${route.tone}`}><p className="label">From</p><h2><Word text={route.from} still /></h2><p className="label">to IIIT-Delhi, Okhla</p></div>
+              <div className={`route-from ${route.tone}`}><p className="label">From</p><h2><Name text={route.from} /></h2><p className="label">to IIIT-Delhi, Okhla</p></div>
               <div className="route-how cream">
                 <h3 className="mid">{route.title}</h3>
                 {route.steps.length > 1 ? <ol>{route.steps.map((step) => <li key={step}>{step}</li>)}</ol> : <p>{route.steps[0]}</p>}

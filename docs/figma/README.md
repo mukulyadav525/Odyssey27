@@ -5,7 +5,8 @@ Pictures of the designs in the [Odyssey Figma file](https://www.figma.com/design
 **Use these for reference, not as the final word:**
 
 - The live site is based on these designs but isn't a copy of them. Where they differ, the site and the [design guide](../DESIGN.md) win.
-- They show **29 and 30 January**. The right dates are **30 and 31 January 2027**.
+- Ignore the dates in them. The dates are not announced, and the site says "Revealing soon".
+- The Team page follows [the Figma design](pages/team.webp) closely. Keep it that way.
 - Timings, scores, names in the guestbook and similar details are samples. The real programme is in `src/content/events.ts`.
 - Figma exports the plum and indigo pages with a red sky. On the site their skies are tinted, as intended.
 

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { mainNav, rooms } from "@/content/site";
-import { Word } from "./Word";
 
 /** The menu that the cord pulls down: the main pages large, then every page by section. */
 export function Menu({ onLeave }: { onLeave: () => void }) {
@@ -10,9 +9,9 @@ export function Menu({ onLeave }: { onLeave: () => void }) {
         <svg viewBox="0 0 24 24" aria-hidden><path d="M5 5l14 14M19 5L5 19" /></svg>
       </button>
       <nav className="menu-main" aria-label="Main pages">
-        <Link href="/passes" onClick={onLeave}><Word text="passes" still /></Link>
+        <Link href="/passes" onClick={onLeave}>Passes</Link>
         {mainNav.map((item) => (
-          <Link key={item.href} href={item.href} onClick={onLeave}><Word text={item.label ?? item.word} still /></Link>
+          <Link key={item.href} href={item.href} onClick={onLeave}>{item.name}</Link>
         ))}
       </nav>
       <div className="menu-rooms">

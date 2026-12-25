@@ -60,12 +60,15 @@ export function Draft({ children }: { children: ReactNode }) {
   return <p className="draft">{children}</p>;
 }
 
-/** An event picture inside the jharokha window frame. */
-export function Arch({ src, alt = "", className = "" }: { src: string; alt?: string; className?: string }) {
+/** The orange line of a gate. Its cut-outs are the `gate-1` to `gate-3` classes. */
+export const gateLine = (gate: 1 | 2 | 3) => `/img/arch-line${gate === 1 ? "" : `-${gate}`}.webp`;
+
+/** An event picture inside the jharokha gate. `tone` colours the gate; without it the gate is the design's violet. */
+export function Arch({ src, alt = "", className = "", tone = "", gate = 1 }: { src: string; alt?: string; className?: string; tone?: string; gate?: 1 | 2 | 3 }) {
   return (
-    <div className={`arch ${className}`}>
+    <div className={`arch gate-${gate} ${tone && `tone-${tone}`} ${className}`}>
       <img className="arch-pic" src={src} alt={alt} loading="lazy" />
-      <img className="arch-frame" src="/img/arch.webp" alt="" loading="lazy" />
+      <img className="arch-frame" src={gateLine(gate)} alt="" loading="lazy" />
     </div>
   );
 }

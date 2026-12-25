@@ -1,28 +1,20 @@
 // Contact, FAQs, Feedback, Lost & Found, Emergency Contacts, Code of Conduct, Terms, Privacy and Refunds.
 
 export const contact = {
-  phone: "+91-11-26907400-7404 (5 lines)",
-  phoneLink: "+911126907400",
   address: ["Okhla Industrial Estate, Phase III", "(near Govind Puri Metro Station)", "New Delhi 110020"],
-  hours: "Mon to Fri, 9:00 AM to 5:00 PM",
   // Only the Instagram address is known. Add the others here and they become links.
   social: [
     { name: "Instagram", href: "https://instagram.com/iiitdodyssey" },
     { name: "LinkedIn", href: "" }, { name: "YouTube", href: "" }, { name: "Facebook", href: "" }, { name: "X", href: "" },
   ],
   topics: ["Events", "Passes", "Accommodation", "Sponsorship", "Other"],
-  institute: [
-    { title: "General information", lines: [["", "admin-saoffice@iiitd.ac.in"]] },
-    { title: "Academic matters", lines: [["UG", "admin-btech@iiitd.ac.in"], ["PG", "admin-mtech@iiitd.ac.in"], ["PhD", "admin-phd@iiitd.ac.in"]] },
-    { title: "Security", lines: [["Phone", "+91 11 26907592"], ["Extension", "592"]] },
-  ],
 };
 
 export type Faq = { q: string; a: string; group: string; draft?: boolean };
 const pending = "The team is still settling this one. The answer goes up here before passes open.";
 export const faqGroups = ["The basics", "Passes", "Events", "Getting here", "Staying over", "On the day"];
 export const faqs: Faq[] = [
-  { group: "The basics", q: "When is it, and where?", a: "30 and 31 January 2027, at IIIT-Delhi in Okhla Phase III, New Delhi. The gate is a short trip from Govind Puri Metro Station." },
+  { group: "The basics", q: "When is it, and where?", a: "The dates are revealing soon. It runs for two days at IIIT-Delhi in Okhla Phase III, New Delhi. The gate is a short trip from Govind Puri Metro Station." },
   { group: "The basics", q: "I’m not a student. Can I come?", a: pending, draft: true },
   { group: "The basics", q: "Is there a dress code?", a: "None that anyone will enforce. It is a wedding, though, so nobody will stop you from overdressing." },
   { group: "Passes", q: "Do I need a pass for daytime events?", a: pending, draft: true },

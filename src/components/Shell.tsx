@@ -10,7 +10,6 @@ import { prefersStill, visit } from "@/lib/hooks";
 import { Entrances } from "./Entrances";
 import { Motion } from "./Motion";
 import { Menu } from "./Menu";
-import { Word } from "./Word";
 import { Wordmark } from "./Wordmark";
 
 const OpenPages = createContext<() => void>(() => {});
@@ -20,7 +19,7 @@ export const useOpenPages = () => useContext(OpenPages);
 
 export function Shell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const [navState, setNavState] = useState<"top" | "shown" | "hidden">("top");
+  const [scrolled, setScrolled] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const lenis = useRef<Lenis | null>(null);
   const pathname = usePathname();
@@ -41,13 +40,8 @@ export function Shell({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    let last = scrollY;
-    const onScroll = () => {
-      const y = scrollY;
-      if (y < 40) setNavState("top");
-      else if (Math.abs(y - last) > 6) setNavState(y > last ? "hidden" : "shown");
-      last = y;
-    };
+    const onScroll = () => setScrolled(scrollY > 8);
+    onScroll();
     addEventListener("scroll", onScroll, { passive: true });
     return () => removeEventListener("scroll", onScroll);
   }, []);
@@ -80,16 +74,14 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <OpenPages.Provider value={openPages}>
       <a className="skip" href="#content">Skip to the page</a>
-      <header className={`nav nav-${navState}`}>
-        <Link href="/" className="nav-mark" aria-label="Odyssey home"><Wordmark /></Link>
+      <header className={`nav ${scrolled ? "nav-shown" : ""}`}>
+        <Link href="/" className="nav-mark" aria-label="Odyssey home"><img src="/img/odyssey-logo.webp" alt="" width="797" height="851" /></Link>
         <nav aria-label="Main">
           {mainNav.map((item) => (
-            <Link key={item.href} href={item.href} aria-label={item.label} aria-current={pathname === item.href ? "page" : undefined}>
-              <Word text={item.word} still />
-            </Link>
+            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.name}</Link>
           ))}
         </nav>
-        <Link href="/passes" className="nav-pass"><Word text="passes" still /></Link>
+        <Link href="/passes" className="nav-pass">Passes</Link>
         <Cord onPull={openPages} />
       </header>
       <div id="content">{children}</div>
@@ -156,7 +148,7 @@ function Footer() {
         <div className="footer-who">
           <Wordmark className="footer-mark" />
           <address>
-            {site.dates}<br />{site.place}<br />
+            {site.startsAt ? site.dates : "Dates revealing soon"}<br /><a href={site.maps} target="_blank" rel="noreferrer">{site.place}</a><br />
             <a href={`mailto:${site.email}`}>{site.email}</a><br />
             <a href={site.instagram} target="_blank" rel="noreferrer">{site.handle}</a>
           </address>

@@ -222,7 +222,7 @@ export async function createHeroScene(canvas: HTMLCanvasElement): Promise<HeroSc
     const step = Math.min(0.05, (now - last) / 1000);
     last = now;
     time.value += step;
-    const ease = 1 - Math.exp(-step * 9);
+    const ease = 1 - Math.exp(-step * 18);
     progress += (target - progress) * ease;
     eased.lerp(pointer, 1 - Math.exp(-step * 3));
     render();

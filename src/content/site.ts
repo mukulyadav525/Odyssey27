@@ -3,23 +3,25 @@
 
 export const site = {
   name: "Band Baaja Odyssey",
-  dates: "30 and 31 January 2027",
+  /** Shown wherever a date would stand. Put the dates here once they are announced. */
+  dates: "Revealing soon",
   place: "IIIT-Delhi, Okhla Phase III, New Delhi",
   email: "odyssey@iiitd.ac.in",
   instagram: "https://instagram.com/iiitdodyssey",
   handle: "@iiitdodyssey",
-  startsAt: "2027-01-30T09:00:00+05:30",
-  endsAt: "2027-02-01T00:00:00+05:30",
+  /** Set both once the dates are announced, such as "2030-01-01T09:00:00+05:30". Until then the countdown on Home stays sealed. */
+  startsAt: "",
+  endsAt: "",
   maps: "https://www.google.com/maps/search/?api=1&query=IIIT-Delhi+Okhla+Phase+III",
 };
 
 export const mainNav = [
-  { word: "schedule", href: "/schedule" },
-  { word: "events", href: "/events" },
-  { word: "spons", href: "/sponsors", label: "Sponsors" },
-  { word: "team", href: "/team" },
-  { word: "contact", href: "/contact" },
-  { word: "donate", href: "/shagun" },
+  { name: "Schedule", href: "/schedule" },
+  { name: "Events", href: "/events" },
+  { name: "Sponsors", href: "/sponsors" },
+  { name: "Team", href: "/team" },
+  { name: "Contact", href: "/contact" },
+  { name: "Donate", href: "/shagun" },
 ];
 
 /** The footer keeps to the pages people look for at the bottom. Everything else is in the menu. */

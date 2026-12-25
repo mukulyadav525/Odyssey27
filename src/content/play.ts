@@ -53,7 +53,7 @@ export const merch = [
 ];
 
 export const live = {
-  clock: "Saturday 30, 4:20 pm",
+  clock: "Day 1, 4:20 pm",
   now: { where: "On now at the Mandap", title: "street dance", text: "Crew 5 of 12. Standing room only, side gate is faster." },
   feed: [
     { time: "4:18", kind: "Halwai Gali", text: "Jalebi counter is back. The queue is shorter than it looks." },

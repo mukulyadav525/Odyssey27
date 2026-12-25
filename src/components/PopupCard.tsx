@@ -87,12 +87,12 @@ export function PopupCard() {
               if (Math.abs(moved) > 60) step(moved < 0 ? 1 : -1);
             }}
           >
-            <div className="popup-card" style={{ "--turn": `${turn * 90}deg` } as CSSProperties}>
+            <div className="popup-card" style={{ "--turn": `${turn * -90}deg` } as CSSProperties}>
               {filled.map((roomIndex, quadrant) => {
                 const room = rooms[roomIndex];
                 const isFront = quadrant === front;
                 return (
-                  <div key={quadrant} className={`quad ${isFront ? "front" : ""}`} inert={!isFront} style={{ "--at": `${quadrant * -90}deg` } as CSSProperties}>
+                  <div key={quadrant} className={`quad ${isFront ? "front" : ""}`} inert={!isFront} style={{ "--at": `${quadrant * 90}deg` } as CSSProperties}>
                     <div className="quad-floor">
                       <div className="quad-floor-room" style={{ background: room.floor }}><img src="/img/rosette-red.webp" alt="" draggable={false} /></div>
                     </div>
