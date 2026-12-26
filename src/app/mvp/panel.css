@@ -1,20 +1,28 @@
+html:has(.odd) {
+  --odd-background: #171311;
+  background: var(--odd-background);
+  scrollbar-color: var(--brown) var(--odd-background);
+}
+
+html:has(.odd[data-theme="light"]) {
+  --odd-background: #fffcf8;
+}
+
 .odd {
-  --odd-background: #101114;
-  --odd-panel: #18191e;
-  --odd-input: #111217;
-  --odd-hover: #24262c;
-  --odd-border: #40424b;
-  --odd-text: #f3f4f6;
-  --odd-muted: #afb1bd;
-  --odd-focus: #ffadb9;
-  --odd-danger: #ffafad;
-  --odd-accent: #b75465;
-  --odd-active: #312327;
-  --odd-active-text: #ffdce2;
-  --odd-primary: #f1f2f5;
-  --odd-primary-hover: #d9dde7;
-  --odd-primary-text: #16171c;
-  --odd-radius: 8px;
+  --odd-panel: #231b18;
+  --odd-input: #1b1513;
+  --odd-hover: #342724;
+  --odd-border: #58433a;
+  --odd-text: var(--ivory);
+  --odd-muted: #d0b9ab;
+  --odd-focus: var(--gold);
+  --odd-danger: #ffbdb4;
+  --odd-active: #583024;
+  --odd-active-text: var(--ivory);
+  --odd-primary: var(--cream);
+  --odd-primary-hover: var(--ivory);
+  --odd-primary-text: var(--ink);
+  --odd-radius: 12px;
   --odd-padding: clamp(16px, 3vw, 32px);
   min-height: 100svh;
   padding: 24px max(var(--odd-padding), calc((100% - 1120px) / 2)) 48px;
@@ -25,36 +33,24 @@
   background: var(--odd-background);
   color: var(--odd-text);
   color-scheme: dark;
-  font: 400 14px/1.5 system-ui, sans-serif;
+  font: 400 15px/1.5 "DM Sans", system-ui, sans-serif;
 }
 
 .odd[data-theme="light"] {
-  --odd-background: #fff;
-  --odd-panel: #f8f8fa;
-  --odd-input: #fff;
-  --odd-hover: #eeeef1;
-  --odd-border: #d4d4da;
-  --odd-text: #201e21;
-  --odd-muted: #62616a;
+  --odd-panel: #fff8ef;
+  --odd-input: var(--odd-background);
+  --odd-hover: #f6ebdf;
+  --odd-border: #b69a86;
+  --odd-text: #321c15;
+  --odd-muted: var(--brown);
   --odd-focus: var(--rani);
-  --odd-danger: #981333;
-  --odd-accent: #ad5262;
-  --odd-active: #f4e8eb;
-  --odd-active-text: #702338;
-  --odd-primary: #762239;
-  --odd-primary-hover: #5d182b;
-  --odd-primary-text: #fff;
+  --odd-danger: var(--rani);
+  --odd-active: var(--cream);
+  --odd-active-text: var(--ink);
+  --odd-primary: var(--ink);
+  --odd-primary-hover: var(--brown);
+  --odd-primary-text: var(--ivory);
   color-scheme: light;
-}
-
-html:has(.odd) {
-  background: #101114;
-  scrollbar-color: #565966 #101114;
-}
-
-html:has(.odd[data-theme="light"]) {
-  background: #fff;
-  scrollbar-color: #90919a #fff;
 }
 
 .odd-lock {
@@ -63,7 +59,19 @@ html:has(.odd[data-theme="light"]) {
 }
 
 .odd-lock .odd-editor {
-  width: min(100%, 360px);
+  width: min(100%, 440px);
+  gap: 0;
+  padding: 0;
+}
+
+.odd-lock .odd-header {
+  border-radius: var(--odd-radius) var(--odd-radius) 0 0;
+}
+
+.odd-lock-fields {
+  display: grid;
+  gap: 16px;
+  padding: clamp(16px, 4vw, 28px);
 }
 
 .odd-header,
@@ -76,12 +84,43 @@ html:has(.odd[data-theme="light"]) {
 
 .odd-header {
   justify-content: space-between;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--odd-accent);
+  gap: 12px 16px;
+  padding: clamp(14px, 2vw, 22px);
+  border-radius: var(--odd-radius);
+  border-bottom: 3px solid var(--gold);
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.odd-brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 12px;
+}
+
+.odd-brand img {
+  width: 38px;
+  height: auto;
+  flex: none;
 }
 
 .odd h1 {
-  font-size: 24px;
+  font-size: clamp(20px, 2.5vw, 25px);
+}
+
+.odd .odd-header button {
+  border-color: rgb(251 232 207 / .6);
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.odd .odd-header button:hover {
+  background: var(--brown);
+}
+
+.odd .odd-header :focus-visible {
+  outline-color: var(--gold);
 }
 
 .odd h2 {
@@ -216,7 +255,7 @@ html:has(.odd[data-theme="light"]) {
   min-height: 36px;
   padding: 6px 12px;
   border: 1px solid var(--odd-border);
-  border-radius: 6px;
+  border-radius: 999px;
   background: var(--odd-panel);
   color: var(--odd-text);
   font-weight: 550;
@@ -259,7 +298,7 @@ html:has(.odd[data-theme="light"]) {
 }
 
 .odd-nav button {
-  min-height: 32px;
+  min-height: 36px;
   border-color: transparent;
   color: var(--odd-muted);
 }
@@ -267,6 +306,19 @@ html:has(.odd[data-theme="light"]) {
 .odd-nav button[aria-pressed="true"] {
   background: var(--odd-active);
   color: var(--odd-active-text);
+}
+
+.odd-section-nav {
+  width: 100%;
+  padding: 5px;
+}
+
+.odd-section-nav button {
+  padding-inline: 16px;
+}
+
+.odd-section-nav button[aria-pressed="true"] {
+  font-weight: 750;
 }
 
 .odd-list {
@@ -285,7 +337,7 @@ html:has(.odd[data-theme="light"]) {
   justify-content: space-between;
   align-items: center;
   gap: 8px 16px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   overflow-wrap: anywhere;
 }
 
@@ -358,6 +410,58 @@ html:has(.odd[data-theme="light"]) {
   overflow-wrap: anywhere;
 }
 
+.odd-submission-details div {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) minmax(0, 4fr);
+  gap: 8px;
+}
+
+.odd-submission-details dt {
+  color: var(--odd-muted);
+}
+
+.odd-submission-details a {
+  text-decoration: underline;
+}
+
+.odd-feedback-report {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+
+.odd-feedback-report ul {
+  display: grid;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.odd-feedback-report li {
+  display: grid;
+  grid-template-columns: 1ch minmax(26px, 1fr) 7ch 6ch;
+  align-items: center;
+  gap: 8px;
+  text-align: right;
+}
+
+.odd-feedback-report meter {
+  width: 100%;
+  height: 12px;
+}
+
+.odd-feedback-report meter::-webkit-meter-bar {
+  border: 0;
+  background: var(--odd-hover);
+}
+
+.odd-feedback-report meter::-webkit-meter-optimum-value {
+  background: var(--odd-primary);
+}
+
+.odd-feedback-report meter::-moz-meter-bar {
+  background: var(--odd-primary);
+}
+
 .odd-artist-preview {
   background: var(--odd-input);
 }
@@ -391,5 +495,83 @@ html:has(.odd[data-theme="light"]) {
 
   .odd-filters > label:first-child {
     grid-column: 1 / -1;
+  }
+}
+
+html:has(.odd-editor-dialog[open]) {
+  overflow: hidden;
+}
+
+.odd-search {
+  max-width: 420px;
+}
+
+.odd-editor-dialog {
+  width: min(calc(100% - 32px), 820px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--odd-border);
+  border-radius: var(--odd-radius);
+  background: var(--odd-panel);
+  color: var(--odd-text);
+}
+
+.odd-editor-dialog::backdrop {
+  background: rgb(23 19 17 / .72);
+}
+
+.odd-modal-form {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: calc(100dvh - 34px);
+}
+
+.odd-editor-header,
+.odd-editor-footer {
+  padding: 14px clamp(14px, 3vw, 24px);
+}
+
+.odd-editor-header {
+  border-bottom: 1px solid var(--odd-border);
+}
+
+.odd-editor-footer {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--odd-border);
+}
+
+.odd-editor-footer .odd-actions {
+  justify-content: flex-end;
+}
+
+.odd fieldset.odd-editor-body {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(14px, 3vw, 24px);
+  border: 0;
+}
+
+.odd-editor-body label:not(.odd-check):not(.odd-file-button) {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+@media (max-width: 475px) {
+  .odd-editor-dialog {
+    width: calc(100% - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .odd-modal-form {
+    max-height: calc(100dvh - 18px);
   }
 }

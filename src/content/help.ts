@@ -28,15 +28,8 @@ export const faqs: Faq[] = [
 
 export const ratings = ["Poor", "Fair", "Good", "Great", "Unforgettable"];
 
-export const lostKinds = ["Everything", "Phones and chargers", "Bags", "Clothes", "IDs and cards"];
-export const lostItems = [
-  { no: "014", name: "Black backpack", text: "Bride sticker on the front", where: "Found near the OAT", kind: "Bags" },
-  { no: "015", name: "One silver jhumka", text: "Left ear, we think", where: "Found in Halwai Gali", kind: "Clothes" },
-  { no: "016", name: "Cracked phone", text: "Lock screen is a dog", where: "Found at the Mandap", kind: "Phones and chargers" },
-  { no: "017", name: "Red dupatta", text: "Smells of rosewater", where: "Found on the stairs", kind: "Clothes" },
-  { no: "018", name: "College ID", text: "Name hidden, show proof", where: "Found at the gate", kind: "IDs and cards" },
-  { no: "019", name: "White charger", text: "Very long cable", where: "Found in the library", kind: "Phones and chargers" },
-];
+export const foundKinds = ["Phones and chargers", "Bags", "Clothes", "IDs and cards", "Other"] as const;
+export const lostKinds = ["Everything", ...foundKinds];
 
 // Checked in December 2026: 112 and 181 (ncw.gov.in), 14416 (Press Information Bureau), campus numbers from iiitd.ac.in.
 export const helplines = [
@@ -70,6 +63,8 @@ export const terms = [
 export const privacyRows = [
   ["Your name, college and phone", "To issue your pass and find you if plans change", "Until the fest accounts close, date to be set"],
   ["Your email", "For tickets, and news if you said yes", "Until you unsubscribe"],
+  ["Your request or report and email", "For staff to review it and reply if needed", "Retention period to be confirmed"],
+  ["Feedback", "For staff to review the festival", "Retention period to be confirmed"],
   ["Payment status", "To know your pass is paid. We never see your card", "As long as the law asks"],
   ["Photos you upload", "For the guestbook, only if you add them", "Until you ask us to remove them"],
   ["Entry scans", "To count the crowd and keep people safe", "Until 30 days after the fest, proposed"],

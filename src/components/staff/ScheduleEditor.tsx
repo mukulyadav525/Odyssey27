@@ -3,7 +3,9 @@
 import { useState, type FormEvent } from "react";
 import { categories, type Announcement, type EventRecord, type SessionRecord } from "@/lib/fest/model";
 import { clockInput, clockTime } from "@/lib/fest/presentation";
-import { Actions, Check, EditorHeading, Field, Select, TextArea, checked, number, string, timeMinutes } from "./fields";
+import { Actions, Check, Field, Select, TextArea, checked, number, string, timeMinutes } from "./fields";
+
+import { EditorForm, type EditorOptions } from "./EditorForm";
 
 type Save = (path: string, input: unknown, edit?: boolean) => Promise<boolean>;
 type Slot = { event: EventRecord; session: SessionRecord };
@@ -22,8 +24,8 @@ function slugFor(name: string) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-export function ScheduleEditor({ events, save, busy, editGuard }: {
-  events: EventRecord[]; save: Save; busy: boolean; editGuard: (dirty: boolean) => void;
+export function ScheduleEditor({ events, save, busy, error, editGuard, clearError }: Omit<EditorOptions, "close"> & {
+  events: EventRecord[]; save: Save; clearError: () => void;
 }) {
   const [day, setDay] = useState("");
   const [category, setCategory] = useState("");
@@ -44,13 +46,13 @@ export function ScheduleEditor({ events, save, busy, editGuard }: {
   const visible = (archived ? events.filter((event) => event.isArchived).flatMap((event) => event.sessions.map((session) => ({ event, session }))).sort(byTime) : slots).filter(matches);
   const unscheduled = events.filter((event) => showEvent(event) && !event.sessions.length && !day
     && `${event.name} ${event.club}`.toLowerCase().includes(query.toLowerCase()));
-  const close = () => { setEditor(null); setShift(false); editGuard(false); };
+  const close = () => { setEditor(null); setShift(false); editGuard(false); clearError(); };
   const openEditor = (next: typeof editor, showShift = false) => {
-    if ((editor || shift) && !window.confirm("Discard unsaved changes?")) return;
+    clearError();
     setEditor(next);
     setShift(showShift);
-    editGuard(Boolean(next || showShift));
   };
+  const editorOptions = { busy, error, editGuard, close };
 
   return (
     <>
@@ -58,10 +60,10 @@ export function ScheduleEditor({ events, save, busy, editGuard }: {
         <button className="odd-primary" onClick={() => openEditor({ event: null })}>Add event</button>
         <button onClick={() => openEditor(null, !shift)}>Shift schedule</button>
       </Actions>
-      {shift && <ShiftEditor slots={slots} overlaps={(slot, rows) => clashes(slot, rows).length > 0} busy={busy} save={save} close={close} />}
+      {shift && <ShiftEditor slots={slots} overlaps={(slot, rows) => clashes(slot, rows).length > 0} save={save} {...editorOptions} />}
       {editor && (editor.event && editor.session
-        ? <SessionEditor key={editor.session.id} event={editor.event} session={editor.session} save={save} busy={busy} close={close} />
-        : <EventEditor key={editor.event?.id ?? "new"} event={editor.event} save={save} busy={busy} close={close} />)}
+        ? <SessionEditor key={editor.session.id} event={editor.event} session={editor.session} save={save} {...editorOptions} />
+        : <EventEditor key={editor.event?.id ?? "new"} event={editor.event} save={save} {...editorOptions} />)}
       <datalist id="odd-venues">{venueNames.map((venue) => <option key={venue} value={venue} />)}</datalist>
       <div className="odd-fields odd-filters">
         <Field label="Search schedule" type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
@@ -84,7 +86,7 @@ export function ScheduleEditor({ events, save, busy, editGuard }: {
                 : <span key={rowId(other)} className="odd-warning">Venue overlap · {other.event.name}</span>)}
             </div>
             <Actions>
-              {session.venue && <button onClick={() => openEditor({ event, session })}>Move venue</button>}
+              <button onClick={() => openEditor({ event, session })}>Edit session</button>
               <button onClick={() => openEditor({ event })}>Edit event</button>
             </Actions>
           </li>;
@@ -97,10 +99,16 @@ export function ScheduleEditor({ events, save, busy, editGuard }: {
   );
 }
 
-function EventEditor({ event, save, busy, close }: { event: EventRecord | null; save: Save; busy: boolean; close: () => void }) {
+function EventEditor({ event, save, ...editor }: EditorOptions & { event: EventRecord | null; save: Save }) {
   const [sessions, setSessions] = useState(event?.sessions ?? [newSession()]);
   const [name, setName] = useState(event?.name ?? "");
   const [slug, setSlug] = useState<string | null>(null);
+  const [sessionsChanged, setSessionsChanged] = useState(false);
+  function changeSessions(update: (list: SessionRecord[]) => SessionRecord[]) {
+    setSessions(update);
+    setSessionsChanged(true);
+    editor.editGuard(true);
+  }
 
   async function submit(formEvent: FormEvent<HTMLFormElement>) {
     formEvent.preventDefault();
@@ -113,11 +121,11 @@ function EventEditor({ event, save, busy, close }: { event: EventRecord | null; 
       prizeRupees: prize ? Number(prize) : null, isArchived: checked(form, "archived"),
       updatedAtMs: event?.updatedAtMs, sessions,
     };
-    if (await save(event ? `events/${event.id}` : "events", data, Boolean(event))) close();
+    if (await save(event ? `events/${event.id}` : "events", data, Boolean(event))) editor.close();
   }
 
-  return <form className="odd-editor" onSubmit={submit}>
-    <EditorHeading>{event ? `Edit ${event.name}` : "Add event"}</EditorHeading>
+  return <EditorForm {...editor} title={event ? `Edit ${event.name}` : "Add event"} onSubmit={submit}
+    saveLabel={event ? "Save changes" : "Add event"} dirty={sessionsChanged}>
     <div className="odd-fields">
       <Field label="Event name" value={name} onChange={(change) => setName(change.target.value)} required maxLength={200} />
       <Field label="URL slug" name="slug" value={event?.slug ?? slug ?? slugFor(name)} onChange={(change) => setSlug(change.target.value)} readOnly={Boolean(event)} required pattern="[a-z0-9]+(-[a-z0-9]+)*" />
@@ -134,14 +142,10 @@ function EventEditor({ event, save, busy, close }: { event: EventRecord | null; 
     {sessions.map((session, index) => <fieldset key={session.id} className="odd-fields">
       <legend>Session {index + 1}</legend>
       <SessionFields session={session} update={(patch) => setSessions((list) => list.map((item) => item.id === session.id ? { ...item, ...patch } : item))} />
-      <button type="button" onClick={() => setSessions((list) => list.filter((item) => item.id !== session.id))}>Remove session</button>
+      <button type="button" onClick={() => changeSessions((list) => list.filter((item) => item.id !== session.id))}>Remove session</button>
     </fieldset>)}
-    <Actions>
-      <button type="button" onClick={() => setSessions((list) => [...list, newSession()])}>Add session</button>
-      <button className="odd-primary" disabled={busy}>Save changes</button>
-      <button type="button" onClick={close}>Cancel</button>
-    </Actions>
-  </form>;
+    <button type="button" onClick={() => changeSessions((list) => [...list, newSession()])}>Add session</button>
+  </EditorForm>;
 }
 
 function SessionFields({ session, update }: { session: SessionRecord; update: (patch: Partial<SessionRecord>) => void }) {
@@ -155,8 +159,8 @@ function SessionFields({ session, update }: { session: SessionRecord; update: (p
   </>;
 }
 
-function SessionEditor({ event, session, save, busy, close }: {
-  event: EventRecord; session: SessionRecord; save: Save; busy: boolean; close: () => void;
+function SessionEditor({ event, session, save, ...editor }: EditorOptions & {
+  event: EventRecord; session: SessionRecord; save: Save;
 }) {
   const [current, setCurrent] = useState(session);
   const [announce, setAnnounce] = useState(false);
@@ -169,22 +173,21 @@ function SessionEditor({ event, session, save, busy, close }: {
     const announcement: Omit<Announcement, "id" | "createdAtMs" | "updatedAtMs" | "eventId"> | undefined =
       announce ? { title: string(form, "title"), message: message ?? changeText, severity: "urgent",
         startsAtMs: null, expiresAtMs: null, isActive: true, sortOrder: 0 } : undefined;
-    if (await save(`events/${event.id}/sessions/${session.id}`, { ...current, updatedAtMs: event.updatedAtMs, announcement }, true)) close();
+    if (await save(`events/${event.id}/sessions/${session.id}`, { ...current, updatedAtMs: event.updatedAtMs, announcement }, true)) editor.close();
   }
-  return <form className="odd-editor" onSubmit={submit}>
-    <EditorHeading>Move venue · {event.name}</EditorHeading>
+  return <EditorForm {...editor} title={`Edit session · ${event.name}`} onSubmit={submit}
+    saveLabel={announce ? "Save and announce" : "Save changes"}>
     <div className="odd-fields"><SessionFields session={current} update={(patch) => setCurrent({ ...current, ...patch })} /></div>
     <Check label="Post urgent announcement" checked={announce} onChange={(change) => setAnnounce(change.target.checked)} />
     {announce && <>
       <Field label="Title" name="title" defaultValue={`${event.name}: schedule change`} required />
       <TextArea label="Message" value={message ?? changeText} onChange={(change) => setMessage(change.target.value)} required />
     </>}
-    <Actions><button className="odd-primary" disabled={busy}>{announce ? "Save and announce" : "Save changes"}</button><button type="button" onClick={close}>Cancel</button></Actions>
-  </form>;
+  </EditorForm>;
 }
 
-function ShiftEditor({ slots, overlaps, busy, save, close }: {
-  slots: Slot[]; overlaps: (slot: Slot, all: Slot[]) => boolean; busy: boolean; save: Save; close: () => void;
+function ShiftEditor({ slots, overlaps, save, ...editor }: EditorOptions & {
+  slots: Slot[]; overlaps: (slot: Slot, all: Slot[]) => boolean; save: Save;
 }) {
   const [preview, setPreview] = useState<{ entries: Slot[]; difference: number } | null>(null);
   const shifted = (slot: Slot, difference: number): Slot => ({
@@ -193,16 +196,22 @@ function ShiftEditor({ slots, overlaps, busy, save, close }: {
   const invalid = preview?.entries.some(({ session }) => session.startMinute + preview.difference < 0 || session.endMinute + preview.difference > 1440);
   const selected = new Set(preview?.entries.map(rowId));
   const adjusted = preview ? slots.map((slot) => selected.has(rowId(slot)) ? shifted(slot, preview.difference) : slot) : slots;
-  return <form className="odd-editor" onChange={() => setPreview(null)} onSubmit={(event) => {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const category = string(form, "category");
-    const cutoff = string(form, "after");
-    setPreview({ entries: slots.filter((slot) => !slot.session.isCancelled && slot.session.dayIndex === number(form, "day")
-      && (!category || slot.event.category === category) && (!cutoff || slot.session.startMinute >= timeMinutes(cutoff))),
-      difference: number(form, "direction") * number(form, "minutes") });
-  }}>
-    <EditorHeading>Shift schedule</EditorHeading>
+  const apply = preview && <button type="button" className="odd-primary" disabled={editor.busy || invalid || !preview.entries.length} onClick={async () => {
+    const sessions = preview.entries.map(({ event, session }) => ({
+      eventId: event.id, sessionId: session.id, dayIndex: session.dayIndex, currentStartMinute: session.startMinute,
+      currentEndMinute: session.endMinute, startMinute: session.startMinute + preview.difference, endMinute: session.endMinute + preview.difference,
+    }));
+    if (await save("schedule/shift", { sessions })) editor.close();
+  }}>{editor.busy ? "Saving…" : "Apply shift"}</button>;
+  return <EditorForm {...editor} title="Shift schedule" saveLabel={preview ? undefined : "Preview shift"} actions={apply}
+    onChange={() => setPreview(null)} onSubmit={(event) => {
+      const form = new FormData(event.currentTarget);
+      const category = string(form, "category");
+      const cutoff = string(form, "after");
+      setPreview({ entries: slots.filter((slot) => !slot.session.isCancelled && slot.session.dayIndex === number(form, "day")
+        && (!category || slot.event.category === category) && (!cutoff || slot.session.startMinute >= timeMinutes(cutoff))),
+        difference: number(form, "direction") * number(form, "minutes") });
+    }}>
     <div className="odd-fields">
       <Select label="Day" name="day"><option value="0">Day 1</option><option value="1">Day 2</option></Select>
       <Select label="Category" name="category"><option value="">All categories</option>{categories.map((category) => <option key={category}>{category}</option>)}</Select>
@@ -210,7 +219,6 @@ function ShiftEditor({ slots, overlaps, busy, save, close }: {
       <Select label="Direction" name="direction"><option value="1">Later</option><option value="-1">Earlier</option></Select>
       <Field label="Minutes" name="minutes" type="number" min={1} max={720} defaultValue={30} required />
     </div>
-    <Actions><button>Preview shift</button><button type="button" onClick={close}>Cancel</button></Actions>
     {preview && <>
       {!preview.entries.length && <p>No sessions match.</p>}
       {invalid && <p role="alert">One or more sessions would move outside the selected day.</p>}
@@ -221,13 +229,6 @@ function ShiftEditor({ slots, overlaps, busy, save, close }: {
           {overlaps(moved, adjusted) && <span className="odd-warning">Venue overlap</span>}
         </li>;
       })}</ul>
-      <button type="button" className="odd-primary" disabled={busy || invalid || !preview.entries.length} onClick={async () => {
-        const sessions = preview.entries.map(({ event, session }) => ({
-          eventId: event.id, sessionId: session.id, dayIndex: session.dayIndex, currentStartMinute: session.startMinute,
-          currentEndMinute: session.endMinute, startMinute: session.startMinute + preview.difference, endMinute: session.endMinute + preview.difference,
-        }));
-        if (await save("schedule/shift", { sessions })) close();
-      }}>Apply shift</button>
     </>}
-  </form>;
+  </EditorForm>;
 }

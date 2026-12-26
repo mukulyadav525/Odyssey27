@@ -54,6 +54,6 @@ export async function boundedBody(request: Request, maximum: number) {
   return Uint8Array.from(Buffer.concat(chunks, size));
 }
 
-export async function jsonBody(request: Request): Promise<unknown> {
-  return JSON.parse(new TextDecoder().decode(await boundedBody(request, 128 * 1024)));
+export async function jsonBody(request: Request, maximum = 128 * 1024): Promise<unknown> {
+  return JSON.parse(new TextDecoder().decode(await boundedBody(request, maximum)));
 }

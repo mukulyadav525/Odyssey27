@@ -1,14 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { severities, type Announcement, type EventRecord, type StaffArtist, type Workspace } from "@/lib/fest/model";
 import { Actions, Field } from "./fields";
 import { ArtistEditor, artistStatus, NoticeEditor, noticeStatus } from "./PublishingEditor";
 import { ScheduleEditor } from "./ScheduleEditor";
+import { Submissions } from "./Submissions";
 
 const base = "/api/v1/control/mvp";
 const themeKey = "odd-theme";
-const tabs = ["Schedule", "Artists", "Notices"] as const;
+const tabs = ["Schedule", "Artists", "Notices", "Submissions"] as const;
 type Tab = (typeof tabs)[number];
 
 function header(password: string) {
@@ -56,6 +57,16 @@ function applySave(workspace: Workspace, path: string, saved: unknown): Workspac
   return { ...workspace, events: mergeRecords(workspace.events, events) };
 }
 
+function PanelHeading({ children }: { children: ReactNode }) {
+  return <header className="odd-header">
+    <div className="odd-brand">
+      <img src="/img/odyssey-logo.webp" alt="" width="797" height="851" />
+      <h1>Odyssey staff panel</h1>
+    </div>
+    <Actions>{children}</Actions>
+  </header>;
+}
+
 export function Panel() {
   const credential = useRef("");
   const operation = useRef(0);
@@ -64,6 +75,8 @@ export function Panel() {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [editor, setEditor] = useState<{ artist: StaffArtist | null } | { notice: Announcement | null } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [artistQuery, setArtistQuery] = useState("");
+  const [noticeQuery, setNoticeQuery] = useState("");
   const [dirty, setDirty] = useState(false);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
@@ -93,6 +106,8 @@ export function Panel() {
     setError("");
     setStatus("");
     setTab("Schedule");
+    setArtistQuery("");
+    setNoticeQuery("");
   }, []);
 
   useEffect(() => {
@@ -134,10 +149,11 @@ export function Panel() {
   }
 
   const privateFetch = useCallback(async (path: string, options?: RequestInit) => {
+    const current = operation.current;
     const response = await fetch(`${base}/${path}`, {
       ...options, cache: "no-store", headers: { ...options?.headers, Authorization: header(credential.current) },
     });
-    if (response.status === 401) lock();
+    if (response.status === 401 && current === operation.current && !options?.signal?.aborted) lock();
     if (!response.ok) throw new Error(await responseError(response));
     return response;
   }, [lock]);
@@ -179,8 +195,8 @@ export function Panel() {
   }
 
   const photo = useCallback(async (id: number) => (await privateFetch(`artists/${id}/photo`)).blob(), [privateFetch]);
-  const canLeave = () => !dirty || window.confirm("Discard unsaved changes?");
-  const close = () => { setEditor(null); setDirty(false); };
+  const canLeave = () => !busy && (!dirty || window.confirm("Discard unsaved changes?"));
+  const close = () => { setEditor(null); setDirty(false); setError(""); };
   const selectTab = (next: Tab) => {
     if (next === tab || !canLeave()) return;
     close(); setTab(next); setError(""); setStatus("");
@@ -189,30 +205,42 @@ export function Panel() {
   if (!workspace) {
     return <main className="odd odd-lock calm" data-theme={theme}>
       <form className="odd-editor" onSubmit={unlock}>
-        <header className="odd-header"><h1>ODD</h1>{themeButton}</header>
-        <Field label="Staff password" name="password" type="password" autoComplete="off" required maxLength={256} autoFocus />
-        {error && <p role="alert">{error}</p>}
-        <button className="odd-primary" disabled={busy}>{busy ? "Checking…" : "Unlock"}</button>
+        <PanelHeading>{themeButton}</PanelHeading>
+        <div className="odd-lock-fields">
+          <Field label="Staff password" name="password" type="password" autoComplete="off" required maxLength={256} autoFocus />
+          {error && <p role="alert">{error}</p>}
+          <button className="odd-primary" disabled={busy}>{busy ? "Checking…" : "Unlock"}</button>
+        </div>
       </form>
     </main>;
   }
 
+  const artists = workspace.artists.filter(({ name, role, badge }) =>
+    `${name} ${role} ${badge ?? ""}`.toLowerCase().includes(artistQuery.trim().toLowerCase()));
+  const notices = workspace.announcements.filter(({ title, message }) =>
+    `${title} ${message}`.toLowerCase().includes(noticeQuery.trim().toLowerCase()));
+  const editorOptions = { busy, error, close, editGuard: setDirty };
+
   return <main className="odd calm" data-theme={theme}>
-    <header className="odd-header">
-      <h1>ODD</h1>
-      <Actions>{themeButton}<button onClick={reload} disabled={busy}>Reload data</button><button onClick={() => { if (canLeave()) lock(); }}>Lock</button></Actions>
-    </header>
-    <nav className="odd-actions odd-nav" aria-label="Staff sections">
+    <PanelHeading>
+      {themeButton}
+      {tab !== "Submissions" && <button onClick={reload} disabled={busy}>Reload data</button>}
+      <button onClick={() => { if (canLeave()) lock(); }}>Lock</button>
+    </PanelHeading>
+    <nav className="odd-actions odd-nav odd-section-nav" aria-label="Staff sections">
       {tabs.map((item) => <button key={item} aria-pressed={item === tab} onClick={() => selectTab(item)}>{item}</button>)}
     </nav>
     {(error || status) && <div className="odd-status">{error ? <p role="alert">{error}</p> : <p role="status">{status}</p>}</div>}
-    {tab === "Schedule" && <ScheduleEditor events={workspace.events} save={save} busy={busy} editGuard={setDirty} />}
+    {tab === "Submissions" && <Submissions request={privateFetch} editGuard={setDirty} />}
+    {tab === "Schedule" && <ScheduleEditor events={workspace.events} save={save} busy={busy} error={error} editGuard={setDirty} clearError={() => setError("")} />}
     {tab === "Artists" && <>
-      <button className="odd-primary" onClick={() => { if (canLeave()) { setEditor({ artist: null }); setDirty(true); } }}>Add artist</button>
-      {editor && "artist" in editor && <ArtistEditor key={editor.artist?.id ?? "new"} artist={editor.artist} save={save} busy={busy} close={close} photo={photo} />}
-      <ul className="odd-list">{workspace.artists.map((artist) => <li key={artist.id}>
+      <button className="odd-primary" onClick={() => { if (canLeave()) { setError(""); setEditor({ artist: null }); } }}>Add artist</button>
+      {editor && "artist" in editor && <ArtistEditor key={editor.artist?.id ?? "new"} artist={editor.artist} save={save} {...editorOptions} photo={photo} />}
+      <div className="odd-fields odd-search"><Field label="Search artists" type="search" value={artistQuery} onChange={(event) => setArtistQuery(event.target.value)} /></div>
+      {!artists.length && <p>No matching artists.</p>}
+      <ul className="odd-list">{artists.map((artist) => <li key={artist.id}>
         <div><strong>{artist.name}</strong><span>{artist.role} · {artistStatus(artist)}</span></div>
-        <Actions><button onClick={() => { if (canLeave()) { setEditor({ artist }); setDirty(true); } }}>Edit</button>
+        <Actions><button onClick={() => { if (canLeave()) { setError(""); setEditor({ artist }); } }}>Edit</button>
           {artist.isActive && <button disabled={busy || dirty} onClick={() => {
             if (!window.confirm(`Withdraw ${artist.name}?`)) return;
             const form = new FormData(); form.set("artist", JSON.stringify({ isActive: false }));
@@ -222,11 +250,13 @@ export function Panel() {
       </li>)}</ul>
     </>}
     {tab === "Notices" && <>
-      <button className="odd-primary" onClick={() => { if (canLeave()) { setEditor({ notice: null }); setDirty(true); } }}>New announcement</button>
-      {editor && "notice" in editor && <NoticeEditor key={editor.notice?.id ?? "new"} notice={editor.notice} events={workspace.events} save={save} busy={busy} close={close} />}
-      <ul className="odd-list">{workspace.announcements.map((notice) => <li key={notice.id}>
+      <button className="odd-primary" onClick={() => { if (canLeave()) { setError(""); setEditor({ notice: null }); } }}>New announcement</button>
+      {editor && "notice" in editor && <NoticeEditor key={editor.notice?.id ?? "new"} notice={editor.notice} events={workspace.events} save={save} {...editorOptions} />}
+      <div className="odd-fields odd-search"><Field label="Search announcements" type="search" value={noticeQuery} onChange={(event) => setNoticeQuery(event.target.value)} /></div>
+      {!notices.length && <p>No matching announcements.</p>}
+      <ul className="odd-list">{notices.map((notice) => <li key={notice.id}>
         <div><strong>{notice.title}</strong><span>{notice.severity} · {noticeStatus(notice)}</span></div>
-        <Actions><button onClick={() => { if (canLeave()) { setEditor({ notice }); setDirty(true); } }}>Edit</button>
+        <Actions><button onClick={() => { if (canLeave()) { setError(""); setEditor({ notice }); } }}>Edit</button>
           {notice.isActive && <button disabled={busy || dirty} onClick={() => {
             if (window.confirm(`Withdraw ${notice.title}?`)) void save(`announcements/${notice.id}`, { isActive: false }, true);
           }}>Withdraw</button>}

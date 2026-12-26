@@ -3,10 +3,10 @@ import { Panel } from "@/components/staff/Panel";
 import "./panel.css";
 
 export const metadata: Metadata = {
-  title: "ODD",
+  title: "Staff panel",
   robots: { index: false, follow: false },
 };
 
-export default function OddPage() {
+export default function StaffPage() {
   return <Panel />;
 }

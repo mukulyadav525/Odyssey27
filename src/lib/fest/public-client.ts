@@ -3,7 +3,9 @@
 import { useEffect, useState, type RefObject } from "react";
 import type { Announcement, MapSession, PublicArtist } from "./model";
 
-type PublicData = { artists: PublicArtist[]; announcements: Announcement[]; map: MapSession[] };
+import type { PublicFoundItem } from "./submission-model";
+
+type PublicData = { artists: PublicArtist[]; announcements: Announcement[]; map: MapSession[]; "found-items": PublicFoundItem[] };
 type Feed = keyof PublicData;
 const requests = new Map<Feed, { promise: Promise<unknown>; until: number }>();
 

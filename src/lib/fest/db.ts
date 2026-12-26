@@ -142,7 +142,7 @@ export function isVisible(notice: Announcement, now = Date.now()) {
     && (notice.expiresAtMs === null || notice.expiresAtMs > now);
 }
 
-function publicFeedCache<Row>(read: () => Promise<Row[]>) {
+export function publicFeedCache<Row>(read: () => Promise<Row[]>) {
   type Snapshot = { rows: Row[]; expiresAt: number };
   let current: Promise<Snapshot> | undefined;
   let expiresAt = 0;

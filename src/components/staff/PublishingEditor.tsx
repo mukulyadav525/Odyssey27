@@ -2,13 +2,15 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { severities, type Announcement, type EventRecord, type StaffArtist } from "@/lib/fest/model";
-import { Actions, Check, EditorHeading, Field, Select, TextArea, checked, festivalTimestamp, number, string, toFestivalInput } from "./fields";
+import { Actions, Check, Field, Select, TextArea, checked, festivalTimestamp, number, string, toFestivalInput } from "./fields";
+
+import { EditorForm, type EditorOptions } from "./EditorForm";
 
 type Save = (path: string, input: unknown, edit?: boolean) => Promise<boolean>;
 const festivalDate = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
 
-export function ArtistEditor({ artist, save, busy, close, photo }: {
-  artist: StaffArtist | null; save: Save; busy: boolean; close: () => void; photo: (id: number) => Promise<Blob>;
+export function ArtistEditor({ artist, save, photo, ...editor }: EditorOptions & {
+  artist: StaffArtist | null; save: Save; photo: (id: number) => Promise<Blob>;
 }) {
   const [preview, setPreview] = useState("");
   const [original, setOriginal] = useState<Blob | null>(null);
@@ -42,10 +44,10 @@ export function ArtistEditor({ artist, save, busy, close, photo }: {
       isActive: checked(form, "active"), removePhoto: remove,
     }));
     if (file) upload.set("photo", file);
-    if (await save(artist ? `artists/${artist.id}` : "artists", upload, Boolean(artist))) close();
+    if (await save(artist ? `artists/${artist.id}` : "artists", upload, Boolean(artist))) editor.close();
   }
-  return <form className="odd-editor" onSubmit={submit}>
-    <EditorHeading>{artist ? `Edit ${artist.name}` : "Add artist"}</EditorHeading>
+  return <EditorForm {...editor} title={artist ? `Edit ${artist.name}` : "Add artist"} onSubmit={submit}
+    saveLabel={artist ? "Save changes" : "Add artist"} dirty={remove}>
     <div className="odd-artist-layout">
       <div className="odd-artist-details">
         <div className="odd-fields">
@@ -54,7 +56,7 @@ export function ArtistEditor({ artist, save, busy, close, photo }: {
           <Field label="Badge" value={badge} onChange={(event) => setBadge(event.target.value)} maxLength={200} />
           <Field label="Reveal time (IST)" name="revealAt" type="datetime-local" defaultValue={toFestivalInput(artist?.revealAtMs)} />
           <Field label="Order" name="sortOrder" type="number" min={0} defaultValue={artist?.sortOrder ?? 0} />
-          <Check label="Active" name="active" defaultChecked={artist?.isActive ?? true} />
+          <Check label="Show on site" name="active" defaultChecked={artist?.isActive ?? true} />
         </div>
         <div className="odd-upload">
           <strong>Artist photo</strong>
@@ -73,7 +75,7 @@ export function ArtistEditor({ artist, save, busy, close, photo }: {
               }} />
             </label>
             {file && <button type="button" onClick={() => { setFile(null); setFileError(""); }}>Clear selection</button>}
-            {!file && artist?.hasPhoto && <button type="button" onClick={() => setRemove(!remove)}>{remove ? "Keep current photo" : "Remove photo"}</button>}
+            {!file && artist?.hasPhoto && <button type="button" onClick={() => { setRemove(!remove); editor.editGuard(true); }}>{remove ? "Keep current photo" : "Remove photo"}</button>}
           </Actions>
           {file && <p>{file.name}</p>}
           {remove && <p className="odd-caption">Photo will be removed when you save.</p>}
@@ -89,12 +91,11 @@ export function ArtistEditor({ artist, save, busy, close, photo }: {
         {role && <span>{role}</span>}
       </article>
     </div>
-    <Actions><button className="odd-primary" disabled={busy}>Save reveal</button><button type="button" onClick={close}>Cancel</button></Actions>
-  </form>;
+  </EditorForm>;
 }
 
-export function NoticeEditor({ notice, events, save, busy, close }: {
-  notice: Announcement | null; events: EventRecord[]; save: Save; busy: boolean; close: () => void;
+export function NoticeEditor({ notice, events, save, ...editor }: EditorOptions & {
+  notice: Announcement | null; events: EventRecord[]; save: Save;
 }) {
   const [title, setTitle] = useState(notice?.title ?? "");
   const [message, setMessage] = useState(notice?.message ?? "");
@@ -106,10 +107,10 @@ export function NoticeEditor({ notice, events, save, busy, close }: {
       startsAtMs: festivalTimestamp(string(form, "startsAt")), expiresAtMs: festivalTimestamp(string(form, "expiresAt")),
       sortOrder: number(form, "sortOrder"), isActive: checked(form, "active"),
     };
-    if (await save(notice ? `announcements/${notice.id}` : "announcements", body, Boolean(notice))) close();
+    if (await save(notice ? `announcements/${notice.id}` : "announcements", body, Boolean(notice))) editor.close();
   }
-  return <form className="odd-editor" onSubmit={submit}>
-    <EditorHeading>{notice ? "Edit announcement" : "New announcement"}</EditorHeading>
+  return <EditorForm {...editor} title={notice ? `Edit ${notice.title}` : "New announcement"} onSubmit={submit}
+    saveLabel={notice ? "Save changes" : "Add announcement"}>
     <Field label="Title" value={title} onChange={(event) => setTitle(event.target.value)} required maxLength={200} />
     <TextArea label="Message" value={message} onChange={(event) => setMessage(event.target.value)} required maxLength={12000} rows={4} />
     <div className="odd-fields">
@@ -120,11 +121,10 @@ export function NoticeEditor({ notice, events, save, busy, close }: {
       <Field label="Starts (IST)" name="startsAt" type="datetime-local" defaultValue={toFestivalInput(notice?.startsAtMs)} />
       <Field label="Expires (IST)" name="expiresAt" type="datetime-local" defaultValue={toFestivalInput(notice?.expiresAtMs)} />
       <Field label="Order" name="sortOrder" type="number" min={0} defaultValue={notice?.sortOrder ?? 0} />
-      <Check label="Active" name="active" defaultChecked={notice?.isActive ?? true} />
+      <Check label="Show on site" name="active" defaultChecked={notice?.isActive ?? true} />
     </div>
     {!!title && <article className="odd-preview" aria-label="Announcement preview"><strong>{title}</strong><span>{message}</span></article>}
-    <Actions><button className="odd-primary" disabled={busy}>Save announcement</button><button type="button" onClick={close}>Cancel</button></Actions>
-  </form>;
+  </EditorForm>;
 }
 
 export function artistStatus(artist: StaffArtist) {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DemoForm } from "@/components/Form";
+import { SiteForm } from "@/components/Form";
 import { Heading } from "@/components/Heading";
 import { Arch, Page } from "@/components/Page";
 import { CopyParagraph, Logos, Swatches } from "@/components/pages/PressKit";
@@ -14,8 +14,8 @@ export default function Press() {
       <div className="wrap press-top">
         <div className="stack">
           <h1 className="page-title"><Word text="media and press" /></h1>
-          <p className="big press-ask">Everything you need to write about us, and a pass to come see it.</p>
-          <p>Student journalists, bloggers, photographers and newsrooms are welcome. Ask for a press pass and we’ll get back to you before the fest.</p>
+          <p className="big press-ask">Press materials and accreditation requests.</p>
+          <p>Student journalists, bloggers, photographers and newsrooms can request a press pass.</p>
           <a className="btn btn-gold" href="#press-pass">Request a press pass</a>
         </div>
         <div className="lanyard" aria-hidden>
@@ -31,9 +31,9 @@ export default function Press() {
       </section>
       <section id="press-pass" className="wrap ticket cream">
         <div className="ticket-side stack"><Heading text="press pass" /><p>Tell us who you write or shoot for.</p></div>
-        <div className="ticket-main"><DemoForm id="press" button="Request a press pass" note="We reply before the fest." fields={[
-          { name: "name", label: "Your name", placeholder: "Full name" }, { name: "publication", label: "Publication", placeholder: "Paper, channel or page" },
-          { name: "email", label: "Email address", type: "email", placeholder: "you@example.com" }, { name: "link", label: "A link to your work", placeholder: "Website or profile", optional: true },
+        <div className="ticket-main"><SiteForm id="press" visitorForm="press-requests" button="Request a press pass" note="The team will email you with a decision." fields={[
+          { name: "name", label: "Your name", placeholder: "Full name", maxLength: 120 }, { name: "publication", label: "Publication", placeholder: "Paper, channel or page", maxLength: 200 },
+          { name: "email", label: "Email address", type: "email", placeholder: "you@example.com", maxLength: 254 }, { name: "link", label: "Link to your work", placeholder: "https://", optional: true, maxLength: 2048 },
         ]} /></div>
       </section>
     </Page>

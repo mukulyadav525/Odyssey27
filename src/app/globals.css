@@ -192,6 +192,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 /* Forms */
 .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.75rem; width: 100%; }
 .form .wide { grid-column: 1 / -1; }
+.form-captcha { min-height: 144px; }
 .field label, .field legend { display: block; font-weight: 600; font-size: 1.25rem; margin-bottom: .5rem; }
 .field input:not([type="radio"]), .field select, .field textarea, .text-input { width: 100%; min-height: 3.9rem; padding: .8rem 1.25rem; border-radius: 1rem; background: var(--field); border: 1.5px solid #b98f72; color: var(--ink); font-size: 1.375rem; }
 .field textarea { resize: vertical; line-height: 1.5; }

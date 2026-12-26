@@ -4,6 +4,8 @@ import { apiError, jsonBody, privateJson } from "@/lib/fest/http";
 import { artistPhoto } from "@/lib/fest/photo";
 import { saveAnnouncement, saveArtist, saveEvent, saveSession, shiftSchedule, workspace } from "@/lib/fest/staff";
 
+import { isSubmissionModule, listSubmissions, saveSubmission } from "@/lib/fest/submissions";
+
 type Context = { params: Promise<{ path: string[] }> };
 
 function recordId(value: string | undefined) {
@@ -26,6 +28,14 @@ async function handle(request: Request, context: Context) {
 
     const creating = method === "POST" && path.length === 1;
     const editing = method === "PATCH" && path.length === 2;
+    if (isSubmissionModule(module)) {
+      if (method === "GET" && path.length === 1) {
+        return privateJson(await listSubmissions(module, new URL(request.url).searchParams));
+      }
+      if ((module === "found-items" && creating) || (module !== "feedback" && editing)) {
+        return privateJson(await saveSubmission(module, creating ? null : recordId(record), await jsonBody(request)), creating ? 201 : 200);
+      }
+    }
     let result: unknown;
     let changed: "schedule" | "artists" | "announcements";
     if ((creating || editing) && module === "events") {

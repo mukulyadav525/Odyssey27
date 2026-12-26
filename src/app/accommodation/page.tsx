@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DemoForm } from "@/components/Form";
+import { SiteForm } from "@/components/Form";
 import { Page, PageHead } from "@/components/Page";
 import { stay } from "@/content/getting-here";
 
@@ -16,8 +16,8 @@ export default function Accommodation() {
           <dl className="before">{stay.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.text}</dd></div>)}</dl>
         </div>
         <div className="ticket-main">
-          <DemoForm
-            id="stay" button="Request a stay" note="This is a request, not a booking."
+          <SiteForm
+            id="stay" visitorForm="accommodation-requests" button="Request a stay" note="We will email you if we can offer a room. Your stay is not confirmed until then."
             fields={[
               { name: "name", label: "Your name", placeholder: "Full name" },
               { name: "college", label: "College", placeholder: "Your college" },

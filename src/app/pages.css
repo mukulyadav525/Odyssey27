@@ -297,7 +297,11 @@
 
 /* Help */
 .hello a { text-underline-offset: .2em; } .social { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-weight: 600; } .social span { opacity: .72; }
-.find iframe { width: 100%; height: 100%; min-height: 32rem; border: 0; padding: 0; background: #e9e3d3; } .section-gap { margin-top: 5.5rem; }
+.find-map { display: grid; grid-template-rows: minmax(32rem, 1fr) auto; gap: 1rem; min-width: 0; }
+.find-map iframe { width: 100%; height: 100%; border: 0; padding: 0; background: var(--field); }
+.find-directions p:not(:empty) { margin-top: .625rem; }
+.find-directions button:disabled { cursor: wait; opacity: .8; }
+.section-gap { margin-top: 5.5rem; }
 .find { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; margin-top: 2rem; } 
 .accordion { background: var(--cream); color: var(--ink); border-radius: 1.75rem; padding: .75rem 3rem; margin-top: 1.5rem; } .accordion > div + div { border-top: 1px solid var(--line); } .accordion button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 2rem; text-align: left; font-weight: 700; font-size: 1.875rem; letter-spacing: -.015em; min-height: 5.5rem; padding: 1rem 0; } .accordion svg { width: 2.25rem; flex: none; fill: none; stroke: var(--rani); stroke-width: 2.4; stroke-linecap: round; } .accordion .v { transform-origin: 50% 50%; transition: transform .25s var(--out); } .accordion .open .v { transform: scaleY(0); }
 .answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s var(--out); } .answer p { overflow: hidden; max-width: 72rem; } .open > .answer { grid-template-rows: 1fr; } .answer p::after { content: ""; display: block; height: 1.75rem; }
@@ -426,6 +430,7 @@ html:has(.solid-nav) .nav::before { background: var(--ink); opacity: 1; }
 .seen-something { margin-top: 3.75rem; margin-bottom: 2.5rem; border: 1.5px solid var(--gold); }
 
 /* Feedback */
+.feedback .field legend.big { font-size: 2.5rem; }
 .feedback { max-width: 75rem; margin-inline: auto; padding: 4rem 5rem; } .ratings { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin: 1.75rem 0 2.5rem; } .ratings span { display: grid; justify-items: center; gap: .9rem; font-size: 1.4rem; font-weight: 600; cursor: pointer; } .ratings b { display: grid; place-items: center; width: 7.5rem; height: 7.5rem; border-radius: 50%; background: var(--field); border: 1.5px solid #b98f72; font-size: 2.5rem; font-weight: 700; transition: background-color .2s, transform .16s var(--out); } .ratings span:active b { transform: scale(.94); } .ratings input:checked + span b { background: var(--gold); border: 2.5px solid var(--ink); }
 
 /* Sponsors: rani stamps, as on the design */

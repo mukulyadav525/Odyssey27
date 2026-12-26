@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type InputHTMLAttributes, type ReactNode } from "react";
+import { type InputHTMLAttributes, type ReactNode } from "react";
 
 export function Field({ label, ...props }: InputHTMLAttributes<HTMLInputElement> & { label: string }) {
   return <label>{label}<input {...props} /></label>;
@@ -32,10 +32,3 @@ export const timeMinutes = (value: string) => {
 export const toFestivalInput = (value: number | null | undefined) => value == null ? "" :
   new Date(value + 330 * 60_000).toISOString().slice(0, 16);
 export const festivalTimestamp = (value: string) => value ? Date.parse(`${value}+05:30`) : null;
-
-
-export function EditorHeading({ children }: { children: ReactNode }) {
-  const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { heading.current?.focus(); }, []);
-  return <h2 ref={heading} tabIndex={-1}>{children}</h2>;
-}

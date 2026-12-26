@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DemoForm } from "@/components/Form";
+import { SiteForm } from "@/components/Form";
 import { Draft, Page, PageHead } from "@/components/Page";
 import { Word } from "@/components/Word";
 import { ambassadorDoes, ambassadorGets } from "@/content/family";
@@ -22,15 +22,16 @@ export default function CampusAmbassador() {
         <section id="biodata" className="stamp-cream"><div className="biodata">
           <div className="biodata-photo" aria-hidden><i /><span>Your photo</span></div>
           <h2><Word text="biodata" /></h2>
-          <DemoForm
-            id="ca" button="Send my biodata" note="Applications open soon."
+          <SiteForm
+            id="ca" visitorForm="ambassador-applications" button="Send my biodata" note="We use your email to reply to your application."
             fields={[
               { name: "name", label: "Name", placeholder: "Full name", wide: true },
               { name: "college", label: "College", placeholder: "Your college", wide: true },
+              { name: "email", label: "Email address", type: "email", wide: true },
               { name: "course", label: "Year and course", placeholder: "2nd year, B.Tech" },
               { name: "instagram", label: "Instagram", placeholder: "@handle" },
               { name: "societies", label: "Societies you’re part of", placeholder: "Dance, debate, the canteen", wide: true, optional: true },
-              { name: "why", label: "Why should we say yes?", placeholder: "Tell us in two lines", type: "textarea" },
+              { name: "why", label: "Why should we say yes?", placeholder: "Tell us in two lines", type: "textarea", maxLength: 2000 },
             ]}
           />
         </div></section>
