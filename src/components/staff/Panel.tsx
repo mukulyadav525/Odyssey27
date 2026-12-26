@@ -5,11 +5,12 @@ import { severities, type Announcement, type EventRecord, type StaffArtist, type
 import { Actions, Field } from "./fields";
 import { ArtistEditor, artistStatus, NoticeEditor, noticeStatus } from "./PublishingEditor";
 import { ScheduleEditor } from "./ScheduleEditor";
+import { Newsletter } from "./Newsletter";
 import { Submissions } from "./Submissions";
 
 const base = "/api/v1/control/mvp";
 const themeKey = "odd-theme";
-const tabs = ["Schedule", "Artists", "Notices", "Submissions"] as const;
+const tabs = ["Schedule", "Artists", "Notices", "Submissions", "Newsletter"] as const;
 type Tab = (typeof tabs)[number];
 
 function header(password: string) {
@@ -224,13 +225,14 @@ export function Panel() {
   return <main className="odd calm" data-theme={theme}>
     <PanelHeading>
       {themeButton}
-      {tab !== "Submissions" && <button onClick={reload} disabled={busy}>Reload data</button>}
+      {tab !== "Submissions" && tab !== "Newsletter" && <button onClick={reload} disabled={busy}>Reload data</button>}
       <button onClick={() => { if (canLeave()) lock(); }}>Lock</button>
     </PanelHeading>
     <nav className="odd-actions odd-nav odd-section-nav" aria-label="Staff sections">
       {tabs.map((item) => <button key={item} aria-pressed={item === tab} onClick={() => selectTab(item)}>{item}</button>)}
     </nav>
     {(error || status) && <div className="odd-status">{error ? <p role="alert">{error}</p> : <p role="status">{status}</p>}</div>}
+    {tab === "Newsletter" && <Newsletter request={privateFetch} />}
     {tab === "Submissions" && <Submissions request={privateFetch} editGuard={setDirty} />}
     {tab === "Schedule" && <ScheduleEditor events={workspace.events} save={save} busy={busy} error={error} editGuard={setDirty} clearError={() => setError("")} />}
     {tab === "Artists" && <>

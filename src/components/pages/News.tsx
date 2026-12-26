@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { announcements } from "@/content/fest";
 import { Filters } from "../Filters";
-import { NotSent } from "../Form";
 
 export function News() {
   const [kind, setKind] = useState("All");
@@ -38,25 +37,58 @@ export function News() {
 }
 
 /** One email box with a button. Used for news and the artist reveal. `folded` shows only the button until it is pressed. */
-export function EmailBox({ button, tone = "gold", folded = false }: { button: string; tone?: "gold" | "cream"; folded?: boolean }) {
-  const [state, setState] = useState<"" | "bad" | "done">("");
+export function EmailBox({ button, tone = "gold", folded = false, mode = "subscribe" }: {
+  button: string; tone?: "gold" | "cream" | "maroon"; folded?: boolean; mode?: "subscribe" | "unsubscribe";
+}) {
   const [open, setOpen] = useState(!folded);
+  const [sending, setSending] = useState(false);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState("");
+
+  const unsubscribing = mode === "unsubscribe";
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sending) return;
+    const form = event.currentTarget;
+    const email = String(new FormData(form).get("email") ?? "").trim();
+    setError("");
+    setDone(false);
+    setSending(true);
+    const failureMessage = `Could not ${mode}. Try again.`;
+    try {
+      const response = await fetch(unsubscribing ? "/api/v1/newsletter/unsubscribe" : "/api/v1/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+        signal: AbortSignal.timeout(12000),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        setError(result.errors?.find(({ path }: { path: string }) => path === "email")?.message
+          ?? result.message ?? failureMessage);
+        return;
+      }
+      form.reset();
+      setDone(true);
+    } catch {
+      setError(failureMessage);
+    } finally {
+      setSending(false);
+    }
+  }
+
   if (!open) return <button type="button" className={`btn btn-big btn-${tone}`} onClick={() => setOpen(true)}>{button}</button>;
   return (
-    <form
-      className="email-box"
-      noValidate
-      onSubmit={(event) => {
-        event.preventDefault();
-        const value = String(new FormData(event.currentTarget).get("email"));
-        setState(/^\S+@\S+\.\S+$/.test(value) ? "done" : "bad");
-      }}
-    >
-      <input className="text-input" type="email" name="email" placeholder="you@example.com" aria-label="Email address" autoFocus={folded} aria-invalid={state === "bad" || undefined} />
-      <button type="submit" className={`btn btn-${tone}`}>{button}</button>
+    <form className="email-box" method="post" onSubmit={submit}>
+      {folded && <div>Get Odyssey updates by email, including artist reveals.</div>}
+      <input className="text-input" type="email" name="email" autoComplete="email" maxLength={254} required
+        placeholder="you@example.com" aria-label="Email address" autoFocus={folded} readOnly={sending}
+        onInput={() => { setError(""); setDone(false); }} />
+      <button type="submit" className={`btn btn-${tone}`} disabled={sending}>{sending ? "Please wait…" : button}</button>
       <div role="status">
-        {state === "bad" && <p className="label">Check the email address.</p>}
-        {state === "done" && <NotSent />}
+        {error && <p>{error}</p>}
+        {done && <p>{unsubscribing ? "This address is off the newsletter list." : "You’re subscribed."}</p>}
       </div>
     </form>
   );

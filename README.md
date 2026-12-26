@@ -61,6 +61,10 @@ Deploy a Next.js runtime with `bun run build` and `bun run start`.
 
 Set `W3FORM_KEY` before building the site. Use the Web3Forms access key for the marketing inbox. The Contact page passes this public key to the browser, which submits the form directly to Web3Forms. The visitor's email is used as Reply-To. Submissions go to the inbox without a Turso write. After deploying, enable hCaptcha in the form settings in Web3Forms so the provider requires a valid challenge. The Contact page uses the Web3Forms free-plan site key. See [hCaptcha setup](https://docs.web3forms.com/getting-started/customizations/spam-protection/hcaptcha) and [Web3Forms setup](https://docs.web3forms.com/getting-started/installation).
 
+## Newsletter
+
+See [Newsletter setup](docs/NEWSLETTER-SETUP.md).
+
 ## Visitor submissions
 
 After you create the submissions tables, run [the feedback ratings migration](deploy/turso/002-feedback-ratings.sql) in the Turso SQL editor. Run [the press requests migration](deploy/turso/003-press-requests.sql) before opening press applications. Use the same database as the schedule.

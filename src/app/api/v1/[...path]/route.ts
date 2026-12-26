@@ -1,45 +1,59 @@
 import { ApiError, publicAnnouncements, publicArtists, scheduleSnapshot } from "@/lib/fest/db";
 import { apiError, jsonBody, privateJson, publicJson } from "@/lib/fest/http";
+import { subscribeToNewsletter, unsubscribeFromNewsletter } from "@/lib/fest/newsletter";
 import { artistPhoto } from "@/lib/fest/photo";
 
 import { isSubmissionModule, publicFoundItems, submitVisitorForm } from "@/lib/fest/submissions";
 
 type Context = { params: Promise<{ path: string[] }> };
 
-const attempts = new Map<string, number>();
-let windowEnds = 0;
-let totalAttempts = 0;
-
-function limitSubmission(request: Request) {
-  const now = Date.now();
-  if (now >= windowEnds) {
-    attempts.clear();
-    totalAttempts = 0;
-    windowEnds = now + 60_000;
-  }
-  const address = request.headers.get("x-real-ip")?.slice(0, 64);
-  const addressAttempts = address ? attempts.get(address) ?? 0 : 0;
-  if (totalAttempts >= 600 || addressAttempts >= 120) {
-    return privateJson({ message: "Too many submissions. Try again in one minute." }, 429, {
-      "Retry-After": String(Math.ceil((windowEnds - now) / 1000)),
-    });
-  }
-  totalAttempts += 1;
-  if (address) attempts.set(address, addressAttempts + 1);
-  return null;
+function submissionLimiter(globalLimit: number, addressLimit: number) {
+  const attempts = new Map<string, number>();
+  let windowEnds = 0;
+  let totalAttempts = 0;
+  return (request: Request) => {
+    const now = Date.now();
+    if (now >= windowEnds) {
+      attempts.clear();
+      totalAttempts = 0;
+      windowEnds = now + 60_000;
+    }
+    const address = request.headers.get("x-real-ip")?.slice(0, 64);
+    const addressAttempts = address ? attempts.get(address) ?? 0 : 0;
+    if (totalAttempts >= globalLimit || addressAttempts >= addressLimit) {
+      return privateJson({ message: "Too many submissions. Try again in one minute." }, 429, {
+        "Retry-After": String(Math.ceil((windowEnds - now) / 1000)),
+      });
+    }
+    totalAttempts += 1;
+    if (address) attempts.set(address, addressAttempts + 1);
+    return null;
+  };
 }
+
+const limitSubmission = submissionLimiter(600, 120);
+const limitSignup = submissionLimiter(120, 15);
+const limitUnsubscribe = submissionLimiter(120, 15);
 
 export async function POST(request: Request, { params }: Context) {
   try {
     const { path: [module, ...rest] } = await params;
-    if (rest.length || !isSubmissionModule(module) || module === "found-items") throw new ApiError(404, "Route unavailable.");
+    const signup = module === "newsletter" && !rest.length;
+    const unsubscribe = module === "newsletter" && rest.length === 1 && rest[0] === "unsubscribe";
+    const visitorForm = !rest.length && isSubmissionModule(module) && module !== "found-items";
+    if (!signup && !unsubscribe && !visitorForm) throw new ApiError(404, "Route unavailable.");
     if (request.headers.get("sec-fetch-site") === "cross-site") throw new ApiError(403, "Request origin is not allowed.");
     if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
       throw new ApiError(415, "Use JSON request data.");
     }
-    const limited = limitSubmission(request);
+    const limited = (signup ? limitSignup : unsubscribe ? limitUnsubscribe : limitSubmission)(request);
     if (limited) return limited;
-    await submitVisitorForm(module, await jsonBody(request, 16 * 1024));
+    if (unsubscribe) {
+      await unsubscribeFromNewsletter(await jsonBody(request, 1024));
+      return privateJson({ success: true });
+    }
+    if (signup) await subscribeToNewsletter(await jsonBody(request, 1024));
+    if (visitorForm) await submitVisitorForm(module, await jsonBody(request, 16 * 1024));
     return privateJson({ success: true }, 201);
   } catch (error) { return apiError(error); }
 }

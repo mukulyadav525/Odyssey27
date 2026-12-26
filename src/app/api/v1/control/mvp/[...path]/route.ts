@@ -1,6 +1,7 @@
 import { authenticate } from "@/lib/fest/auth";
 import { ApiError, refreshPublicData } from "@/lib/fest/db";
 import { apiError, jsonBody, privateJson } from "@/lib/fest/http";
+import { newsletterRecipients } from "@/lib/fest/newsletter";
 import { artistPhoto } from "@/lib/fest/photo";
 import { saveAnnouncement, saveArtist, saveEvent, saveSession, shiftSchedule, workspace } from "@/lib/fest/staff";
 
@@ -21,6 +22,7 @@ async function handle(request: Request, context: Context) {
     const { path } = await context.params;
     const [module, record, action, session] = path;
     const { method } = request;
+    if (method === "GET" && path.length === 1 && module === "newsletter") return privateJson(await newsletterRecipients());
     if (method === "GET" && path.join("/") === "workspace") return privateJson(await workspace());
     if (method === "GET" && module === "artists" && action === "photo" && path.length === 3) {
       return await artistPhoto(recordId(record), null, true);

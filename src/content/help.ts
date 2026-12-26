@@ -62,7 +62,8 @@ export const terms = [
 
 export const privacyRows = [
   ["Your name, college and phone", "To issue your pass and find you if plans change", "Until the fest accounts close, date to be set"],
-  ["Your email", "For tickets, and news if you said yes", "Until you unsubscribe"],
+  ["Your email", "For tickets", "Retention period to be confirmed"],
+  ["Newsletter email address", "For festival updates you sign up for", "Until you unsubscribe"],
   ["Your request or report and email", "For staff to review it and reply if needed", "Retention period to be confirmed"],
   ["Feedback", "For staff to review the festival", "Retention period to be confirmed"],
   ["Payment status", "To know your pass is paid. We never see your card", "As long as the law asks"],
