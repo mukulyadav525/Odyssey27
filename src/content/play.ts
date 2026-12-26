@@ -1,16 +1,4 @@
-// Treasure Hunt, Photo Booth, Guestbook, Leaderboard, Merchandise and Live Updates.
 // Names, scores and feed items below are samples.
-
-export const hunt = {
-  stops: ["The gate", "The OAT", "Halwai Gali", "Locked", "Locked", "Locked"],
-  startAt: 3,
-  clues: {
-    3: { text: "I’m round, I’m sticky, I’m gone in two bites. Count the counters where I’m made and look under the last.", hint: "Think of the sweet that swims in syrup.", code: "GULA" },
-    4: { text: "Everyone signs me, nobody marks me. I’m quiet by day and full the night before.", hint: "It has more books than people.", code: "BOOK" },
-    5: { text: "Two sticks speak and the whole gate walks. Find where I rest when the baraat stops.", hint: "Listen near the entry.", code: "DHOL" },
-    6: { text: "Four pillars, one roof of flowers, and a stage that ends the wedding. Look behind it.", hint: "The biggest stage on the ground.", code: "JUTI" },
-  } as Record<number, { text: string; hint: string; code: string }>,
-};
 
 export const signatures = [
   { text: "Came for the chaat, stayed for the dhol. My feet still hurt.", from: "Riya, first year" },
@@ -34,9 +22,6 @@ export const boards: Record<string, { note: string; you: string; ranks: Rank[] }
   Colleges: { note: "600 points to reach the top 30", you: "Your college", ranks: [
     { name: "College A", points: 41200 }, { name: "College B", points: 38650 }, { name: "College C", points: 35100 },
     { name: "College D", from: "South Delhi", points: 29800 }, { name: "College E", from: "North Delhi", points: 27450 }, { name: "College F", from: "Noida", points: 22900 } ] },
-  "Treasure hunt": { note: "Two teams are ahead of you", you: "Your team", ranks: [
-    { name: "Juti Chor", points: 600 }, { name: "Team Baraati", points: 550 }, { name: "Momo Line", points: 500 },
-    { name: "Late Guests", from: "Clue 5", points: 450 }, { name: "The Cousins", from: "Clue 4", points: 400 }, { name: "Plus Ones", from: "Clue 4", points: 350 } ] },
 };
 export const pointRules = [
   { points: 20, text: "for each friend who registers" },

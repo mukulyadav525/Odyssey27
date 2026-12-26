@@ -81,11 +81,10 @@ export const rooms: Room[] = [
   },
   {
     name: "Play along",
-    line: "Games, photos and bragging rights.",
+    line: "Photos, notes and bragging rights.",
     wall: "#f0a93b", side: "#2a1650", sideInk: "#fbe8cf", floor: "#5d1004",
     picture: "/img/juti.svg",
     pages: [
-      { name: "Treasure Hunt", href: "/treasure-hunt" },
       { name: "Digital Photo Booth", href: "/photo-booth" },
       { name: "Guestbook", href: "/guestbook", minor: true },
       { name: "Leaderboard", href: "/leaderboard", minor: true },

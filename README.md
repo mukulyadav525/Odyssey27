@@ -34,7 +34,7 @@ All the wording lives in `src/content`, one file per section:
 | `events.ts` | Every event with its day, time, venue, club and prize pool: Schedule, Events, Competitions, Map |
 | `functions.ts` | Event categories, Workshops, Artists, Guests |
 | `getting-here.ts` | Passes, My Passes, Registrations, Accommodation, Travel, Map |
-| `play.ts` | Treasure Hunt, Guestbook, Leaderboard, Merchandise, Live Updates |
+| `play.ts` | Guestbook, Leaderboard, Merchandise, Live Updates |
 | `family.ts` | Team, Ambassador, Sponsors, Press, Shagun |
 | `help.ts` | Contact, FAQs, Feedback, Lost & Found, Emergency and the policies |
 
@@ -61,5 +61,5 @@ Deploy a Next.js runtime with `bun run build` and `bun run start`. See [backend 
 
 - Every form checks its fields, then says that nothing was sent. The place to connect a service is `submit` in `src/components/Form.tsx`.
 - No payments, sign-in or real passes. The QR code is a sample.
-- Guestbook notes are kept only in the browser that wrote them, and treasure hunt progress disappears on reload. Booth photos stay in the browser.
+- Guestbook notes are kept only in the browser that wrote them. Booth photos stay in the browser.
 - Anything labelled draft or sample on a page needs the team's facts.

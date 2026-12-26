@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 // The pieces of a page that come in when they are first seen. The same list stands in motion.css, which hides them until then.
-const PIECES = ".card, .ticket, .slots li, .comp, .facts div, .event-list a, .more-doors a, .people figure, .pins li, .book, .podium li, .ranks li, .feed li, .steps li, .ruled li, .grew li, .ticks li, .tag, .film, .gallery .stamp, .past-row p, .strips, .table li, .route-how li, .accordion > div, .mypass > div, .envelopes > *, .amounts button, .swatches > *, .live-now, .hunt-map, .campus-view, .reach div, .about-numbers div, .they li, .lanyard, .helplines a, .luggage article, .umbrella";
+const PIECES = ".card, .ticket, .slots li, .comp, .facts div, .event-list a, .more-doors a, .people figure, .pins li, .book, .podium li, .ranks li, .feed li, .steps li, .ruled li, .grew li, .ticks li, .tag, .film, .gallery .stamp, .past-row p, .strips, .table li, .route-how li, .accordion > div, .mypass > div, .envelopes > *, .amounts button, .swatches > *, .live-now, .campus-view, .reach div, .about-numbers div, .they li, .lanyard, .helplines a, .luggage article, .umbrella";
 const WATCHED = `main:not(.calm) :is(${PIECES}):not([data-seen], .reveal *, dialog *)`;
 const NUMBERS = ".h-numbers dd, .reach dd, .about-numbers dd, .past-row p strong";
 
