@@ -9,11 +9,11 @@ export function GalleryGrid() {
   const [kind, setKind] = useState("All");
   const [picked, setPicked] = useState<(typeof gallery)[number] | null>(null);
   const viewer = useRef<HTMLDialogElement>(null);
-  const shown = gallery.filter((photo) => kind === "All" || photo.kinds.includes(kind));
+  const shown = gallery.filter((photo) => kind === "All" || photo.year === kind || photo.kinds.includes(kind));
   const step = (way: 1 | -1) => setPicked(shown[(shown.findIndex((photo) => photo === picked) + way + shown.length) % shown.length]);
   return (
     <>
-      <Filters label="Show" options={["All", "On stage", "The crowd", "Artwork"]} value={kind} onChange={setKind} />
+      <Filters label="Show" options={["All", "2024", "2023", "Nirvana Night", "The crowd", "Around campus"]} value={kind} onChange={setKind} />
       <div className="wrap gallery" key={kind}>
         {shown.map((photo) => (
           <button
@@ -28,7 +28,7 @@ export function GalleryGrid() {
         ))}
       </div>
       <dialog ref={viewer} className="viewer" onClick={(event) => event.target === event.currentTarget && viewer.current?.close()} aria-label="Photo" onKeyDown={(event) => { if (event.key === "ArrowRight") step(1); if (event.key === "ArrowLeft") step(-1); }}>
-        {picked && <figure key={picked.src}><img src={picked.src} alt={picked.alt} /><figcaption>{picked.alt}</figcaption></figure>}
+        {picked && <figure key={picked.src}><img src={picked.src} alt={picked.alt} /><figcaption>{picked.alt}, {picked.year}. <a className="link" href={picked.link} target="_blank" rel="noreferrer">Photo: {picked.credit}</a></figcaption></figure>}
         <div className="btns viewer-buttons">
           <button type="button" className="btn btn-cream btn-small" onClick={() => step(-1)}>Previous</button>
           <button type="button" className="btn btn-gold btn-small" onClick={() => viewer.current?.close()}>Close</button>

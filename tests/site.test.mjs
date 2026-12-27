@@ -36,6 +36,12 @@ const routes = Object.entries(JSON.parse(read(".next/app-path-routes-manifest.js
   .filter(([file, address]) => file.endsWith("/page") && !address.includes("[") && !address.startsWith("/_"))
   .map(([, address]) => address);
 
+/** Event pages are made when someone asks for one, so they are not in the build. These are the addresses that exist. */
+const eventPages = new Set([...categories, ...events].map(({ slug }) => `/events/${slug}`));
+
+/** Pages that stay out of the menu on purpose: the staff panel, and the page that newsletter emails link to. */
+const UNLISTED = ["/mvp", "/unsubscribe"];
+
 // Names as git has them. Windows opens Dancer.webp when asked for dancer.webp; the web host will not.
 const inGit = new Set(
   execFileSync("git", ["ls-files", "-z", "public"], { cwd: ROOT, encoding: "utf8" })
@@ -61,7 +67,7 @@ test("every link inside the site leads somewhere", () => {
       links++;
       const [address, section] = href.split("#");
       const target = address.split("?")[0] || page;
-      if (!pages.has(target) && !routes.includes(target) && !inGit.has(target)) problems.add(`${page} links to ${href}, and there is no such page`);
+      if (!pages.has(target) && !routes.includes(target) && !eventPages.has(target) && !inGit.has(target)) problems.add(`${page} links to ${href}, and there is no such page`);
       else if (section && ids.has(target) && !ids.get(target).has(section)) problems.add(`${page} links to ${href}, and that page has no "${section}" section`);
     }
   }
@@ -94,7 +100,7 @@ test("every picture exists, is in git and is spelled the same", () => {
 test("the menu and the site have the same pages", () => {
   const card = new Set(rooms.flatMap((room) => room.pages.map((page) => page.href)));
   const problems = new Set();
-  for (const address of routes) if (!card.has(address)) problems.add(`${address} is a page but is not in the menu. Add it to rooms in src/content/site.ts`);
+  for (const address of routes) if (!card.has(address) && !UNLISTED.includes(address)) problems.add(`${address} is a page but is not in the menu. Add it to rooms in src/content/site.ts`);
   for (const address of card) if (!routes.includes(address)) problems.add(`${address} is in the menu but is not a page`);
   none(problems, "Pages that do not match:");
 });

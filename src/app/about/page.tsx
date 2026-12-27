@@ -27,7 +27,7 @@ export default function About() {
       <dl className="maroon about-numbers">
         {about.numbers.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
       </dl>
-      <section className="wrap section venue">
+      <section className="venue-band"><div className="wrap section venue">
         <Heading text="the venue" />
         <p className="page-sub">Six stops across campus, from the front gate to the last song.</p>
         <ol>
@@ -44,7 +44,7 @@ export default function About() {
           ))}
         </ol>
         <Link className="btn btn-cream" href="/map">Open the campus map</Link>
-      </section>
+      </div></section>
     </Page>
   );
 }

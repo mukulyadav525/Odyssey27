@@ -11,15 +11,15 @@ export const metadata: Metadata = { title: "Sponsors" };
 
 export default function Sponsors() {
   return (
-    <Page tint="red">
+    <Page tint="plum">
       <PageHead title="sponsors" flank="elephants" sub="The families who make this wedding possible." />
       <div className="wrap tiers">
         {sponsorTiers.map((tier) => (
           <Reveal key={tier.tier} className={`tier tier-${tier.tier}`}>
             <h2><Name text={tier.tier} /></h2>
             <div>
-              {tier.logos.map((item) => <div key={item.name} className="plaque"><div className="logo-slot"><img src={item.logo} alt={item.name} /></div></div>)}
-              {Array.from({ length: Math.max(0, tier.frames - tier.logos.length) }, (_, i) => <Link key={i} href="/sponsor-us" className="plaque"><div className="logo-slot">Your logo here</div></Link>)}
+              {tier.logos.map((item) => <div key={item.name} className="stamp"><div className="logo-slot"><img src={item.logo} alt={item.name} /></div></div>)}
+              {Array.from({ length: Math.max(0, tier.frames - tier.logos.length) }, (_, i) => <Link key={i} href="/sponsor-us" className="stamp"><div className="logo-slot">Your logo here</div></Link>)}
             </div>
           </Reveal>
         ))}

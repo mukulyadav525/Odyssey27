@@ -8,9 +8,10 @@ export const days = [
   { day: 2, name: "Day 2" },
 ] as const;
 
-export type Session = { day: 1 | 2; from: string; to: string; venue: string };
+export type Session = { day: 1 | 2; from: string; to: string; venue: string; id?: string; isCancelled?: boolean; sortOrder?: number; startMinute?: number; endMinute?: number };
 
 export type FestEvent = {
+  id?: number;
   slug: string;
   name: string;
   kind: Kind;
@@ -275,10 +276,10 @@ export const minutes = (time: string) => {
 };
 
 /** Everything on one day, in the order it starts. */
-export const running = (day: 1 | 2) =>
-  events
+export const running = (day: 1 | 2, schedule: FestEvent[] = events) =>
+  schedule
     .flatMap((event) => event.sessions.filter((session) => session.day === day).map((session) => ({ event, session })))
-    .sort((a, b) => minutes(a.session.from) - minutes(b.session.from) || minutes(a.session.to) - minutes(b.session.to));
+    .sort((a, b) => (a.session.startMinute ?? minutes(a.session.from)) - (b.session.startMinute ?? minutes(b.session.from)) || (a.session.sortOrder ?? 0) - (b.session.sortOrder ?? 0) || (a.session.endMinute ?? minutes(a.session.to)) - (b.session.endMinute ?? minutes(b.session.to)));
 
 /** Morning before 12, evening from 5 pm. */
 export const partOfDay = (time: string) => (minutes(time) < 720 ? "Morning" : minutes(time) < 1020 ? "Afternoon" : "Evening");

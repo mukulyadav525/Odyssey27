@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Merchandise" };
 
 export default function Merch() {
   return (
-    <Page tint="red" className="merch">
+    <Page tint="red" className="merch solid-nav">
       <section className="gold merch-top">
         <div className="wrap">
           <div className="stack">

@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+import { publicSchedule } from "@/lib/fest/db";
+import { eventViews } from "@/lib/fest/presentation";
 import type { Metadata } from "next";
 import { Page, PageHead } from "@/components/Page";
 import { CompetitionList } from "@/components/pages/CompetitionList";
@@ -8,7 +11,12 @@ export default function Competitions() {
   return (
     <Page tint="red">
       <PageHead title="competitions" flank="elephants" sub="Bring your crew. Bring your college. Leave with the trophy." />
-      <CompetitionList />
+      <Suspense fallback={<p className="wrap" role="status">Loading competitions…</p>}><LiveCompetitions /></Suspense>
     </Page>
   );
+}
+
+async function LiveCompetitions() {
+  const schedule = await publicSchedule();
+  return schedule ? <CompetitionList events={eventViews(schedule)} /> : <p className="wrap">The schedule is temporarily unavailable.</p>;
 }

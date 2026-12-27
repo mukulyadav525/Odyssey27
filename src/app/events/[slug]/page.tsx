@@ -1,25 +1,24 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EventPage } from "@/components/pages/EventPage";
-import { events } from "@/content/events";
+import { Page, PageHead } from "@/components/Page";
 import { categories } from "@/content/functions";
+import { publicSchedule } from "@/lib/fest/db";
+import { eventViews } from "@/lib/fest/presentation";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return [...categories, ...events].map(({ slug }) => ({ slug }));
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const name = categories.find((item) => item.slug === slug)?.name ?? events.find((item) => item.slug === slug)?.name ?? "Event";
-  return { title: name };
+  const name = categories.find((category) => category.slug === slug)?.name
+    ?? (await publicSchedule())?.find((event) => event.slug === slug)?.name;
+  return { title: name ?? "Event" };
 }
 
 export default async function Event({ params }: Props) {
   const { slug } = await params;
-  if (![...categories, ...events].some((item) => item.slug === slug)) notFound();
-  return <EventPage slug={slug} />;
+  const schedule = await publicSchedule();
+  if (!schedule) return <Page tint="indigo"><PageHead title="events" sub="The event list is temporarily unavailable." /></Page>;
+  if (!categories.some((item) => item.slug === slug) && !schedule.some((item) => item.slug === slug)) notFound();
+  return <EventPage slug={slug} events={eventViews(schedule)} />;
 }

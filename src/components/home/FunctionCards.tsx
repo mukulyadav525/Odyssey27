@@ -58,7 +58,7 @@ export function FunctionCards() {
       <div className="fcards-flags" aria-hidden />
       <div className="wrap fcards-head">
         <Heading text="events" />
-        <p>One card for every function, and {events.length} reasons to skip class.</p>
+        <p>One card for every function. Pick the ones you came for.</p>
         <Link className="btn btn-maroon" href="/events">See all events</Link>
       </div>
       <ul ref={list} className="wrap fcards-pile" onFocus={surface}>
@@ -69,8 +69,8 @@ export function FunctionCards() {
 }
 
 function Card({ category, place }: { category: EventCategory; place: number }) {
+  // A few names from the team's plan, with a quiz that runs four times named once. No counts: staff can change the live schedule.
   const all = events.filter((event) => event.kind === category.kind);
-  // A quiz that runs four times is named once.
   const names = [...new Set(all.map((event) => event.name.replace(/ \d$/, "")))];
   return (
     <li style={{ "--i": place } as React.CSSProperties}>
@@ -83,7 +83,7 @@ function Card({ category, place }: { category: EventCategory; place: number }) {
           <h3 className={category.word.length > 8 ? "fcard-long" : undefined}><Word text={category.word} still /></h3>
           <p className="fcard-line">{category.line}</p>
           <p className="fcard-names">{names.slice(0, 4).join(", ")}{names.length > 4 && " and more"}</p>
-          <Link className="btn btn-cream" href={`/events/${category.slug}`}>See all {all.length}<span className="sr"> {category.word} events</span></Link>
+          <Link className="btn btn-cream" href={`/events/${category.slug}`}>See {category.word} events</Link>
         </div>
       </article>
     </li>

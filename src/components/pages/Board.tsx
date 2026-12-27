@@ -13,7 +13,7 @@ export function Board() {
   const { ranks, note, you } = boards[tab];
   return (
     <div className="wrap">
-      <Filters label="Ranking" options={Object.keys(boards)} value={tab} onChange={setTab} />
+      <Filters className="filters-gold" label="Ranking" options={Object.keys(boards)} value={tab} onChange={setTab} />
       <div key={tab} className="board">
         <ol className="podium">
           {ranks.slice(0, 3).map((rank, i) => (

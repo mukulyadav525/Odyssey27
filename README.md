@@ -17,11 +17,11 @@ Read these before changing how anything looks, so the site stays consistent:
 ## Run it
 
 ```
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
-Then open http://localhost:3000. `npm run build` makes the production version and `npm run typecheck` checks the types.
+Then open http://localhost:3000. `bun run build` makes the production version and `bun run typecheck` checks the types.
 
 ## Test it before you push
 
@@ -50,7 +50,7 @@ All the wording lives in `src/content`, one file per section:
 | `events.ts` | Every event with its day, time, venue, club and prize pool: Schedule, Events, Competitions, Map |
 | `functions.ts` | Event categories, Workshops, Artists, Guests |
 | `getting-here.ts` | Passes, My Passes, Registrations, Accommodation, Travel, Map |
-| `play.ts` | Treasure Hunt, Guestbook, Leaderboard, Merchandise, Live Updates |
+| `play.ts` | Guestbook, Leaderboard, Merchandise, Live Updates |
 | `family.ts` | Team, Ambassador, Sponsors, Press, Shagun |
 | `help.ts` | Contact, FAQs, Feedback, Lost & Found, Emergency and the policies |
 
@@ -70,17 +70,27 @@ Pictures are in `public/img`. Keep the file name to replace one everywhere. Team
 
 Titles are drawn from outlines of the team's lettering (`src/lib/glyphs.ts`), so no font file is needed. The letters j, x and z and the numbers were never drawn. A title that uses one is set in DM Sans.
 
-## Put it on the college server
+## Deploy the site
 
-Every push to `main` is checked, built into plain files and saved on the `college-server` branch by `.github/workflows/college-server.yml`. On the server, `deploy/update.sh` fetches that branch into the folder the web server shows. Run it from cron so nobody copies files by hand. If a build fails, the server keeps the last working site. To undo a change, revert it on `main`.
+Deploy a Next.js runtime with `bun run build` and `bun run start`.
 
-That web server shows Home for any address that isn't a file, so `deploy/direct-links.mjs` adds a small script that makes addresses such as `/team/` open the right page.
+## Contact email
 
-The git data is kept outside the folder the web server shows, so visitors can't download it. None of this needs sudo. `STATIC_EXPORT=1 npm run build` makes the same files in `out/` on your computer. The server copy leaves out `public/possibleUsableAssets`, so move a picture to `public/img` before using it on a page.
+Set `W3FORM_KEY` before building the site. Use the Web3Forms access key for the marketing inbox. The Contact page passes this public key to the browser, which submits the form directly to Web3Forms. The visitor's email is used as Reply-To. Submissions go to the inbox without a Turso write. After deploying, enable hCaptcha in the form settings in Web3Forms so the provider requires a valid challenge. The Contact page uses the Web3Forms free-plan site key. See [hCaptcha setup](https://docs.web3forms.com/getting-started/customizations/spam-protection/hcaptcha) and [Web3Forms setup](https://docs.web3forms.com/getting-started/installation).
+
+## Newsletter
+
+See [Newsletter setup](docs/NEWSLETTER-SETUP.md).
+
+## Visitor submissions
+
+After you create the submissions tables, run [the feedback ratings migration](deploy/turso/002-feedback-ratings.sql) in the Turso SQL editor. Run [the press requests migration](deploy/turso/003-press-requests.sql) before opening press applications. Use the same database as the schedule.
+
+Open **Submissions** in `/mvp` to review accommodation requests, ambassador applications, press requests, lost reports and feedback. Use the visitor’s email address to reply to requests and reports. New feedback is anonymous. Its rating report includes all responses in the selected date range. Staff publish found items from this panel and mark them as returned after pickup.
 
 ## Not connected yet
 
-- Every form checks its fields, then says that nothing was sent. The place to connect a service is `submit` in `src/components/Form.tsx`.
+- Other forms check their fields, then say that nothing was sent. The place to connect a service is `submit` in `src/components/Form.tsx`.
 - No payments, sign-in or real passes. The QR code is a sample.
-- Guestbook notes are kept only in the browser that wrote them, and treasure hunt progress disappears on reload. Booth photos stay in the browser.
+- Guestbook notes are kept only in the browser that wrote them. Booth photos stay in the browser.
 - Anything labelled draft or sample on a page needs the team's facts.

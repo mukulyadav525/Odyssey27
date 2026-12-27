@@ -218,8 +218,47 @@
   .fcards-pile { --lip: 1.5rem; --tall: max(39rem, min(52rem, 100svh - 16rem)); gap: 2rem; margin-top: 2.25rem; }
   .fcard-text, .fcard-turned .fcard-text { width: auto; height: auto; margin: 0; padding: 2.9rem 1.5rem 0; align-items: flex-start; text-align: left; }
   .fcard h3, .fcard .fcard-long { font-size: 5.4rem; margin-bottom: -.4rem; } .fcard-line { font-size: 1.6rem; } .fcard-names { font-size: 1.25rem; margin-top: .35rem; } .fcard .btn { margin-top: .9rem; }
-  .fcard-gate, .fcard-turned .fcard-gate { inset: 18.5rem 0 0; transform: none; }
+  .fcard-gate, .fcard-turned .fcard-gate { inset: 20.8rem 0 0; transform: none; }
   .fcard-turned .fcard-view img { transform: none; }
   .fcard-view { mask: url("/img/landing/card-arch-mask.svg") 0 0 / 100% auto no-repeat; } .fcard-view img { object-position: 50% 20%; }
   .fcard-edge { background: url("/img/landing/card-arch.svg") 0 0 / 100% auto no-repeat; }
+}
+
+.h-announcements {
+  padding-block: 3.5rem;
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.h-announcements-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.h-announcements .heading {
+  font-size: clamp(3rem, 7vw, 5rem);
+}
+
+.h-announcements-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: 1rem;
+}
+
+.h-announcements-list:empty {
+  display: none;
+}
+
+.h-announcements-list .card.maroon {
+  border: 1px solid var(--sand);
+}
+
+.h-announcements-list .card.cream .notice-message {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
 }

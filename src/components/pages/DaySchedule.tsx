@@ -2,16 +2,16 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { days, partOfDay, running } from "@/content/events";
+import { days, partOfDay, running, type FestEvent } from "@/content/events";
 import { categoryOf } from "@/content/functions";
 import { prefersStill } from "@/lib/hooks";
 import { Name } from "../Name";
 
-export function DaySchedule() {
+export function DaySchedule({ events }: { events: FestEvent[] }) {
   const [day, setDay] = useState<1 | 2>(1);
   const top = useRef<HTMLDivElement>(null);
   const [part, setPart] = useState("All day");
-  const sessions = running(day);
+  const sessions = running(day, events);
   const parts = ["All day", ...new Set(sessions.map(({ session }) => partOfDay(session.from)))];
   const slots = sessions.filter(({ session }) => part === "All day" || partOfDay(session.from) === part);
 
@@ -38,13 +38,13 @@ export function DaySchedule() {
         {slots.map(({ event, session }) => {
           const category = categoryOf(event);
           return (
-            <li key={event.slug + session.from}>
+            <li key={session.id ?? event.slug + session.from}>
               <Link href={`/events/${event.slug}`} className={`slot tone-${category.tone}`}>
                 <span className="slot-pic"><img src={category.picture} alt="" loading="lazy" /></span>
                 <span className="slot-main">
                   <span className="label"><span className="tag tone-tag">{event.kind}</span> {session.venue}</span>
                   <span className="slot-title"><Name text={event.name} /></span>
-                  <span>{event.line}</span>
+                  <span>{session.isCancelled ? "Cancelled" : event.line}</span>
                 </span>
                 <span className="slot-time">
                   <small>Day {day}, {partOfDay(session.from).toLowerCase()}</small>

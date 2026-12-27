@@ -14,16 +14,18 @@ What was decided, why, and what was tried and dropped. The newest decision wins.
 | The Team page follows the Figma design: arches, a big first row, then teams | Asked for by the team. This wins over the review note to remove the arches | 25 Dec 2026 |
 | Each event category has its own colour and one of three arch shapes | All-purple windows looked the same | 25 Dec 2026 |
 | The menu bar is set in the Odyssey lettering, in lower case, on laptop and phone | As in the Figma design. Asked for by the team | 25 Dec 2026 |
-| Odyssey lettering is for page and section titles and the menu bar only. Event, person and place names are in DM Sans | Names were hard to read in the lettering | 25 Dec 2026 |
-| Events, Sponsors and Contact sit on the red sky. No event page is indigo | The team wanted warmer, brighter backgrounds | 25 Dec 2026 |
+| Every page matches its Figma screen: background, lettering, layout. This replaces the earlier choices to set event names in DM Sans and to put Events, Sponsors and Contact on the red sky | Asked for by the team | 25 Dec 2026, evening |
+| Names of events, passes and places are in the Odyssey lettering again. A name with j, x, z or a number stays in DM Sans | As in Figma | 25 Dec 2026, evening |
+| Events and Contact are indigo and Sponsors is plum, as in Figma. Team stays red | As in Figma; the red Team page was asked for by name | 25 Dec 2026, evening |
+| The Gallery, Past Editions and Aftermovies use 2023 and 2024 posts from the fest's Instagram, with credits. Films open on Instagram and are not hosted here | Asked for by the team; the college server has little space | 25 Dec 2026, evening |
 | Contact opens with common questions, then the form, then Google Maps. No phone number or office list | Team review | 25 Dec 2026 |
-| The 3D campus follows the real campus layout | The first one was a guess. Sangeet Stage and Halwai Gali still need checking | 25 Dec 2026 |
+| The 3D campus is traced from the team's campus map, to scale | Outlines, roads and paths are in `src/content/campus-plan.ts`. Some building heights are estimates. The main stage and Halwai Gali spots still need checking. Keep the OpenStreetMap credit under the map | 25 Dec 2026 |
 | All 42 sessions, venues and prize pools come from the team's plan and live in `src/content/events.ts` | One place to change them, used by Schedule, Events, Competitions and the Map | 23 Dec 2026 |
 | Small colour changes, animations and additions are welcome if they fit the theme | The site should feel alive | 24 Dec 2026 |
 | Home opens with sunset clouds that part by themselves. Replaces the marigold curtain and the separate loading screen | Asked for on the review board. The clouds are the ones in the team's Figma file, in sunset colours. It adds no scrolling, can be skipped and plays once per visit, only when the visit starts on Home. Details in [decision.md](../decision.md) | 25 Dec 2026 |
-| 39 pages in six groups, all in the menu that the hanging cord pulls down, on laptop and phone. The pop-up card stays on Home, and the "All pages" button is gone from the bar, Home and the footer | Too many for the bar, and the cord is part of the wedding | 25 Dec 2026 |
+| 38 pages in six groups, all in the menu that the hanging cord pulls down, on laptop and phone. The pop-up card stays on Home, and the "All pages" button is gone from the bar, Home and the footer | Too many for the bar, and the cord is part of the wedding | 25 Dec 2026 |
 | Home's ornament comes from the team's official Odyssey'27 banner: the lotus gate and its flowered border, the blue elephants and the cloth flags. Only the menu cord and the confetti keep the mirror-work. No marigold flowers, garlands or petals | The team asked for the official artwork, and for the marigolds to go | 27 Dec 2026 |
-| Events on Home are seven invitation cards, one per category, that pile up as you scroll. The `/events` page keeps its windows | The team asked for the events section to be redesigned. Each picture is larger and every card names real events | 27 Dec 2026 |
+| Events on Home are seven invitation cards, one per category, that pile up as you scroll. The `/events` page keeps its windows | The team asked for the events section to be redesigned. Each picture is larger and every card names a few real events. Home shows no event counts, because staff can change the live schedule | 27 Dec 2026 |
 | Home gets a few quiet scroll movements: the gate closes in around the invitation, the opening line lights up word by word, and past artists' names are pushed sideways by the scroll | Ideas from [Olivier Larose's tutorials](https://blog.olivierlarose.com/), asked for by the team and written from scratch | 27 Dec 2026 |
 | Changes to Home's design are made in Figma first, and the site follows. The page and its artwork are in the [landing Figma file](https://www.figma.com/design/iGGKIV5jjwYdhh2r3Yi51T) | So the design can be changed as vectors | 26 Dec 2026 |
 | The pop-up card on Home is the first version's: solid coloured walls, a plain list of pages, a figure and rooftops standing inside, on a purple dusk sky. The previous and next buttons stand on either side of the card | Asked for by the team after trying the Figma-style card below | 25 Dec 2026 |
@@ -73,6 +75,6 @@ Prize pools, timings, venues and official contact addresses are fine.
 
 ## Still needed from the team
 
-Pass names, prices and refund rules. Workshop details. Artists and guests. The remaining team photos. Sponsor logos. Full-size past photos. Aftermovie links. The campus plan. An institute review of the privacy and conduct pages. Until then these stay marked as draft or sample.
+Pass names, prices and refund rules. Workshop details. Artists and guests. The remaining team photos. Sponsor logos. An institute review of the privacy and conduct pages. Until then these stay marked as draft or sample.
 
 Forms, payments, passes, sign-in and shared guestbook notes also need real services behind them.

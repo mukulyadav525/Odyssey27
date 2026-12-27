@@ -28,7 +28,7 @@ Movement should feel like a well-run wedding: lively, never clumsy. It comes fro
 | Event cards stick near the top and the next one is laid over them, while the ones below sink back | `src/components/home/FunctionCards.tsx`, `home.css` |
 | Mirror-work cord that pulls the menu down | `src/components/Shell.tsx`, `Menu.tsx`, `globals.css` |
 | Pop-up card that unfolds into six rooms | `src/components/PopupCard.tsx`, `globals.css` |
-| 3D campus you can turn and walk | `src/components/pages/CampusMap.tsx`, `campus-scene.ts` |
+| 3D campus you can turn and walk | `src/components/pages/CampusMap.tsx`, `campus-scene.ts`, `campus-shapes.ts` |
 | The next page opens through the arch | `src/components/Motion.tsx`, `motion.css` |
 | Cards lean towards the pointer (class `tilt`) | `src/components/Motion.tsx` |
 | Confetti when something is sent or won (`shower`, `showerFrom`) | `src/components/Motion.tsx` |
