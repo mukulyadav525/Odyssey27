@@ -266,7 +266,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .wall nav.many a { min-height: 2.6rem; font-size: 1.55rem; }
 .wall nav svg { width: 1.7rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--out); }
 @media (hover: hover) and (pointer: fine) { .wall nav a:hover svg { transform: translateX(.5rem); } .wall nav a:hover { border-color: currentColor; } }
-.quad-floor { width: calc(var(--w) * .985); height: calc(var(--w) * .985); left: 0; top: 0; transform-origin: 0 0; transform: rotateY(-45deg) rotateX(90deg); background: conic-gradient(rgb(120 20 30 / .3) 25%, transparent 0 50%, rgb(120 20 30 / .3) 0 75%, transparent 0) 0 0 / 7rem 7rem, var(--floor); opacity: 0; transition: opacity .35s .55s; }
+.quad-floor { width: calc(var(--w) * .985); height: calc(var(--w) * .985); left: 0; top: 0; transform-origin: 0 0; transform: rotateY(-45deg) rotateX(90deg); background: radial-gradient(circle at 0 0, transparent 0 34%, rgb(240 169 59 / .55) 34.2% 35%, transparent 35.2% 38%, rgb(120 20 30 / .28) 38.2% 47%, transparent 47.2% 50%, rgb(240 169 59 / .55) 50.2% 51%, transparent 51.2%), var(--floor); opacity: 0; transition: opacity .35s .55s; }
 .is-open .quad-floor { opacity: 1; }
 .stand { bottom: 0; transform-origin: 50% 100%; transition: transform .8s var(--out) .75s, opacity .2s .75s; max-width: none; opacity: 0; }
 .stand-roofs { width: calc(var(--w) * .62); left: calc(var(--w) * -.31); transform: translateZ(calc(var(--w) * .31)) rotateX(82deg); }
