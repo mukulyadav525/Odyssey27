@@ -89,7 +89,7 @@ Two earlier ideas, not used on the site: the [palace opening](team-screens/earli
 
 ## Posts
 
-[Banner](posts/banner.webp), [Odyssey is back](posts/odyssey-is-back.webp), and the calls for [ambassadors](posts/call-for-ambassadors.webp), [judges](posts/call-for-judges.webp) and [influencers](posts/call-for-influencers.webp). Posts use a maroon and cream look of their own. Don't mix it into the site.
+[Banner](posts/banner.webp), [Odyssey is back](posts/odyssey-is-back.webp), and the calls for [ambassadors](posts/call-for-ambassadors.webp), [judges](posts/call-for-judges.webp) and [influencers](posts/call-for-influencers.webp). Posts use a maroon and cream look of their own. Home uses four things from the banner: the lotus border, the elephants, the cloth flags and the clouds. Leave the rest of the look to the posts.
 
 ## Left out on purpose
 

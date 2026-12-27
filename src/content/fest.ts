@@ -12,7 +12,7 @@ export const about = {
 };
 
 export const venue = [
-  { name: "swagat dwaar", text: "The wedding gate. Marigold torans, live dhol and the day’s schedule on screen.", picture: "/img/baraat.webp", fit: "contain" },
+  { name: "swagat dwaar", text: "The wedding gate. Mirror-work torans, live dhol and the day’s schedule on screen.", picture: "/img/baraat.webp", fit: "contain" },
   { name: "the functions", text: "Sagai, a Mehfil evening and Sangeet Night. The build-up starts before the fest does.", picture: "/img/dance.webp" },
   { name: "the mandap", text: "The main stage on the ground, home to the flagship competitions.", picture: "/img/past2.webp" },
   { name: "halwai gali", text: "A food street laid out like a wedding buffet: chaat, regional plates and dessert.", picture: "/img/food.webp" },

@@ -59,21 +59,21 @@ const figureFragment = /* glsl */ `
   }
 `;
 
-const petalVertex = /* glsl */ `
+const foilVertex = /* glsl */ `
   attribute vec3 aPlace; attribute vec4 aSeed;
   uniform float uTime, uGold; uniform vec2 uSpread;
-  varying vec2 vUv; varying float vLight; varying float vTone;
+  varying vec2 vUv; varying float vLight; varying float vTone; varying float vKind;
   void main() {
-    vUv = uv; vTone = aSeed.x;
+    vUv = uv; vTone = aSeed.x; vKind = aSeed.z;
     float t = uTime * (0.55 + aSeed.y * 0.5) + aSeed.z * 60.0;
-    // Cup the petal, then tumble it around its own axis.
-    vec3 p = position; p.z = (p.x * p.x * 0.9 + p.y * p.y * 0.35);
+    // Each piece is flat and tumbles around its own axis.
+    vec3 p = position;
     vec3 axis = normalize(vec3(aSeed.x - 0.5, aSeed.w - 0.3, aSeed.y - 0.5) + 0.001);
     float c = cos(t), s = sin(t);
     p = p * c + cross(axis, p) * s + axis * dot(axis, p) * (1.0 - c);
     vec3 n = vec3(0.0, 0.0, 1.0); n = n * c + cross(axis, n) * s + axis * axis.z * (1.0 - c);
-    vLight = 0.72 + 0.28 * abs(n.z) + 0.10 * n.y;
-    // A few petals at sunset, and a proper shower once the light turns golden.
+    vLight = 0.80 + 0.20 * abs(n.z) + 0.35 * pow(abs(n.y), 6.0);
+    // A few pieces at sunset, and a proper shower once the light turns golden.
     float shown = smoothstep(aSeed.w * 0.8 - 0.25, aSeed.w * 0.8, uGold);
     float depth = aPlace.z;
     float fall = fract(aPlace.y - uTime * (0.022 + aSeed.y * 0.018));
@@ -82,22 +82,28 @@ const petalVertex = /* glsl */ `
     // The shower keeps to the sides, so the invitation in the middle stays readable.
     shown *= mix(1.0, smoothstep(0.42, 0.72, abs(side)), uGold);
     vec3 at = vec3(side * depth * uSpread.x + sin(t * 0.7) * 0.35, (fall * 2.5 - 1.25) * depth * uSpread.y, -depth);
-    gl_Position = projectionMatrix * viewMatrix * vec4(at + p * (0.17 + aSeed.w * 0.11) * shown, 1.0);
+    gl_Position = projectionMatrix * viewMatrix * vec4(at + p * (0.15 + aSeed.w * 0.09) * shown, 1.0);
   }
 `;
 
-const petalFragment = /* glsl */ `
-  varying vec2 vUv; varying float vLight; varying float vTone;
+const foilFragment = /* glsl */ `
+  varying vec2 vUv; varying float vLight; varying float vTone; varying float vKind;
   void main() {
     vec2 p = vUv * 2.0 - 1.0;
-    float width = 0.62 * sqrt(max(0.0, 1.0 - p.y * p.y)) * (0.82 + 0.28 * p.y);
-    float edge = fwidth(p.x) * 1.5;
-    float alpha = smoothstep(edge, -edge, abs(p.x) - width);
+    // The three shapes drawn in Figma: a foil diamond, a foil strip and a round mirror with a brass rim.
+    float diamond = abs(p.x) / 0.62 + abs(p.y) - 0.96;
+    float strip = max(abs(p.x) - 0.26, abs(p.y) - 0.92);
+    float round = length(p) - 0.62;
+    float away = vKind < 0.45 ? diamond : vKind < 0.75 ? strip : round;
+    float edge = fwidth(away);
+    float alpha = 1.0 - smoothstep(-edge, edge, away);
     if (alpha < 0.01) discard;
-    vec3 marigold = mix(vec3(0.98, 0.70, 0.18), vec3(0.95, 0.47, 0.13), step(0.4, vTone));
-    vec3 colour = mix(marigold, vec3(0.80, 0.10, 0.27), step(0.68, vTone));
-    colour *= vLight * (0.86 + 0.18 * p.y);
-    gl_FragColor = vec4(colour * alpha, alpha);
+    vec3 foil = mix(vec3(0.94, 0.66, 0.23), vec3(1.0, 0.82, 0.48), step(0.36, vTone));
+    foil = mix(foil, vec3(0.65, 0.07, 0.23), step(0.58, vTone));
+    foil = mix(foil, vec3(1.0, 0.95, 0.86), step(0.88, vTone)) * vLight;
+    vec3 glass = mix(vec3(0.86, 0.92, 0.94), vec3(1.0), smoothstep(0.02, -0.02, abs(p.x + p.y * 0.9) - 0.14));
+    vec3 mirror = mix(vec3(0.66, 0.34, 0.05), glass, smoothstep(0.03, -0.03, length(p) - 0.44));
+    gl_FragColor = vec4((vKind < 0.75 ? foil : mirror) * alpha, alpha);
   }
 `;
 
@@ -170,7 +176,7 @@ export async function createHeroScene(canvas: HTMLCanvasElement): Promise<HeroSc
   const leftElephant = add(picture(figureFragment, elephantMap), 5);
   const rightElephant = add(picture(figureFragment, elephantMap), 5);
   (leftElephant.material as ShaderMaterial).side = DoubleSide;
-  add(new ShaderMaterial({ vertexShader: petalVertex, fragmentShader: petalFragment, uniforms: { uTime: time, uGold: gold, uSpread: spread }, side: DoubleSide, ...premultiplied }), 6, swarm(190, 16, 40, 7, 4));
+  add(new ShaderMaterial({ vertexShader: foilVertex, fragmentShader: foilFragment, uniforms: { uTime: time, uGold: gold, uSpread: spread }, side: DoubleSide, ...premultiplied }), 6, swarm(190, 16, 40, 7, 1));
 
   let target = 0, progress = 0;
   const pointer = new Vector2(), eased = new Vector2();

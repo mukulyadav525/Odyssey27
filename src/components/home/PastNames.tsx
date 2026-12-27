@@ -36,8 +36,8 @@ export function PastNames() {
       </div>
       <div className={`h-past-show ${paused ? "paused" : ""}`}>
         <div className="names">
-          <Marquee copies={2} seconds={70}>{names(pastArtists.slice(0, half))}</Marquee>
-          <Marquee copies={2} seconds={80} back>{names(pastArtists.slice(half))}</Marquee>
+          <div className="pushed"><Marquee copies={2} seconds={70}>{names(pastArtists.slice(0, half))}</Marquee></div>
+          <div className="pushed pushed-back"><Marquee copies={2} seconds={80} back>{names(pastArtists.slice(half))}</Marquee></div>
         </div>
         <div className="photos">
           <Marquee copies={6} seconds={120}>

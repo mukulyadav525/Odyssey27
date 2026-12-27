@@ -228,52 +228,52 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .chips input:focus-visible + span { outline: 3px solid var(--rani); outline-offset: 2px; }
 .cream :focus-visible, .gold :focus-visible { outline-color: var(--rani); }
 
-/* Pop-up card. --u is how wide one wall looks from the front. The wall itself is 1.414 times as long, because it stands at 45 degrees,
-   so what is on it is stretched by the same amount and reads at its normal width. */
-.popup { --u: 30rem; --w: calc(var(--u) * 1.41421); --h: 22.5rem; --fold: -90deg; width: 100%; }
-.popup.is-open { --fold: -45deg; }
-.popup-view { position: relative; }
-.popup-stage { height: 52rem; perspective: 320rem; perspective-origin: 50% 40%; touch-action: pan-y; user-select: none; }
+/* Pop-up card */
+.popup { --w: 41rem; --h: 33rem; width: 100%; }
+.popup-stage { height: 54rem; perspective: 150rem; perspective-origin: 50% 20%; touch-action: pan-y; user-select: none; }
 .popup-card, .quad { position: absolute; transform-style: preserve-3d; }
-.popup-card { left: 50%; top: 29.8rem; transform: translateX(calc(var(--w) / 2)) rotateX(-17.5deg) rotateY(calc(-78deg + var(--turn))); transition: transform 1.15s var(--inout); }
-.is-open .popup-card { transform: translateX(0) rotateX(-17.5deg) rotateY(var(--turn)); }
+.popup-card { left: 50%; top: 37rem; transform: translateX(calc(var(--w) / 2)) rotateX(-20deg) rotateY(calc(-78deg + var(--turn))); transition: transform 1.15s var(--inout); }
+.is-open .popup-card { transform: translateZ(-14rem) rotateX(-20deg) rotateY(var(--turn)); }
 .quad { transform: rotateY(var(--at)); }
 .quad > * { position: absolute; backface-visibility: hidden; }
-.wall { left: 0; bottom: 0; width: var(--u); height: var(--h); transform-origin: 0 50%; background: #f4e3cb; transition: transform 1.15s var(--inout), opacity .3s; }
-.wall-right { transform: rotateY(var(--fold)) scaleX(1.41421); }
-.wall-left { transform: rotateY(calc(-180deg - var(--fold))) translateX(var(--w)) rotateY(180deg) scaleX(1.41421); }
-.wall-windows { position: absolute; top: 1.4rem; width: 11.5rem; fill: none; stroke: #8d6d80; stroke-width: 1.6; opacity: .6; }
-.wall-left .wall-windows { left: 1.4rem; } .wall-right .wall-windows { right: 1.4rem; }
-.wall-room { position: absolute; inset: 0; border-top: 1.1rem solid; opacity: 0; transition: opacity .45s .2s; }
-.is-open .front .wall-room { opacity: 1; }
-.wall-left .wall-room { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 1.5rem 2rem 1.9rem; }
-.wall h3 { font-size: calc(var(--size) * var(--u) / 30); }
-.wall h3 .word { flex-wrap: nowrap; }
-.wall p { font-size: 1.6rem; font-weight: 500; line-height: 1.3; margin-top: .9rem; }
-.wall nav { height: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; padding: 1.3rem; }
-.wall nav a { display: grid; place-items: center; text-align: center; text-decoration: none; padding: .3rem .8rem; border-radius: .9rem; font-weight: 700; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.01em; transition: transform .2s var(--out); }
-.wall nav.many { grid-template-columns: repeat(3, 1fr); gap: .65rem; }
-.wall nav.many a { font-size: 1.25rem; padding: .3rem .4rem; }
-.wall nav a:active { transform: scale(.97); }
-.wall nav a:focus-visible { outline-color: currentColor; outline-offset: -6px; border-radius: .9rem; }
-@media (hover: hover) and (pointer: fine) { .wall nav a:hover { transform: scale(1.035); } }
-.wall-cover { width: var(--w); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; font-size: 3.6rem; background: var(--ink); color: var(--gold); box-shadow: inset 0 0 0 .9rem var(--ink), inset 0 0 0 1.1rem var(--gold); transform: rotateY(calc(-180deg - var(--fold))) translateX(var(--w)) rotateY(180deg) translateZ(1px); }
-.wall-cover img { width: 9rem; }
-.is-open .wall-cover { opacity: 0; transition: transform 1.15s var(--inout), opacity .3s .35s; visibility: hidden; transition-property: transform, opacity, visibility; }
-.quad-floor { width: var(--w); height: var(--w); left: 0; top: 0; transform-origin: 0 0; transform: rotateY(-45deg) rotateX(90deg); background: #e9d3b6; opacity: 0; transition: opacity .35s .55s; }
+.wall { left: 0; bottom: 0; width: var(--w); height: var(--h); transform-origin: 0 50%; padding: 2.75rem; transition: transform 1.15s var(--inout), opacity .3s; display: flex; flex-direction: column; }
+.wall-right { transform: rotateY(-90deg); border-radius: 0 1.25rem 0 0; }
+.wall-left { transform: rotateY(-90deg) translateX(var(--w)) rotateY(180deg); border-radius: 1.25rem 0 0 0; align-items: flex-start; }
+.wall-cover { background: var(--ink); color: var(--gold); transform: rotateY(-90deg) translateX(var(--w)) rotateY(180deg) translateZ(1px); align-items: center; justify-content: center; gap: 2rem; font-size: 4rem; border-radius: 1.25rem 0 0 0; box-shadow: inset 0 0 0 1.1rem var(--ink), inset 0 0 0 1.3rem var(--gold); }
+.wall-cover img { width: 15rem; }
+.is-open .wall-right { transform: rotateY(-45deg); }
+.is-open .wall-left { transform: rotateY(-135deg) translateX(var(--w)) rotateY(180deg); }
+.is-open .wall-cover { transform: rotateY(-45deg) translateX(var(--w)) rotateY(180deg) translateZ(1px); }
+.wall-cover { transition: transform 1.15s var(--inout), opacity .1s; }
+.is-open .wall-cover { opacity: 0; transition: transform 1.15s var(--inout), opacity .15s 1s; }
+.wall::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; }
+.wall-left::after { background: linear-gradient(to left, rgb(30 5 40 / .42), transparent 42%); }
+.wall-right::after { background: linear-gradient(to right, rgb(60 10 10 / .3), transparent 36%); }
+.wall h3 { font-size: 4.9rem; max-width: 33rem; }
+.wall h3 .word { gap: .5rem .24em; }
+.wall p { font-size: 1.75rem; max-width: 24rem; margin-top: 1rem; }
+.wall-arch { position: absolute; inset: 1.1rem; border: 2px solid currentColor; opacity: .3; border-radius: .8rem; }
+.wall nav { display: grid; margin-left: 4.5rem; gap: 0; }
+.wall nav a { display: flex; align-items: center; justify-content: space-between; min-height: 3.65rem; text-decoration: none; font-weight: 700; font-size: 1.9rem; letter-spacing: -.01em; border-bottom: 1.5px solid color-mix(in srgb, currentColor 32%, transparent); }
+.wall nav.many a { min-height: 2.6rem; font-size: 1.55rem; }
+.wall nav svg { width: 1.7rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--out); }
+@media (hover: hover) and (pointer: fine) { .wall nav a:hover svg { transform: translateX(.5rem); } .wall nav a:hover { border-color: currentColor; } }
+.quad-floor { width: calc(var(--w) * .985); height: calc(var(--w) * .985); left: 0; top: 0; transform-origin: 0 0; transform: rotateY(-45deg) rotateX(90deg); background: conic-gradient(rgb(120 20 30 / .3) 25%, transparent 0 50%, rgb(120 20 30 / .3) 0 75%, transparent 0) 0 0 / 7rem 7rem, var(--floor); opacity: 0; transition: opacity .35s .55s; }
 .is-open .quad-floor { opacity: 1; }
-.quad-floor-room { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity .45s .2s; }
-.is-open .front .quad-floor-room { opacity: 1; }
-.quad-floor-room img { width: 60%; opacity: .62; mask: radial-gradient(circle closest-side, #000 88%, transparent 98%); }
-.stand { --stand-w: 18.5rem; bottom: 0; width: var(--stand-w); left: calc(var(--stand-w) / -2); max-width: none; transform-origin: 50% 100%; transform: translateZ(calc(var(--u) * 1.58)) rotateX(82deg); opacity: 0; transition: transform .3s var(--out), opacity .2s; }
-.is-open .front .stand { transform: translateZ(calc(var(--u) * 1.58)); opacity: 1; transition: transform .8s var(--out) .8s, opacity .2s .8s; }
-.fig-1 { --stand-w: 14rem; } .fig-2 { --stand-w: 20rem; } .fig-3 { --stand-w: 17rem; } .fig-4 { --stand-w: 11rem; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 20%; border: .4rem solid var(--ivory); border-bottom-width: .5rem; border-radius: 50% 50% 0 0 / 42% 42% 0 0; } .fig-5 { --stand-w: 13rem; }
-.popup .round { position: absolute; top: 32.4rem; background: var(--gold); }
-.popup .round svg { width: 2rem; stroke-width: 3; }
-.popup-back { left: max(1.25rem, 50% - var(--u) * 1.65); } .popup-next { right: max(1.25rem, 50% - var(--u) * 1.65); }
-@media (hover: hover) and (pointer: fine) { .popup .round:hover { background: var(--cream); } }
-.popup .pill { background: var(--night); }
-.popup .pill[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); }
+.stand { bottom: 0; transform-origin: 50% 100%; transition: transform .8s var(--out) .75s, opacity .2s .75s; max-width: none; opacity: 0; }
+.stand-roofs { width: calc(var(--w) * .62); left: calc(var(--w) * -.31); transform: translateZ(calc(var(--w) * .31)) rotateX(82deg); }
+.stand-figure { width: 23rem; left: -20.5rem; transform: translateZ(calc(var(--w) * .56)) rotateX(82deg); }
+.fig-1 { width: 18rem; left: -18rem; } .fig-3 { width: 19rem; left: -19rem; } .fig-4 { width: 13rem; left: -16rem; }
+.quad .wall > * { transition: opacity .35s .3s; }
+.quad:not(.front) .wall:not(.wall-cover) > * { opacity: 0; }
+.quad:not(.front) .stand { opacity: .001; transition-delay: .5s; }
+.is-open .stand { opacity: 1; }
+.is-open .stand-roofs { transform: translateZ(calc(var(--w) * .31)); }
+.is-open .stand-figure { transform: translateZ(calc(var(--w) * .56)); transition-delay: .9s; }
+/* The two buttons stand beside the walls, above the corners of the floor. */
+.popup-view { position: relative; }
+.popup .round { position: absolute; z-index: 2; top: 19rem; }
+.popup-back { left: max(1.25rem, 50% - 46rem); } .popup-next { right: max(1.25rem, 50% - 46rem); }
 .popup-controls { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-top: 2.4rem; flex-wrap: wrap; position: relative; z-index: 2; }
 .popup-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 92rem; margin: 0 auto; }
 .popup-list nav { background: var(--night); color: var(--cream); border-radius: 1.5rem; padding: 2rem 2.25rem; }
@@ -288,7 +288,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
 /* Smaller screens. The design is laptop first; this keeps every page readable below that. */
 /* The menu lettering is wide, so small windows close the gaps. */
-@media (min-width: 861px) and (max-width: 1000px) { .nav { padding-inline: 1.75rem; gap: 1.25rem; } .nav nav { gap: 1.4rem; } .nav nav a, .nav-pass { font-size: 1.9rem; } .nav-pass { padding: 0 1.5rem; } }
+@media (min-width: 861px) and (max-width: 1000px) { .nav { padding-inline: 1.75rem; gap: 1.25rem; } .nav nav { gap: 1.4rem; } .nav nav a, .nav-pass { font-size: 1.9rem; } .nav-pass { padding: 0 1.5rem; } .footer-top { gap: 3rem; } }
 @media (max-width: 860px) {
   html { font-size: 11.5px; }
   :root { --gutter: 1.75rem; }
@@ -313,8 +313,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .footer-top { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
   .footer-links { gap: 0 3rem; justify-content: start; } .footer-links a, .footer-small a { min-height: 44px; }
   .popup-list { grid-template-columns: 1fr; }
-  .popup { --u: min(15.4rem, 43.5vw); --h: 32rem; } .popup-stage { height: 47rem; } .popup-card { top: 36.5rem; }
-  .wall-windows { width: 6rem; top: 1rem; } .wall-room { border-top-width: .8rem; } .wall-left .wall-room { padding: 1.25rem 1rem 2.5rem; }
-  .wall p { font-size: 1.35rem; } .wall nav, .wall nav.many { grid-template-columns: 1fr; gap: .5rem; padding: .7rem; } .wall nav a, .wall nav.many a { font-size: 1.25rem; border-radius: .7rem; } .wall nav.many { gap: .35rem; } .wall nav.many a { font-size: 1.17rem; padding: .2rem; }
-  .stand { scale: .55; } .popup .round { top: auto; bottom: .5rem; }
+  .popup { --w: 21rem; --h: 30rem; }
+  .wall { padding: 1.5rem; } .wall h3 { font-size: 2.8rem; } .wall p { font-size: 1.4rem; } .wall nav { margin-left: 1rem; } .wall nav a { font-size: 1.4rem; }
+  .stand-figure { display: none; }
+  .popup .round { top: auto; bottom: 2rem; }
 }

@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { setWord } from "@/lib/word";
 
-type Look = "Shades" | "Safa" | "Garland" | "Umbrella";
+type Look = "Shades" | "Safa" | "Mirrors" | "Umbrella";
 type Spot = { x: number; y: number; size: number };
 
 const W = 1200, H = 1040;
-const LOOKS: Look[] = ["Shades", "Safa", "Garland", "Umbrella"];
+const LOOKS: Look[] = ["Shades", "Safa", "Mirrors", "Umbrella"];
 const BACKDROPS = [["Rani", "#a6133a"], ["Indigo", "#302849"], ["Marigold", "#f0a93b"], ["Pink", "#c56a90"]];
 // Where each look sits on the dancer. Visitors can drag them anywhere.
-const START: Record<Look, Spot> = { Shades: { x: 545, y: 232, size: 150 }, Safa: { x: 580, y: 150, size: 220 }, Garland: { x: 620, y: 470, size: 230 }, Umbrella: { x: 880, y: 250, size: 400 } };
+const START: Record<Look, Spot> = { Shades: { x: 545, y: 232, size: 150 }, Safa: { x: 580, y: 150, size: 220 }, Mirrors: { x: 620, y: 470, size: 230 }, Umbrella: { x: 880, y: 250, size: 400 } };
 
 function drawLook(pen: CanvasRenderingContext2D, look: Look, { x, y, size }: Spot, umbrella: HTMLImageElement | null) {
   pen.save();
@@ -38,11 +38,23 @@ function drawLook(pen: CanvasRenderingContext2D, look: Look, { x, y, size }: Spo
     for (const lift of [-22, -6, 11, 27]) { pen.beginPath(); pen.moveTo(-43, lift + 8); pen.quadraticCurveTo(0, lift - 28, 41, lift - 2); pen.stroke(); }
     pen.fillStyle = "#fbe8cf";
     pen.beginPath(); pen.arc(2, -10, 7, 0, 7); pen.fill();
-  } else if (look === "Garland") {
-    for (let i = 0; i < 19; i++) {
-      const angle = Math.PI * (1.03 - (i / 18) * 1.06);
-      pen.fillStyle = i % 2 ? "#f0a93b" : "#e0701f";
-      pen.beginPath(); pen.arc(Math.cos(angle) * 46, Math.sin(angle) * 62 - 24, 8.5, 0, 7); pen.fill();
+  } else if (look === "Mirrors") {
+    // Silk cord strung with mirrors, a bead between each pair and a tassel at the bottom.
+    const at = (i: number) => { const angle = Math.PI * (1.03 - (i / 16) * 1.06); return [Math.cos(angle) * 46, Math.sin(angle) * 62 - 24] as const; };
+    const dot = (x: number, y: number, r: number, colour: string) => { pen.fillStyle = colour; pen.beginPath(); pen.arc(x, y, r, 0, 7); pen.fill(); };
+    pen.fillStyle = "#a6133a";
+    pen.beginPath(); pen.moveTo(-5, 44); pen.lineTo(5, 44); pen.lineTo(10, 70); pen.lineTo(5, 67); pen.lineTo(0, 71); pen.lineTo(-5, 67); pen.lineTo(-10, 70); pen.closePath(); pen.fill();
+    pen.strokeStyle = "#a6133a";
+    pen.lineWidth = 3;
+    pen.beginPath();
+    for (let i = 0; i <= 16; i++) pen.lineTo(...at(i));
+    pen.stroke();
+    for (let i = 0; i <= 16; i++) {
+      const [px, py] = at(i);
+      if (i % 2) { dot(px, py, 4, "#a6133a"); continue; }
+      dot(px, py, 8.5, "#a8560d"); dot(px, py, 7.4, "#f0a93b"); dot(px, py, 5, "#dcebf0");
+      pen.strokeStyle = "#fff"; pen.lineWidth = 1.6;
+      pen.beginPath(); pen.moveTo(px - 2.6, py + 1.4); pen.lineTo(px + 1.4, py - 2.6); pen.stroke();
     }
   } else if (umbrella) {
     pen.drawImage(umbrella, -50, -50, 100, (100 * umbrella.naturalHeight) / umbrella.naturalWidth);
@@ -277,7 +289,7 @@ function LookIcon({ look }: { look: Look }) {
     const pen = canvas.current?.getContext("2d");
     if (!pen || look === "Umbrella") return;
     pen.clearRect(0, 0, 240, 180);
-    drawLook(pen, look, { x: 120, y: look === "Garland" ? 86 : 92, size: look === "Shades" ? 190 : 150 }, null);
+    drawLook(pen, look, { x: 120, y: look === "Mirrors" ? 66 : 92, size: look === "Shades" ? 190 : 150 }, null);
   }, [look]);
   return look === "Umbrella" ? <img src="/img/umbrella.webp" alt="" /> : <canvas ref={canvas} width={240} height={180} aria-hidden />;
 }

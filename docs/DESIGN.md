@@ -6,22 +6,23 @@ How Band Baaja Odyssey should look and sound. Read this before you add or change
 
 - **Figma, the page this site is based on:** [Claude Web Dev - On Same theme](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2430-30692)
 - **Figma, the design team's original screens:** [Claude Web Dev](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2401-2) (Home, Schedule, Team, Gallery)
-- **Figma, artwork made for the landing page:** [Odyssey'27 landing assets](https://www.figma.com/design/iGGKIV5jjwYdhh2r3Yi51T) (clouds, cord, countdown plate, toran, haveli, bandhani)
+- **Figma, Home and its artwork:** [Odyssey'27 landing assets](https://www.figma.com/design/iGGKIV5jjwYdhh2r3Yi51T). "Home page design" has every part of Home, 1920 wide, with the menu, footer and pop-up card. "Landing assets" has the artwork as components (clouds, cord, countdown plate, toran, haveli, bandhani) and the mirror-work they are built from It still shows Home as it was on 26 December, before the lotus gate and the event cards
+- **Figma, the official artwork:** [Odyssey'27](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF), page "WebDev". The banner's border, elephants, flags and clouds on Home come from here
 
 Pictures of every page design, the pop-up card, the lettering and the artwork are saved in [`docs/figma`](figma/README.md).
 
 What a link opens depends on the Figma file's sharing setting. Ask the design team if you can't get in.
 
-Figma is the source for artwork, lettering, colours and the list of pages. The site is **not** a frame-by-frame copy of it. Where the two differ, the live site and this guide win.
+Change Home's design in Figma first, then the site. For the other pages, Figma is the source for artwork, lettering, colours and the list of pages, and the site is **not** a frame-by-frame copy of it. Where the two differ, the live site and this guide win.
 
 Reference shots of the approved look are in [`docs/reference`](reference):
 
 | Shot | What to notice |
 | --- | --- |
 | [home-sunset.jpg](reference/home-sunset.jpg) | The opening: painted sky, rooftops, wordmark, nothing else fighting for attention |
-| [home-golden.jpg](reference/home-golden.jpg) | The same scene after scrolling: golden light, toran, invitation and countdown |
-| [events-haveli.jpg](reference/events-haveli.jpg) | The haveli front, one shuttered window per event category |
-| [popup-card.jpg](reference/popup-card.jpg) | The pop-up card on Home: one room in colour, the rest bare paper |
+| [home-golden.jpg](reference/home-golden.jpg) | The same scene after scrolling: golden light, the lotus gate with its elephants, invitation and countdown |
+| [events-cards.jpg](reference/events-cards.jpg) | One invitation card per event category, laid over each other as you scroll |
+| [popup-card.jpg](reference/popup-card.jpg) | The pop-up card on Home: coloured walls, a list of pages, and the buttons on either side |
 | [menu.jpg](reference/menu.jpg) | The menu that the cord pulls down |
 | [page-red.jpg](reference/page-red.jpg) | Schedule, a red page |
 | [page-plum.jpg](reference/page-plum.jpg) | Gallery, a plum page |
@@ -45,7 +46,7 @@ The variables are at the top of `src/app/globals.css`. Use the variable, not the
 | `--ivory` | `#fff3dc` | Titles and the menu |
 | `--field` | `#fff7ea` | Form fields on cream |
 | `--ink` | `#5d1004` | Maroon: all text on cream or gold, maroon cards |
-| `--gold` | `#f0a93b` | Marigold accents, small headings on dark, gold cards |
+| `--gold` | `#f0a93b` | Gold accents, small headings on dark, gold cards |
 | `--rani` | `#a6133a` | Pink-red cards, big numbers, errors |
 | `--night` | `#2a1650` | Deep purple cards, labels, page base |
 | `--indigo` | `#302849` | Quieter dark cards |
@@ -56,7 +57,7 @@ Pairs that are easy to read, with contrast ratios:
 - Cream on maroon 11.4, on night 13.2, on indigo 11.5, on rani 6.3
 - Maroon on gold 6.8, gold on night 7.9, rani on field 7.1
 
-The haveli on Home has its own wall colours, `#d9663f`, `#c04f35` and `#8f2a2a`, set in `home.css` and drawn into its pictures. Cream on them is too weak for small text, so names sit on cream plates.
+The event cards on Home use the category colours as their paper, with cream text, or maroon on the gold one.
 
 Pairs to avoid for text: gold on cream (1.7), rani on night (2.1), and gold on rani below large sizes (3.8).
 
@@ -128,13 +129,15 @@ Each category has a colour (`tone`) and an arch shape (`gate`), both set in `src
 
 All of it is in `public/img`: rooftops, sky, mandala, rosettes, arch, elephants, baraat, dancer, folk figures, umbrellas, juti and emblem.
 
-- The files in `public/img/landing` (clouds, cord, countdown plate, toran, haveli pieces, bandhani) are vector drawings. Change them in the landing assets Figma file and export the frame of the same name as SVG.
+- The files in `public/img/landing` are vector drawings. `gate`, `card-*`, `count-plate`, `toran` and the clouds are redrawn from the official file. `cord` and `bandhani` are our own. `haveli-*` isn't used at the moment.
+- The ornament is the official lotus border: cream, with rani flowers and a gold edge. Keep its flower, band and bead together, and don't mix in another border. Don't draw marigold flowers, garlands or petals.
+- `elephant-blue.webp` is a picture, not a vector. It is 544px wide, so don't show it larger.
 - Use the team's artwork. Don't add stock pictures, icon packs, emoji or art in another style.
 - Line icons are drawn inline: rounded ends, `currentColor`, stroke about 2.4 on a 24 box.
 - Never show a picture larger than its real size. Check on a high-resolution screen. The past-edition photos are small, so keep them small until the team has the originals.
 - Cutouts need clean edges. If a figure has a halo or a cropped limb, fix the file or leave it out.
 - The seven event pictures were made with an image generator in the site's sunset style. Each has a small sparkle mark near the lower right. Don't edit it out.
-- New event pictures: painted, sunset orange, maroon, marigold and deep purple, 3:4, with the subject clear of the bottom third, where the title sits.
+- New event pictures: painted, sunset orange, maroon, gold and deep purple, 3:4, without marigold garlands, with the subject clear of the bottom third, where the title sits.
 
 ## Words
 

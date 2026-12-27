@@ -47,7 +47,7 @@ export type MapStop = { id: string; name: string; short: string; text: string; a
 
 /** Stops on the 3D map. `at` is the position on the sketch, in map units from the centre. */
 export const stops: MapStop[] = [
-  { id: "swagat", name: "swagat dwaar", short: "Swagat Dwaar", text: "The wedding gate. Come in under the marigolds, collect your band and follow the dhol.", at: [-13.4, 2.6], venues: [],
+  { id: "swagat", name: "swagat dwaar", short: "Swagat Dwaar", text: "The wedding gate. Come in under the mirror-work toran, collect your band and follow the dhol.", at: [-13.4, 2.6], venues: [],
     always: [{ label: "All day", title: "Entry and pass check", note: "Bring your photo ID" }, { label: "All day", title: "Dhol welcome", note: "Times to be announced" }] },
   { id: "mandap", name: "the mandap", short: "The Mandap", text: "The main stage on the ground. Flagship competitions by day, The Reception by night.", at: [-14.2, -1.2], venues: ["Main Stage"],
     always: [{ day: 2, label: "Finale", title: "Nirvana Night", note: "To be confirmed" }] },

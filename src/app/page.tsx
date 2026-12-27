@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Haveli } from "@/components/home/Haveli";
+import { FunctionCards } from "@/components/home/FunctionCards";
 import { Hero } from "@/components/home/Hero";
 import { Opening } from "@/components/home/Opening";
 import { PastNames } from "@/components/home/PastNames";
@@ -36,10 +36,9 @@ export default function Home() {
       </section>
 
       <PastNames />
-      <Haveli />
+      <FunctionCards />
 
       <section className="h-inside">
-        <img className="h-inside-sky" src="/img/sky.webp" alt="" loading="lazy" />
         <div className="wrap h-inside-head">
           <Heading text="step inside" />
           <p>Every page of the wedding, inside one pop-up card. Turn it to find your room.</p>

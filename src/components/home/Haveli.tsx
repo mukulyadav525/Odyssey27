@@ -6,8 +6,9 @@ import { categories, type EventCategory } from "@/content/functions";
 import { useSeen } from "@/lib/hooks";
 import { Heading } from "../Heading";
 import { Word } from "../Word";
+import "./haveli.css";
 
-/** The wedding house. Every event category is a window with painted shutters, and each window is a way in. */
+/** Not in use: FunctionCards took its place on Home on 27 Dec 2026. Kept until the team is sure. The wedding house. Every event category is a window with painted shutters, and each window is a way in. */
 export function Haveli() {
   return (
     <section className="haveli">

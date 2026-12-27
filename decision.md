@@ -12,7 +12,7 @@ Sunset clouds cover the page with the Band Baaja Odyssey name on them. They part
 
 | Decision | Why |
 | --- | --- |
-| Draw the clouds flat and layered, with scalloped edges and curls | They match the arch and the mandalas, and they stay sharp on any screen. |
+| Build the clouds from the four in the team's Figma file, recoloured for sunset (27 December) | They are the official artwork, and as vectors they stay sharp on any screen. |
 | Move them with CSS instead of drawing on a canvas | Eight pictures sliding need no drawing code, and the browser keeps them smooth while the 3D sky loads. |
 | Put the name in the same place on the clouds and on Home | The clouds seem to leave the name behind, so the page doesn't have to introduce it twice. |
 | Play it by itself, without adding scrolling | An earlier scroll-driven fort gate was removed for that reason. |
@@ -24,7 +24,7 @@ Sunset clouds cover the page with the Band Baaja Odyssey name on them. They part
 
 ## This changes earlier team decisions
 
-The clouds, the golden sky and the haveli replace the curtain, the night sky and the events walk listed in `docs/DECISIONS.md`. The clouds also replace the loading screen that `main` had, so two sets don't play in a row. The team should agree to these before they go to `main`.
+The clouds, the golden sky and the event cards replace the curtain, the night sky and the events walk listed in `docs/DECISIONS.md`. The clouds also replace the loading screen that `main` had, so two sets don't play in a row. The team should agree to these before they go to `main`.
 
 ## Open to change
 

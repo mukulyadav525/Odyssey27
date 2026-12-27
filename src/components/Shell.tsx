@@ -103,7 +103,7 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 }
 
-/** The marigold cord that hangs from the top of the page. A click, Enter or a pull brings the menu down. */
+/** The mirror-work cord that hangs from the top of the page. A click, Enter or a pull brings the menu down. */
 function Cord({ onPull }: { onPull: () => void }) {
   const start = useRef<number | null>(null);
   const stretch = (cord: HTMLElement, length: number) => cord.style.setProperty("--pull", `${length}px`);

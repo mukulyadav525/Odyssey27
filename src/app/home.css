@@ -58,9 +58,15 @@
 .hero-base .hero-line { font-size: 2.75rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
 .hero-base .btn { margin-top: 1.75rem; }
 @keyframes mark-in { from { opacity: 0; transform: translateY(2.5rem); } }
-.hero-invite { opacity: 0; visibility: hidden; color: var(--ink); padding-top: max(16.5rem, 20vh); }
-.hero-toran { position: absolute; left: 0; right: 0; top: 5.9rem; height: 10.5rem; background: url("/img/landing/toran.svg") 50% 0 / auto 100% repeat-x; }
-.hero-invite-title { font-size: clamp(4.6rem, 9.5rem, 14vw); }
+.hero-invite { opacity: 0; visibility: hidden; color: var(--ink); padding-top: max(11rem, 16vh); }
+/* The painted gate from the team's banner. One side is drawn, the other is its mirror image. --away is 1 while they wait off screen. */
+.hero-gate { --away: 1; position: absolute; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.gate-side { position: absolute; inset: 0 auto 0 0; width: min(33rem, 62vh); overflow: hidden; transform: translateX(calc(var(--away) * -100%)); }
+.gate-right { inset: 0 0 0 auto; transform: translateX(calc(var(--away) * 100%)) scaleX(-1); }
+.gate-arch { position: absolute; left: 0; top: 4.5rem; width: 100%; max-width: none; height: auto; }
+/* The elephant is a small picture. This width stays inside its real size on a sharp screen. */
+.gate-elephant { position: absolute; left: -2.5rem; bottom: 3rem; width: min(16.5rem, 272px); }
+.hero-invite-title { font-size: clamp(4.6rem, 8.75rem, 14vw); }
 .hero-invite-title .word { justify-content: center; }
 .hero-invite-line { font-size: 2.125rem; font-weight: 700; margin-top: -1rem; }
 .hero-invite .btn { margin-top: 2.25rem; }
@@ -80,6 +86,9 @@
   .hero-stage { position: relative; height: auto; }
   .hero-still, .hero canvas { height: 100vh; }
   .hero-mark { position: relative; height: 100vh; min-height: 560px; }
+  .hero-gate { --away: 0; visibility: visible; top: 100vh; z-index: 1; }
+  .gate-arch { top: 0; }
+  .hero-swirl { z-index: 3; }
   .hero-invite { position: relative; opacity: 1; visibility: visible; padding-bottom: 10rem; background: linear-gradient(#ffdf9f, #f8c37c); }
 }
 
@@ -89,6 +98,14 @@
 .h-about-grid { display: grid; grid-template-columns: 1fr 42rem; gap: 6rem; align-items: center; }
 .h-about .heading { font-size: 7rem; margin-left: -.1rem; }
 .h-lead { font-size: 3.25rem; font-weight: 700; letter-spacing: -.028em; line-height: 1.16; text-wrap: balance; }
+/* The line lights up word by word as it rises through the window. Other browsers keep the words typing in. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .h-about .h-lead { view-timeline: --lead; }
+    .h-about .h-lead .typed-word { opacity: 1; animation: lit linear both; animation-timeline: --lead; animation-range: cover calc(14% + var(--n) * 1.7%) cover calc(24% + var(--n) * 1.7%); }
+  }
+}
+@keyframes lit { from { opacity: .22; } to { opacity: 1; } }
 .h-body { font-size: 1.625rem; line-height: 1.55; max-width: 40rem; }
 .h-about .btns { margin-top: 1rem; }
 .h-dancer { position: relative; height: 50rem; }
@@ -128,6 +145,14 @@
   .photos .stamp:hover { scale: 1.06; }
   .photos .stamp:hover img { scale: 1.04; }
 }
+/* Scrolling pushes the two lines of names past each other, on top of their own slow walk. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pushed { --push: 16vw; margin-left: -17vw; animation: pushed linear both; animation-timeline: view(); }
+    .pushed-back { --push: -16vw; }
+  }
+}
+@keyframes pushed { from { transform: translateX(var(--push)); } to { transform: translateX(calc(-1 * var(--push))); } }
 @keyframes marquee { to { transform: translateX(calc(-100% / var(--copies))); } }
 /* Standing still, every name and photo is on the page once. */
 @media (prefers-reduced-motion: reduce) {
@@ -137,66 +162,64 @@
   .names { font-size: 4.5rem; } .names ul { gap: 0 3rem; }
 }
 
-/* Events: the wedding house */
-.haveli { --wall: #d9663f; --deep: #8f2a2a; position: relative; color: var(--ink); padding-top: 6rem; overflow: clip; background: linear-gradient(#ffdf9f, #f6b36b 60rem); }
-.haveli-head { display: flex; align-items: center; gap: 1.5rem 3rem; }
-.haveli-head .heading { font-size: 9rem; }
-.haveli-head p { font-size: 1.875rem; font-weight: 600; margin-left: auto; max-width: 21rem; line-height: 1.3; text-wrap: balance; }
-.haveli-roof { position: relative; display: flex; justify-content: space-between; align-items: flex-end; width: min(100% - 2 * var(--gutter), 100rem); margin: -1.5rem auto 0; }
-.haveli-roof img { width: 12rem; margin-bottom: -.2rem; }
-.haveli-roof img:nth-child(2) { width: 16rem; }
-.haveli-wall { position: relative; padding: 8.5rem var(--gutter) 9rem; background: url("/img/landing/haveli-parapet.svg") 50% 0 / auto 5rem repeat-x, linear-gradient(transparent 5rem, var(--wall) 0); }
-.haveli-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 3rem 3.25rem; }
-.haveli-row li { width: min(22rem, (100% - 9.8rem) / 4); }
-.haveli-ledge { height: 4.5rem; margin: 3.5rem calc(-1 * var(--gutter)); background: url("/img/landing/haveli-ledge.svg") 50% 0 / auto 100% repeat-x; }
-.haveli-wall::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4.5rem; background: url("/img/landing/haveli-ledge.svg") 50% 0 / auto 100% repeat-x, #c04f35; }
-.win { display: block; text-decoration: none; }
-.win-hole { position: relative; aspect-ratio: 3 / 4; perspective: 60rem; overflow: hidden; background: var(--deep); }
-.win-view { position: absolute; inset: 0; overflow: hidden; }
-.win-view img { width: 100%; height: 100%; object-fit: cover; }
-.win-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
-.win-shutter { --turn: -30deg; position: absolute; bottom: 0; left: 10.2%; height: 92%; width: 39.8%; max-width: none; transform-origin: 0 50%; transform: rotateY(var(--turn)); transition: transform .9s var(--out); }
-.win-shutter-r { left: auto; right: 10.2%; transform-origin: 100% 50%; transform: rotateY(calc(-1 * var(--turn))) translateX(-100%) scaleX(-1); }
-.win-plate { background: var(--cream); padding: 1.5rem 1rem 1.2rem; text-align: center; border-radius: 0 0 1rem 1rem; }
-.win-plate h3 { font-size: 3.4rem; margin-bottom: -.7rem; }
-.win-plate .word { justify-content: center; }
-.win-plate p { font-size: 1.25rem; font-weight: 500; }
-.win:focus-visible .win-shutter { --turn: -76deg; }
-.win:active { transform: scale(.985); }
-@media (hover: hover) and (pointer: fine) {
-  .win-view img { transition: scale .9s var(--out); }
-  .win:hover .win-shutter { --turn: -76deg; }
-  .win:hover .win-view img { scale: 1.04; }
+/* Events: the cards that come with the invitation, one for every function */
+.fcards { position: relative; color: var(--ink); padding: 13rem 0 9rem; background: linear-gradient(#ffdf9f, #f8c084 60%, #f0a274); }
+.fcards-flags { position: absolute; left: 0; right: 0; top: 0; height: 7.5rem; background: url("/img/landing/toran.svg") 50% 0 / auto 100% repeat-x; }
+.fcards-head { display: flex; align-items: center; gap: 1.5rem 3rem; }
+.fcards-head .heading { font-size: 9rem; }
+.fcards-head p { font-size: 1.875rem; font-weight: 600; margin-left: auto; max-width: 27rem; line-height: 1.3; text-wrap: balance; }
+/* --lip is the flowered strip of each card that stays in sight once the next one covers it. */
+.fcards-pile { --lip: 1.75rem; --tall: max(30rem, min(44rem, 100svh - 19rem)); display: grid; gap: 3rem; margin-top: 3.5rem; list-style: none; }
+.fcard { position: relative; isolation: isolate; height: var(--tall); overflow: hidden; border-radius: 1.75rem; background: var(--gate); color: var(--gate-ink, var(--cream)); }
+.fcard::before { content: ""; position: absolute; z-index: 3; inset: 0 0 auto; height: calc(var(--lip) * 1.14); background: url("/img/landing/card-strip.svg") 50% 50% / auto var(--lip) repeat-x, var(--gate); }
+.fcard-gate { position: absolute; z-index: -1; inset: 0 0 0 43%; }
+.fcard-view { position: absolute; inset: 0; overflow: hidden; mask: url("/img/landing/card-mask.svg") 0 0 / auto 100% no-repeat; }
+.fcard-view img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.fcard-edge { position: absolute; inset: 0; background: url("/img/landing/card-edge.svg") 0 0 / auto 100% no-repeat; }
+/* Every second card is dealt the other way round. The picture itself is turned back. */
+.fcard-turned .fcard-gate { inset: 0 43% 0 0; transform: scaleX(-1); }
+.fcard-turned .fcard-view img { transform: scaleX(-1); }
+.fcard-text { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; height: 100%; width: 47%; padding: 3.5rem 0 2rem 4.5rem; }
+.fcard-turned .fcard-text { margin-left: auto; align-items: flex-end; text-align: right; padding: 3.5rem 4.5rem 2rem 0; }
+.fcard h3 { font-size: min(9.5rem, 8vw); line-height: 1; margin-bottom: -.5rem; } .fcard .fcard-long { font-size: min(8.4rem, 7vw); }
+.fcard-line { font-size: 2.25rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+.fcard-names { font-size: 1.5rem; line-height: 1.5; max-width: 27rem; margin-top: 1rem; text-wrap: pretty; }
+.fcard .btn { margin-top: 2rem; }
+.fcard .btn::after { content: ""; position: absolute; z-index: 2; inset: 0; }
+@media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
+  .fcards-pile li { position: sticky; top: calc(6rem + var(--i) * var(--lip)); }
+  .fcard { transform: scale(calc(1 - var(--deep, 0) * .014)); transform-origin: 50% 0; }
+  .fcard-view img { scale: calc(1.16 - var(--come, 1) * .16); }
 }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .haveli-row li:not(.seen) .win-shutter { --turn: 0deg; } }
-/* With no pointer to open them, the shutters open as they come into view. */
-@media (hover: none) { .haveli-row .seen .win-shutter { --turn: -76deg; } }
-@media (prefers-reduced-motion: reduce), (scripting: none) { .haveli .win-shutter { --turn: -76deg; } }
 
 /* Step inside */
-.h-inside { position: relative; padding-top: 6rem; overflow: clip; color: var(--ivory); background: linear-gradient(#b4423f, #a22f45 45%, #6b2250 85%, #4b2048); isolation: isolate; }
+.h-inside { position: relative; padding-top: 6rem; overflow: clip; color: var(--ivory); background: linear-gradient(#1a0936, #5b3272 45%, #c0607e 85%, #e58a76); isolation: isolate; }
 .h-inside .heading { font-size: 7rem; }
 .h-inside-head { text-align: center; display: grid; justify-items: center; margin-bottom: 4rem; }
 .h-inside-head p { font-size: 1.875rem; font-weight: 500; max-width: 72rem; }
-.h-inside-card { position: relative; padding-bottom: 5rem; }
-.h-inside-sky { position: absolute; z-index: -2; top: 0; left: 0; width: 100%; height: 80rem; max-width: none; object-fit: cover; filter: brightness(.8) saturate(1.1); mask-image: linear-gradient(#000 40%, transparent); }
-.h-inside::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/img/mandala.webp") 50% 12rem / 78rem; opacity: .12; }
-.h-inside .swirl::before { content: ""; position: absolute; inset: 50% 0 0; background: #231049; z-index: -1; }
+.h-inside-card { position: relative; padding-bottom: 7rem; }
+/* The dark half belongs to the border, so the floor of the card slips behind it. */
+.h-inside .swirl { z-index: 1; background: url("/img/swirl.webp") 50% 50% / auto 100% repeat-x, linear-gradient(transparent 50%, #231049 0); }
 
 @media (max-width: 860px) {
   .home { --mark-top: 17vh; }
   .hero-base .hero-line { font-size: 2.2rem; } .hero-base p { font-size: 1.5rem; }
-  .hero-toran { height: 9rem; } .hero-invite { padding-inline: var(--gutter); } .hero-invite-line { font-size: 1.75rem; margin-top: .5rem; }
-  .count-plates { gap: .5rem; } .count-plate { width: 7.4rem; } .count-plate strong { font-size: 2.7rem; } .count-plate span { font-size: 1.05rem; margin-top: .1rem; }
+  .gate-side { width: 41vw; } .gate-elephant { display: none; } .hero-invite { padding-inline: var(--gutter); } .hero-invite-line { font-size: 1.6rem; margin-top: .5rem; max-width: 19rem; }
+  .count-plates { gap: .4rem; } .count-plate { width: 6.7rem; } .count-plate strong { font-size: 2.7rem; } .count-plate span { font-size: 1.05rem; margin-top: .1rem; }
   .h-about { padding-block: 6rem 4.5rem; }
   .h-about-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
   .h-dancer { height: 34rem; } .h-dancer-figure { width: 32rem; left: -2rem; } .h-dancer-panel { width: 18rem; height: 32rem; right: 1rem; }
   .h-numbers { grid-template-columns: 1fr; gap: 1.5rem; }
   .names { font-size: 4.6rem; } .names ul { gap: 2.25rem; padding-right: 2.25rem; }
   .h-about .heading, .h-past-head .heading, .h-inside .heading { font-size: 4.6rem; } .h-lead { font-size: 2.3rem; }
-  .haveli-head { flex-direction: column; align-items: flex-start; gap: .75rem; } .haveli-head p { margin: 0; max-width: none; } .haveli-head .heading { font-size: 6rem; } .haveli-head p { font-size: 1.6rem; }
+  .fcards { padding: 10rem 0 6rem; } .fcards-flags { height: 5.5rem; } .fcards-head { flex-direction: column; align-items: flex-start; gap: .75rem; } .fcards-head p { margin: 0; max-width: none; font-size: 1.6rem; } .fcards-head .heading { font-size: 6rem; }
   .h-inside-head { margin-bottom: 1.5rem; }
-  .haveli-roof { margin-top: 2rem; } .haveli-roof img { width: 7rem; } .haveli-roof img:nth-child(2) { width: 10rem; }
-  .haveli-wall { padding-block: 8rem 7rem; } .haveli-row { gap: 2rem 1.25rem; } .haveli-row li { width: calc(50% - .625rem); } .haveli-ledge { height: 3.5rem; margin-block: 2.5rem; }
-  .win-plate { padding: .7rem .5rem .8rem; } .win-plate h3 { font-size: 2.3rem; } .win-plate p { font-size: 1.1rem; line-height: 1.35; }
+  /* On a phone the painting stands in the whole gate, under the words. */
+  .fcards-pile { --lip: 1.5rem; --tall: max(39rem, min(52rem, 100svh - 16rem)); gap: 2rem; margin-top: 2.25rem; }
+  .fcard-text, .fcard-turned .fcard-text { width: auto; height: auto; margin: 0; padding: 2.9rem 1.5rem 0; align-items: flex-start; text-align: left; }
+  .fcard h3, .fcard .fcard-long { font-size: 5.4rem; margin-bottom: -.4rem; } .fcard-line { font-size: 1.6rem; } .fcard-names { font-size: 1.25rem; margin-top: .35rem; } .fcard .btn { margin-top: .9rem; }
+  .fcard-gate, .fcard-turned .fcard-gate { inset: 18.5rem 0 0; transform: none; }
+  .fcard-turned .fcard-view img { transform: none; }
+  .fcard-view { mask: url("/img/landing/card-arch-mask.svg") 0 0 / 100% auto no-repeat; } .fcard-view img { object-position: 50% 20%; }
+  .fcard-edge { background: url("/img/landing/card-arch.svg") 0 0 / 100% auto no-repeat; }
 }

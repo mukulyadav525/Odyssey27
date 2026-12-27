@@ -20,6 +20,7 @@ export function Hero() {
   const mark = useRef<HTMLDivElement>(null);
   const invite = useRef<HTMLDivElement>(null);
   const gold = useRef<HTMLDivElement>(null);
+  const gate = useRef<HTMLDivElement>(null);
   const scene = useRef<HeroScene | null>(null);
   const progress = useRef(0);
   const [live, setLive] = useState(false);
@@ -35,6 +36,12 @@ export function Hero() {
       mark.current.style.opacity = String(1 - leave);
       mark.current.style.transform = `translateY(${leave * -9}vh)`;
       mark.current.style.visibility = leave === 1 ? "hidden" : "visible";
+    }
+    if (gate.current) {
+      // The two sides of the painted gate come in from the edges and meet the invitation.
+      const shut = range(value, 0.28, 0.6);
+      gate.current.style.setProperty("--away", String((1 - shut) ** 2));
+      gate.current.style.visibility = shut === 0 ? "hidden" : "visible";
     }
     if (invite.current) {
       invite.current.style.opacity = String(arrive);
@@ -84,8 +91,15 @@ export function Hero() {
             <Link className="btn btn-cream" href="/passes">Get your pass</Link>
           </div>
         </div>
+        <div ref={gate} className="hero-gate" aria-hidden>
+          {["left", "right"].map((side) => (
+            <div key={side} className={`gate-side gate-${side}`}>
+              <img className="gate-arch" src="/img/landing/gate.svg" alt="" />
+              <img className="gate-elephant" src="/img/elephant-blue.webp" alt="" />
+            </div>
+          ))}
+        </div>
         <div ref={invite} className="hero-invite">
-          <div className="hero-toran" aria-hidden />
           <p className="hero-invite-title"><Word text="you are invited" still /></p>
           <p className="hero-invite-line">Two days. One campus. Every guest is family.</p>
           <Countdown />

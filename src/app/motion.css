@@ -1,6 +1,6 @@
 /* Movement that belongs to the whole site. Only opacity, transforms and clips move, and nobody who asked for less motion sees it. */
 
-/* The marigold string under the menu fills as the page is read */
+/* The string of beads under the menu fills as the page is read */
 .nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.25rem; height: .5rem; background: radial-gradient(circle at 50% 50%, var(--gold) 0 .2rem, transparent .22rem) 0 0 / .7rem 100%; clip-path: inset(0 100% 0 0); opacity: 0; transition: opacity .25s; }
 .nav-shown::after { opacity: 1; }
 @supports (animation-timeline: scroll()) {
@@ -16,7 +16,9 @@
 @keyframes step-back { to { opacity: .4; transform: scale(1.06); } }
 
 .shower { position: fixed; z-index: 90; inset: 0; pointer-events: none; overflow: hidden; }
-.shower i { position: absolute; left: 0; top: 0; width: 16px; height: 9px; border-radius: 80% 20% 80% 20%; }
+.shower i { position: absolute; left: 0; top: 0; width: 6px; height: 17px; }
+.shower i:nth-child(3n + 1) { width: 15px; height: 15px; border: 2px solid #a8560d; border-radius: 50%; background: linear-gradient(135deg, #dcebf0 38%, #fff 38% 58%, #dcebf0 58%); }
+.shower i:nth-child(3n) { width: 12px; height: 19px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 
 /* Cards under the pointer */
 .tilt { transform: perspective(70rem) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg)); transition: transform .35s var(--out); }

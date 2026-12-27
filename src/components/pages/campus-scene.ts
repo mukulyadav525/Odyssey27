@@ -143,10 +143,13 @@ export function createCampusScene(canvas: HTMLCanvasElement, tags: HTMLElement, 
     add(box(0.8, 3.3, 0.8), shade.gold, x, 1.65, 0, gate);
     add(new SphereGeometry(0.46, 20, 14), shade.rani, x, 3.55, 0, gate);
   }
-  add(box(4, 0.65, 0.7), shade.rani, 0, 3.1, 0, gate);
-  for (let i = 0; i <= 12; i++) {
-    const t = i / 12;
-    add(new SphereGeometry(0.17, 10, 8), i % 2 ? shade.gold : keep(new MeshLambertMaterial({ color: "#e0701f" })), -1.3 + t * 2.6, 2.65 - Math.sin(t * Math.PI) * 0.55, -0.5, gate);
+  add(box(3.96, 0.65, 0.7), shade.rani, 0, 3.1, 0, gate);
+  // Its toran: cloth pennants under the beam, each with a tassel
+  const cloth = [shade.gold, shade.rani, shade.maroon];
+  for (let i = 0; i < 9; i++) {
+    const x = -1.12 + i * 0.28;
+    add(new ConeGeometry(0.15, 0.42, 4).rotateX(Math.PI), cloth[i % 3], x, 2.57, 0, gate);
+    add(new CylinderGeometry(0.03, 0.06, 0.2, 6), cloth[(i + 1) % 3], x, 2.28, 0, gate);
   }
 
   // Trees, bulbs over the road and people

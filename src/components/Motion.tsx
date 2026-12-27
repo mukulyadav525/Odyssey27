@@ -73,9 +73,9 @@ export function Motion() {
   return null;
 }
 
-const COLOURS = ["#f0a93b", "#f6c667", "#d12855", "#e8743b"];
+const FOIL = ["#f0a93b", "#ffd27a", "#a6133a", "#fff3dc"];
 
-/** A handful of petals thrown up from a point, for the moments that deserve it. */
+/** A handful of foil and small mirrors thrown up from a point, for the moments that deserve it. */
 export function shower(x: number, y: number) {
   if (still()) return;
   const layer = document.createElement("div");
@@ -83,11 +83,12 @@ export function shower(x: number, y: number) {
   layer.setAttribute("aria-hidden", "true");
   (document.querySelector("dialog[open]") ?? document.body).append(layer);
   const flights = Array.from({ length: 26 }, (_, i) => {
-    const petal = document.createElement("i");
-    petal.style.background = COLOURS[i % 4];
-    layer.append(petal);
+    const piece = document.createElement("i");
+    // Every third piece is a round mirror, styled in motion.css.
+    if (i % 3) piece.style.background = FOIL[i % 4];
+    layer.append(piece);
     const side = (Math.random() - 0.5) * 460, up = 120 + Math.random() * 240, turn = Math.random() * 720 - 360;
-    return petal.animate([
+    return piece.animate([
       { transform: `translate(${x}px, ${y}px) rotate(0) scale(.6)`, opacity: 1, easing: "cubic-bezier(.15, .7, .4, 1)" },
       { transform: `translate(${x + side * 0.7}px, ${y - up}px) rotate(${turn / 2}deg)`, opacity: 1, offset: 0.35, easing: "cubic-bezier(.45, 0, .8, .6)" },
       { transform: `translate(${x + side}px, ${y + 260}px) rotate(${turn}deg)`, opacity: 0 },
@@ -96,7 +97,7 @@ export function shower(x: number, y: number) {
   Promise.allSettled(flights).then(() => layer.remove());
 }
 
-/** Throws petals from the middle of whatever was just pressed. */
+/** Throws confetti from the middle of whatever was just pressed. */
 export function showerFrom(element: Element | null | undefined) {
   const box = element?.getBoundingClientRect();
   if (box) shower(box.left + box.width / 2, box.top);

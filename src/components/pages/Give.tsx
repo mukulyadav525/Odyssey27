@@ -12,7 +12,7 @@ export function Give() {
   const [other, setOther] = useState(false);
   const [told, setTold] = useState(false);
   const [coins, setCoins] = useState(0);
-  // A small game: every eleventh coin, a lucky number for shagun, brings petals.
+  // A small game: every eleventh coin, a lucky number for shagun, brings confetti.
   const toss = (event: MouseEvent<HTMLButtonElement>) => {
     setCoins(coins + 1);
     if ((coins + 1) % 11 === 0) showerFrom(event.currentTarget);

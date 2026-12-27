@@ -1,0 +1,42 @@
+/* Events: the wedding house */
+.haveli { --wall: #d9663f; --deep: #8f2a2a; position: relative; color: var(--ink); padding-top: 6rem; overflow: clip; background: linear-gradient(#ffdf9f, #f6b36b 60rem); }
+.haveli-head { display: flex; align-items: center; gap: 1.5rem 3rem; }
+.haveli-head .heading { font-size: 9rem; }
+.haveli-head p { font-size: 1.875rem; font-weight: 600; margin-left: auto; max-width: 21rem; line-height: 1.3; text-wrap: balance; }
+.haveli-roof { position: relative; display: flex; justify-content: space-between; align-items: flex-end; width: min(100% - 2 * var(--gutter), 100rem); margin: -1.5rem auto 0; }
+.haveli-roof img { width: 12rem; margin-bottom: -.2rem; }
+.haveli-roof img:nth-child(2) { width: 16rem; }
+.haveli-wall { position: relative; padding: 8.5rem var(--gutter) 9rem; background: url("/img/landing/haveli-parapet.svg") 50% 0 / auto 5rem repeat-x, linear-gradient(transparent 5rem, var(--wall) 0); }
+.haveli-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 3rem 3.25rem; }
+.haveli-row li { width: min(22rem, (100% - 9.8rem) / 4); }
+.haveli-ledge { height: 4.5rem; margin: 3.5rem calc(-1 * var(--gutter)); background: url("/img/landing/haveli-ledge.svg") 50% 0 / auto 100% repeat-x; }
+.haveli-wall::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4.5rem; background: url("/img/landing/haveli-ledge.svg") 50% 0 / auto 100% repeat-x, #c04f35; }
+.win { display: block; text-decoration: none; }
+.win-hole { position: relative; aspect-ratio: 3 / 4; perspective: 60rem; overflow: hidden; background: var(--deep); }
+.win-view { position: absolute; inset: 0; overflow: hidden; }
+.win-view img { width: 100%; height: 100%; object-fit: cover; }
+.win-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+.win-shutter { --turn: -30deg; position: absolute; bottom: 0; left: 10.2%; height: 92%; width: 39.8%; max-width: none; transform-origin: 0 50%; transform: rotateY(var(--turn)); transition: transform .9s var(--out); }
+.win-shutter-r { left: auto; right: 10.2%; transform-origin: 100% 50%; transform: rotateY(calc(-1 * var(--turn))) translateX(-100%) scaleX(-1); }
+.win-plate { background: var(--cream); padding: 1.5rem 1rem 1.2rem; text-align: center; border-radius: 0 0 1rem 1rem; }
+.win-plate h3 { font-size: 3.4rem; margin-bottom: -.7rem; }
+.win-plate .word { justify-content: center; }
+.win-plate p { font-size: 1.25rem; font-weight: 500; }
+.win:focus-visible .win-shutter { --turn: -76deg; }
+.win:active { transform: scale(.985); }
+@media (hover: hover) and (pointer: fine) {
+  .win-view img { transition: scale .9s var(--out); }
+  .win:hover .win-shutter { --turn: -76deg; }
+  .win:hover .win-view img { scale: 1.04; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .haveli-row li:not(.seen) .win-shutter { --turn: 0deg; } }
+/* With no pointer to open them, the shutters open as they come into view. */
+@media (hover: none) { .haveli-row .seen .win-shutter { --turn: -76deg; } }
+@media (prefers-reduced-motion: reduce), (scripting: none) { .haveli .win-shutter { --turn: -76deg; } }
+
+@media (max-width: 860px) {
+  .haveli-head { flex-direction: column; align-items: flex-start; gap: .75rem; } .haveli-head p { margin: 0; max-width: none; font-size: 1.6rem; } .haveli-head .heading { font-size: 6rem; }
+  .haveli-roof { margin-top: 2rem; } .haveli-roof img { width: 7rem; } .haveli-roof img:nth-child(2) { width: 10rem; }
+  .haveli-wall { padding-block: 8rem 7rem; } .haveli-row { gap: 2rem 1.25rem; } .haveli-row li { width: calc(50% - .625rem); } .haveli-ledge { height: 3.5rem; margin-block: 2.5rem; }
+  .win-plate { padding: .7rem .5rem .8rem; } .win-plate h3 { font-size: 2.3rem; } .win-plate p { font-size: 1.1rem; line-height: 1.35; }
+}
