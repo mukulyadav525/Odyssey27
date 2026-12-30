@@ -79,7 +79,7 @@ Open **Submissions** in `/mvp` to review accommodation requests, ambassador appl
 
 ## Sign-in and staff access
 
-Users sign in with Google. Apply the user and staff audit schema SQL manually in Turso before you deploy.
+Users sign in with Google. Apply the user and staff audit schema SQL manually in Turso before you deploy. The site adds the `pass_type` column to `users` by itself.
 
 | Server setting | Value |
 | --- | --- |

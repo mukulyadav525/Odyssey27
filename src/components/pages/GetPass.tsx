@@ -2,13 +2,31 @@
 
 import Link from "next/link";
 import qrcode from "qrcode-generator";
-import type { FormEvent, ReactElement } from "react";
-import { PASS_LABELS, type GuestPass } from "@/app/api/(modules)/v1/passes/passes.types";
-import { festivalPass, passAuthMessages } from "@/content/getting-here";
+import { useEffect, useState, type FormEvent, type ReactElement } from "react";
+import { PASS_LABELS, passTypeLabel, type GuestPass, type PassType } from "@/app/api/(modules)/v1/passes/passes.types";
+import { festivalPass, passAuthMessages, passes } from "@/content/getting-here";
 import { usePassAccount } from "@/hooks/use-pass-account";
 import { Wordmark } from "@/components/Wordmark";
 
 const SIGN_IN = "/api/v1/auth/google";
+const PICKED = "odyssey-picked-pass";
+const ONE_DAY = "baraati";
+
+/** The pass picked on the Passes page. Kept for this tab, so it is still there after Google sign-in. */
+function usePickedPass(): [string, (slug: string) => void] {
+  const [picked, setPicked] = useState("");
+  useEffect((): void => {
+    const slug = new URL(window.location.href).searchParams.get("pass");
+    try {
+      if (slug) window.sessionStorage.setItem(PICKED, slug);
+      const saved = slug ?? window.sessionStorage.getItem(PICKED) ?? "";
+      if (passes.some((pass) => pass.slug === saved)) setPicked(saved);
+    } catch {
+      if (passes.some((pass) => pass.slug === slug)) setPicked(slug ?? "");
+    }
+  }, []);
+  return [picked, setPicked];
+}
 
 function PassCode({ value }: { value: string }): ReactElement {
   const code = qrcode(0, "M");
@@ -32,11 +50,11 @@ function Ticket({ account }: { account: GuestPass }): ReactElement | null {
   return <div className="mypass">
     <div className="mypass-main cream">
       <Wordmark />
-      <h2 className="big">{festivalPass.name}</h2>
+      <h2 className="big">{pass.pass ? passTypeLabel(pass.pass) : festivalPass.name}</h2>
       <dl>
         <div><dt>Guest</dt><dd>{pass.name}</dd></div>
         <div><dt>Email</dt><dd>{account.email}</dd></div>
-        <div><dt>Access</dt><dd>{festivalPass.access}</dd></div>
+        <div><dt>Access</dt><dd>{passes.find(({ slug }) => pass.pass?.startsWith(slug))?.text ?? festivalPass.access}</dd></div>
         <div><dt>Status</dt><dd>{PASS_LABELS.approved}</dd></div>
       </dl>
     </div>
@@ -54,6 +72,7 @@ function readField(event: FormEvent<HTMLFormElement>, name: string): string {
 
 export function GetPass({ accountPage = false }: { accountPage?: boolean }): ReactElement {
   const { view, busy, error, auth, refresh, apply } = usePassAccount();
+  const [picked, setPicked] = usePickedPass();
   const account = view?.account;
   const message = auth && Object.hasOwn(passAuthMessages, auth)
     ? passAuthMessages[auth as keyof typeof passAuthMessages] : "";
@@ -66,6 +85,7 @@ export function GetPass({ accountPage = false }: { accountPage?: boolean }): Rea
       {!view ? <>
         {error ? <button className="btn btn-maroon" onClick={(): void => { void refresh(); }}>Try again</button> : <p role="status">Loading passes…</p>}
       </> : !view.available ? <p>Pass sign-in is unavailable.</p> : !account ? <>
+        {picked && <p>You picked the <strong>{passes.find((pass) => pass.slug === picked)?.name}</strong> pass.</p>}
         <p>{festivalPass.apply}</p>
         <div><a className="btn btn-maroon" href={SIGN_IN}>Sign in with Google</a></div>
       </> : <>
@@ -78,6 +98,7 @@ export function GetPass({ accountPage = false }: { accountPage?: boolean }): Rea
         {account.ended && <p role="status">Passes have ended.</p>}
         {account.application ? <>
           {!showTicket && <div className="pass-outcome" role="status">
+            {account.application.pass && <span>{passTypeLabel(account.application.pass)} pass</span>}
             <span className="label">Application status</span>
             <strong className="mid">{PASS_LABELS[account.application.status]}</strong>
           </div>}
@@ -89,9 +110,25 @@ export function GetPass({ accountPage = false }: { accountPage?: boolean }): Rea
           </div>
         </> : account.open ? <form className="form pass-form" onSubmit={(event): void => {
           event.preventDefault();
-          void apply(readField(event, "name"), readField(event, "phone"));
+          const day = readField(event, "day");
+          void apply(readField(event, "name"), readField(event, "phone"), (picked === ONE_DAY ? `${ONE_DAY}-${day}` : picked) as PassType);
         }} aria-busy={busy}>
           <h2 className="mid wide">Pass application</h2>
+          <div className="field">
+            <label htmlFor="pass-type">Your pass</label>
+            <select id="pass-type" value={picked} onChange={(event): void => setPicked(event.target.value)} required>
+              <option value="" disabled>Pick a pass</option>
+              {passes.map((pass) => <option key={pass.slug} value={pass.slug}>{pass.name}: {pass.days}</option>)}
+            </select>
+          </div>
+          {picked === ONE_DAY && <div className="field">
+            <label htmlFor="pass-day">Which day?</label>
+            <select id="pass-day" name="day" defaultValue="" required>
+              <option value="" disabled>Pick a day</option>
+              <option value="1">Day 1</option>
+              <option value="2">Day 2</option>
+            </select>
+          </div>}
           <div className="field">
             <label htmlFor="pass-guest-name">Name for your pass</label>
             <input id="pass-guest-name" name="name" autoComplete="name" required maxLength={120} />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { GuestPass } from "@/app/api/(modules)/v1/passes/passes.types";
+import type { GuestPass, PassType } from "@/app/api/(modules)/v1/passes/passes.types";
 import type { ApiResponse } from "@/app/api/(common)/utils/api-response.utils";
 
 type AccountView = { available: boolean; account: GuestPass | null };
@@ -11,7 +11,7 @@ type PassAccountState = {
   error: string;
   auth: string | null;
   refresh: () => Promise<void>;
-  apply: (name: string, phone: string) => Promise<void>;
+  apply: (name: string, phone: string, pass: PassType) => Promise<void>;
 };
 
 async function requestPass<Result>(path: string, init?: RequestInit): Promise<Result> {
@@ -56,15 +56,15 @@ export function usePassAccount(): PassAccountState {
     return (): void => current.current?.abort();
   }, [refresh]);
 
-  async function apply(name: string, phone: string): Promise<void> {
+  async function apply(name: string, phone: string, pass: PassType): Promise<void> {
     if (applying.current) return;
     applying.current = true;
     setBusy(true);
     setError("");
-    const data = JSON.stringify({ name, phone });
+    const data = JSON.stringify({ name, phone, pass });
     if (attempt.current?.data !== data) attempt.current = { data, id: crypto.randomUUID() };
     try {
-      await requestPass("passes", post({ name, phone, requestId: attempt.current.id }));
+      await requestPass("passes", post({ name, phone, pass, requestId: attempt.current.id }));
       attempt.current = null;
       await refresh();
     } catch (failure) {

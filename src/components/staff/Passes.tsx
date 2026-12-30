@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactElement } from "react";
-import { PASS_LABELS, PASS_STATUSES, type PassDashboard, type PassHistory, type PassReport, type PassStatus } from "@/app/api/(modules)/v1/passes/passes.types";
+import { PASS_LABELS, PASS_STATUSES, PASS_TYPES, PASS_TYPE_LABELS, passTypeLabel, type PassDashboard, type PassHistory, type PassReport, type PassStatus } from "@/app/api/(modules)/v1/passes/passes.types";
 import { usePassAdmin, type StaffRequest } from "@/hooks/use-pass-admin";
 import { Actions, Check, Field, Select, festivalTimestamp, string, toFestivalInput } from "./fields";
 import { PassScanner } from "./PassScanner";
@@ -45,6 +45,10 @@ function PassFilters({ panel, expanded = false }: { panel: PassAdmin; expanded?:
         <option value="">All statuses</option>
         {PASS_STATUSES.map((status) => <option value={status} key={status}>{PASS_LABELS[status]}</option>)}
       </Select>
+      <Select label="Pass" name="pass" defaultValue={query.get("pass") ?? ""}>
+        <option value="">All passes</option>
+        {PASS_TYPES.map((type) => <option value={type} key={type}>{PASS_TYPE_LABELS[type]}</option>)}
+      </Select>
     </div>
     <details open={expanded || ["domain", "from", "through"].some((name) => query.has(name))}>
       <summary>More filters</summary>
@@ -72,7 +76,7 @@ function ApplicationReview({ detail, panel }: { detail: NonNullable<PassAdmin["d
     <div className="odd-pass-heading">
       <div>
         <h4 ref={title} tabIndex={-1}>Application details</h4>
-        <p className="odd-caption">Phone: {detail.phone}</p>
+        <p className="odd-caption">Pass: {passTypeLabel(detail.pass)} · Phone: {detail.phone}</p>
       </div>
       <button type="button" onClick={(): void => { void panel.select(null); }}>Close details</button>
     </div>
@@ -118,7 +122,7 @@ function ReviewQueue({ panel, dashboard }: PassWorkspace): ReactElement {
     {!panel.loading && !dashboard.items.length && <p>No applications match the filters.</p>}
     <ul className="odd-list">
       {dashboard.items.map((item) => <li key={item.id} data-selected={detail?.id === item.id}>
-        <div><strong>{item.name}</strong><span>{item.email}</span></div>
+        <div><strong>{item.name}</strong><span>{item.email}</span><span>Pass: {passTypeLabel(item.pass)}</span></div>
         <div className="odd-pass-row-actions">
           <span className="odd-pass-row-status">{PASS_LABELS[item.status]}</span>
           <button disabled={panel.busy} aria-expanded={detail?.id === item.id} onClick={(): void => {

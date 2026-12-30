@@ -61,7 +61,7 @@ export const terms = [
 ];
 
 export const privacyRows = [
-  ["Your name, sign-in email and phone number", "To review your application and manage your pass", "Until 30 days after the festival"],
+  ["Your name, sign-in email, phone number and chosen pass", "To review your application and manage your pass", "Until 30 days after the festival"],
   ["Newsletter email address", "For festival updates you sign up for", "Until you unsubscribe"],
   ["Your request or report and email", "For staff to review it and reply if needed", "Retention period to be confirmed"],
   ["Feedback", "For staff to review the festival", "Retention period to be confirmed"],

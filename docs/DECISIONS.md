@@ -8,7 +8,7 @@ What was decided, why, and what was tried and dropped. The newest decision wins.
 | --- | --- | --- |
 | The whole site, backend included, runs on the college server at odyssey.iiitd.edu.in and updates itself from `main` | Asked for by the team | 30 Dec 2026 |
 | Live updates are part of Announcements. The separate Live Updates page, the Leaderboard and My Registrations are removed, and their old links lead to Announcements, Campus Ambassador and My Passes (`next.config.ts`) | Asked for by the team | 30 Dec 2026 |
-| Passes shows the three passes from Figma (Baraati, Sangeet, Shaadi). Every "Get this pass" button opens My Passes, where guests sign in with Google and apply. The backend has one free pass and does not record which of the three was picked | Asked for by the team; the button follows the Figma prototype | 30 Dec 2026 |
+| Passes shows the three passes from Figma (Baraati, Sangeet, Shaadi). Every "Get this pass" button opens My Passes, where guests sign in with Google and apply. The chosen pass is saved with the application (Baraati with its day) and shown to staff, in the export and at the gate scan. All three are free | Asked for by the team; the button follows the Figma prototype | 30 Dec 2026 |
 | The **first version** of the site is the approved look, with the later animations added | It had the most life of all the versions tried | 24 Dec 2026 |
 | Theme: Band Baaja Odyssey, the biggest wedding of the season | The fest's theme; the campus is the venue and guests are family | Dec 2026 |
 | Colours and artwork come from the design team's sunset-to-purple screens | Newer looks were tried and the original was better | 23 Dec 2026 |

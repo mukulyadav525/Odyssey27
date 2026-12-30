@@ -1,19 +1,42 @@
 import type { Row } from "@libsql/client";
 import {
-  type DatabaseTransaction, type DatabaseValue,
+  database, type DatabaseTransaction, type DatabaseValue,
 } from "@/app/api/(common)/config/database.config";
 import ApiError from "@/app/api/(common)/utils/api-error.utils";
 import type { GuestAccount } from "../users/users.types";
 import type {
-  ApplicationInput, ApplicationRecord, ApplicationSummary, ListQuery, PassHistory, PassReport, PassSettings, PassStatus,
+  ApplicationInput, ApplicationRecord, ApplicationSummary, ListQuery, PassHistory, PassReport, PassSettings, PassStatus, PassType,
 } from "./passes.types";
 
-const SUMMARY_COLUMNS = "id, name, email, status, version, created_at_ms, updated_at_ms";
+const SUMMARY_COLUMNS = "id, name, email, status, pass_type, version, created_at_ms, updated_at_ms";
+
+let passTypeReady: Promise<void> | undefined;
+
+async function hasPassType(): Promise<boolean> {
+  const { rows } = await database().execute("SELECT 1 FROM pragma_table_info('users') WHERE name = 'pass_type'");
+  return rows.length > 0;
+}
+
+/** Adds the pass_type column to a database made before passes had types. Checked once per server start. */
+export function ensurePassType(): Promise<void> {
+  return passTypeReady ??= (async (): Promise<void> => {
+    if (await hasPassType()) return;
+    try {
+      await database().execute("ALTER TABLE users ADD COLUMN pass_type TEXT");
+    } catch (error) {
+      // Another server may have added it a moment earlier.
+      if (!await hasPassType()) throw error;
+    }
+  })().catch((error: unknown): never => {
+    passTypeReady = undefined;
+    throw error;
+  });
+}
 
 function mapSummary(row: Row): ApplicationSummary {
   return {
     id: Number(row.id), name: String(row.name), email: String(row.email), status: row.status as PassStatus,
-    version: Number(row.version), createdAt: Number(row.created_at_ms), updatedAt: Number(row.updated_at_ms),
+    pass: row.pass_type as PassType | null, version: Number(row.version), createdAt: Number(row.created_at_ms), updatedAt: Number(row.updated_at_ms),
   };
 }
 
@@ -48,7 +71,7 @@ export async function clearPassData(transaction: DatabaseTransaction): Promise<v
     "DELETE FROM pass_activity",
     "DELETE FROM user_auth WHERE kind = 'oauth' OR guest_id IN (SELECT id FROM users WHERE role = 'user')",
     "DELETE FROM users WHERE role = 'user'",
-    `UPDATE users SET name = NULL, phone = NULL, status = NULL, round = NULL, qr_code = NULL,
+    `UPDATE users SET name = NULL, phone = NULL, pass_type = NULL, status = NULL, round = NULL, qr_code = NULL,
       created_at_ms = NULL, updated_at_ms = NULL, version = version + 1 WHERE status IS NOT NULL`,
   ]);
 }
@@ -87,9 +110,9 @@ export async function submitApplication(
   transaction: DatabaseTransaction, account: GuestAccount, input: ApplicationInput, round: number, now: number,
 ): Promise<void> {
   const { rowsAffected } = await transaction.execute({
-    sql: `UPDATE users SET name = ?, phone = ?, status = 'pending', round = ?, created_at_ms = ?, updated_at_ms = ?
+    sql: `UPDATE users SET name = ?, phone = ?, pass_type = ?, status = 'pending', round = ?, created_at_ms = ?, updated_at_ms = ?
       WHERE id = ? AND email = ? AND status IS NULL`,
-    args: [input.name, input.phone, round, now, now, account.id, account.email],
+    args: [input.name, input.phone, input.pass, round, now, now, account.id, account.email],
   });
   if (rowsAffected !== 1) throw ApiError.conflict("You already have an application.");
 }
@@ -160,11 +183,11 @@ export async function findRequest(
 
 export async function findPassByCode(
   transaction: DatabaseTransaction, code: string,
-): Promise<Pick<ApplicationSummary, "id" | "email" | "name" | "status"> | null> {
+): Promise<Pick<ApplicationSummary, "id" | "email" | "name" | "status" | "pass"> | null> {
   const { rows: [row] } = await transaction.execute({
-    sql: "SELECT id, email, name, status FROM users WHERE qr_code = ?", args: [code],
+    sql: "SELECT id, email, name, status, pass_type FROM users WHERE qr_code = ?", args: [code],
   });
-  return row ? { id: Number(row.id), email: String(row.email), name: String(row.name), status: row.status as PassStatus } : null;
+  return row ? { id: Number(row.id), email: String(row.email), name: String(row.name), status: row.status as PassStatus, pass: row.pass_type as PassType | null } : null;
 }
 
 export async function addVerification(
@@ -189,6 +212,7 @@ function filterApplications(query: ListQuery): { clauses: string[]; args: Databa
   }
   if (query.domain) { clauses.push("a.email_domain = ?"); args.push(query.domain); }
   if (query.status) { clauses.push("a.status = ?"); args.push(query.status); }
+  if (query.pass) { clauses.push("a.pass_type = ?"); args.push(query.pass); }
   return { clauses, args };
 }
 

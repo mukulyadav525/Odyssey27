@@ -25,7 +25,7 @@ export default function Passes(): React.JSX.Element {
               <div className="pass-stub">
                 <p className="mid">{festivalPass.price}</p>
                 <p>Dates: {site.dates.toLowerCase()}</p>
-                <Link className="btn btn-maroon" href="/my-passes" aria-label={`Get this pass: ${pass.name}`}>Get this pass</Link>
+                <Link className="btn btn-maroon" href={`/my-passes?pass=${pass.slug}`} aria-label={`Get this pass: ${pass.name}`}>Get this pass</Link>
               </div>
             </article>
           </Reveal>

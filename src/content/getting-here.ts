@@ -9,7 +9,8 @@ export const festivalPass = {
   show: "If approved, show your QR code at the gate.",
 };
 
-/** The three ways to come. Every "Get this pass" button opens My pass, where guests sign in and apply. */
+/** The three ways to come. Every "Get this pass" button opens My pass, where guests sign in and apply.
+    The types saved with an application are PASS_TYPES in passes.types.ts, and start with these slugs. */
 export const passes = [
   { slug: "baraati", name: "Baraati", days: "One day", text: "Entry on the day you choose, with all daytime events", picture: "/img/elephant.webp" },
   { slug: "sangeet", name: "Sangeet", days: "Both days", text: "Entry on both days, with all daytime events", picture: "/img/folk.webp" },
