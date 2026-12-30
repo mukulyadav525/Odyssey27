@@ -117,10 +117,9 @@ export function CardIcon() {
   );
 }
 
-/** The six groups fold away. They start open on a laptop, where they fold together, and closed on a phone, where they open one by one. */
+/** Links every page. The six groups fold away. They start open on a laptop, where they fold together, and closed on a phone, where they open one by one. */
 function Footer() {
   const [open, setOpen] = useState<string[] | null>(null);
-  const openPages = useOpenPages();
   const small = () => matchMedia("(max-width: 860px)").matches;
   const all = rooms.map((room) => room.name);
   useEffect(() => setOpen(small() ? [] : rooms.map((room) => room.name)), []);
@@ -146,11 +145,10 @@ function Footer() {
         {rooms.map((room) => (
           <nav key={room.name} aria-label={room.name} className={open === null ? "" : open.includes(room.name) ? "is-open" : "is-shut"}>
             <h2><button type="button" aria-expanded={open?.includes(room.name) ?? true} onClick={() => fold(room.name)}>{room.name}<svg viewBox="0 0 24 24" aria-hidden><path d="M6 9l6 6 6-6" /></svg></button></h2>
-            <div>{room.pages.filter((page) => !page.minor).map((page) => <Link key={page.href} href={page.href}>{page.name}</Link>)}</div>
+            <div>{room.pages.map((page) => <Link key={page.href} href={page.href}>{page.name}</Link>)}</div>
           </nav>
         ))}
       </div>
-      <button type="button" className="btn btn-line btn-small footer-all" onClick={openPages}><CardIcon /> All {rooms.reduce((sum, room) => sum + room.pages.length, 0)} pages</button>
     </footer>
   );
 }

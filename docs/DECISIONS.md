@@ -22,7 +22,8 @@ What was decided, why, and what was tried and dropped. The newest decision wins.
 | Names of events, passes and places are in the Odyssey lettering again. A name with j, x, z or a number stays in DM Sans | As in Figma | 25 Dec 2026, evening |
 | Events and Contact are indigo and Sponsors is plum, as in Figma. Team stays red | As in Figma; the red Team page was asked for by name | 25 Dec 2026, evening |
 | The Gallery, Past Editions and Aftermovies use 2023 and 2024 posts from the fest's Instagram, with credits. Films open on Instagram and are not hosted here | Asked for by the team; the college server has little space | 25 Dec 2026, evening |
-| "All pages" is in the footer and on Home, not in the laptop menu. On phones it is the "Menu" button | The menu was crowded | 25 Dec 2026 |
+| The footer links every page under its six groups. It has no "All pages" button | Asked for by the team | 30 Dec 2026 |
+| "All pages" is on the not-found page, not in the laptop menu. On phones it is the "Menu" button | The menu was crowded | 25 Dec 2026; footer changed 30 Dec 2026 |
 | Contact opens with common questions, then the form, then Google Maps, then Emergency Contacts. No other phone number or office list | Team review | 25 Dec 2026 |
 | The 3D campus is traced from the team's campus map, to scale | Outlines, roads and paths are in `src/content/campus-plan.ts`. Some building heights are estimates. The main stage and Halwai Gali spots still need checking. Keep the OpenStreetMap credit under the map | 25 Dec 2026 |
 | All 42 sessions, venues and prize pools come from the team's plan and live in `src/content/events.ts` | One place to change them, used by Schedule, Events, Competitions and the Map | 23 Dec 2026 |

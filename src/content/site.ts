@@ -32,8 +32,7 @@ export type Room = {
   sideInk: string;
   floor: string;
   picture: string;
-  /** `minor` pages are left out of the footer. They stay in the pop-up card. */
-  pages: { name: string; href: string; minor?: true }[];
+  pages: { name: string; href: string }[];
 };
 
 export const rooms: Room[] = [
@@ -43,12 +42,12 @@ export const rooms: Room[] = [
     wall: "#a6133a", side: "#f0a93b", sideInk: "#5d1004", floor: "#7d1f2a",
     picture: "/img/elephant.webp",
     pages: [
-      { name: "Home", href: "/", minor: true },
+      { name: "Home", href: "/" },
       { name: "About Odyssey", href: "/about" },
       { name: "Past Editions", href: "/past-editions" },
-      { name: "Aftermovies", href: "/aftermovies", minor: true },
+      { name: "Aftermovies", href: "/aftermovies" },
       { name: "Gallery", href: "/gallery" },
-      { name: "Announcements", href: "/announcements", minor: true },
+      { name: "Announcements", href: "/announcements" },
     ],
   },
   {
@@ -60,9 +59,9 @@ export const rooms: Room[] = [
       { name: "Schedule", href: "/schedule" },
       { name: "Events", href: "/events" },
       { name: "Competitions", href: "/competitions" },
-      { name: "Workshops", href: "/workshops", minor: true },
+      { name: "Workshops", href: "/workshops" },
       { name: "Artist Lineup", href: "/artists" },
-      { name: "Special Guests", href: "/guests", minor: true },
+      { name: "Special Guests", href: "/guests" },
     ],
   },
   {
@@ -72,7 +71,7 @@ export const rooms: Room[] = [
     picture: "/img/baraat.webp",
     pages: [
       { name: "Passes", href: "/passes" },
-      { name: "My Passes", href: "/my-passes", minor: true },
+      { name: "My Passes", href: "/my-passes" },
       { name: "Accommodation", href: "/accommodation" },
       { name: "Travel Guide", href: "/travel" },
       { name: "Campus Map", href: "/map" },
@@ -85,7 +84,7 @@ export const rooms: Room[] = [
     picture: "/img/juti.svg",
     pages: [
       { name: "Digital Photo Booth", href: "/photo-booth" },
-      { name: "Guestbook", href: "/guestbook", minor: true },
+      { name: "Guestbook", href: "/guestbook" },
       { name: "Merchandise", href: "/merch" },
     ],
   },
@@ -98,8 +97,8 @@ export const rooms: Room[] = [
       { name: "Organising Team", href: "/team" },
       { name: "Campus Ambassador", href: "/campus-ambassador" },
       { name: "Sponsors", href: "/sponsors" },
-      { name: "Sponsor Odyssey", href: "/sponsor-us", minor: true },
-      { name: "Media & Press", href: "/press", minor: true },
+      { name: "Sponsor Odyssey", href: "/sponsor-us" },
+      { name: "Media & Press", href: "/press" },
       { name: "Shagun", href: "/shagun" },
     ],
   },

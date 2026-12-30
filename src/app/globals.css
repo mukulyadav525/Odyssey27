@@ -155,7 +155,6 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .footer .is-open > div { animation: rise .35s var(--out); }
 .footer-cols a { display: block; font-size: 1.25rem; padding: .42rem 0; text-decoration: none; }
 .footer a { text-underline-offset: .25em; }
-.footer-all { margin-top: 2.5rem; }
 @media (hover: hover) and (pointer: fine) { .footer a:hover { color: #fff; text-decoration: underline; } }
 
 /* Shared pieces */
