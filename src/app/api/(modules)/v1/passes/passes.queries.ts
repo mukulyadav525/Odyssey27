@@ -36,7 +36,7 @@ export function ensurePassType(): Promise<void> {
 function mapSummary(row: Row): ApplicationSummary {
   return {
     id: Number(row.id), name: String(row.name), email: String(row.email), status: row.status as PassStatus,
-    pass: row.pass_type as PassType | null, version: Number(row.version), createdAt: Number(row.created_at_ms), updatedAt: Number(row.updated_at_ms),
+    pass: (row.pass_type ?? null) as PassType | null, version: Number(row.version), createdAt: Number(row.created_at_ms), updatedAt: Number(row.updated_at_ms),
   };
 }
 
@@ -187,7 +187,7 @@ export async function findPassByCode(
   const { rows: [row] } = await transaction.execute({
     sql: "SELECT id, email, name, status, pass_type FROM users WHERE qr_code = ?", args: [code],
   });
-  return row ? { id: Number(row.id), email: String(row.email), name: String(row.name), status: row.status as PassStatus, pass: row.pass_type as PassType | null } : null;
+  return row ? { id: Number(row.id), email: String(row.email), name: String(row.name), status: row.status as PassStatus, pass: (row.pass_type ?? null) as PassType | null } : null;
 }
 
 export async function addVerification(

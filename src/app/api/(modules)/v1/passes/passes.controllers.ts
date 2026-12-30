@@ -18,13 +18,13 @@ function quoteCsv(value: string): string {
 export async function handleGuestPasses(request: Request, path: string[]): Promise<Response | null> {
   if (path.length !== 1 || path[0] !== "passes") return null;
   const account = await getUserAccount();
-  if (account) await ensurePassType();
   if (request.method === "GET") {
     return privateJson({ available: canSignIn(), account: account ? await getGuestPass(account) : null });
   }
   if (request.method === "POST") {
     if (!account) throw ApiError.unAuthorized("Sign in to apply for a pass.");
     const input = APPLICATION_INPUT.parse(await jsonBody(request, 4096));
+    await ensurePassType();
     return privateJson(await applyForPass(account, input), 201);
   }
   return null;
