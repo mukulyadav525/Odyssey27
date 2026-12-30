@@ -1,3 +1,4 @@
+import { submissions } from "@/lib/fest/submission-model";
 import { z } from "zod";
 import ApiError from "./api-error.utils";
 import { apiError } from "./http.utils";
@@ -10,6 +11,8 @@ type StaffMiddleware = (request: Request, path: string[], run: () => Promise<Res
 const RECORD_ID = z.string().regex(/^\d+$/).transform(Number).pipe(z.number().int());
 const PUBLIC_LIMIT = createRateLimit(6000, 1200);
 const STAFF_LIMIT = createRateLimit(600, 120);
+/** Public feeds and visitor forms that the college server's pages use. Sign-in and passes stay on this site. */
+const COLLEGE_MODULES = new Set(["schedule", "artists", "announcements", "newsletter", ...Object.keys(submissions)]);
 const ROUTE_PATH = z.array(z.string().regex(/^[^/]+$/)).min(1);
 
 export function parseRecordId(value: string | undefined, minimum: number = 1): number {
@@ -23,10 +26,10 @@ export function handleRequest(
 ): (request: Request, context: RouteContext) => Promise<Response> {
   return async (request, context): Promise<Response> => {
     try {
-      checkOrigin(request);
+      const parsed = ROUTE_PATH.safeParse((await context.params).path);
+      checkOrigin(request, !staff && parsed.success && COLLEGE_MODULES.has(parsed.data[0]));
       const limited = (staff ? STAFF_LIMIT : PUBLIC_LIMIT)(request);
       if (limited) return limited;
-      const parsed = ROUTE_PATH.safeParse((await context.params).path);
       if (!parsed.success) throw ApiError.notFound("Route unavailable.");
       const dispatch = async (): Promise<Response> => {
         for (const controller of controllers) {

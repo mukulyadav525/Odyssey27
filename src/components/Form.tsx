@@ -1,5 +1,6 @@
 "use client";
 
+import { backend } from "@/lib/fest/backend";
 import { lazy, Suspense, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type HCaptchaInstance from "@hcaptcha/react-hcaptcha";
 import { site } from "@/content/site";
@@ -69,7 +70,7 @@ export function SiteForm({ fields, button, note, id, children, web3FormsKey, vis
       try {
         const payload = JSON.stringify(answers);
         if (submission.current?.payload !== payload) submission.current = { payload, requestId: crypto.randomUUID() };
-        const response = await fetch(`/api/v1/${visitorForm}`, {
+        const response = await fetch(`${backend}/api/v1/${visitorForm}`, {
           method: "POST",
           cache: "no-store",
           headers: { "Content-Type": "application/json" },

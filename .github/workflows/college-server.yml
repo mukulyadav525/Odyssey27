@@ -1,10 +1,13 @@
 name: Build for the college server
 
-# Every push to main builds the site and puts the finished files on the
-# `college-server` branch. The server picks them up from there (deploy/update.sh).
+# Builds the site as plain files and puts them on the `college-server` branch.
+# The server picks them up from there (deploy/update.sh). It runs on every push
+# to main, and every three hours to bring in schedule edits from the staff panel.
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -14,23 +17,25 @@ concurrency:
   group: college-server
   cancel-in-progress: true
 
+env:
+  STATIC_EXPORT: "1"
+  NEXT_PUBLIC_BACKEND_URL: https://odc27.netlify.app
+  # Web3Forms calls this key public; the contact page sends it to every visitor.
+  W3FORM_KEY: ${{ vars.W3FORM_KEY }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
+      - run: node deploy/prepare-college.mjs
       - run: bun run build
-        env:
-          STATIC_EXPORT: "1"
       - run: node deploy/direct-links.mjs out
       - name: Put the finished site on the college-server branch
         env:
@@ -41,6 +46,12 @@ jobs:
           git init -q -b college-server
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
           git add -A
           git commit -q -m "Site built from $GITHUB_SHA"
-          git push -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" college-server
+          git fetch -q --depth 1 origin college-server || true
+          if [ "$(git rev-parse -q --verify 'FETCH_HEAD^{tree}')" = "$(git rev-parse 'HEAD^{tree}')" ]; then
+            echo "Nothing changed since the last build"
+          else
+            git push -f origin college-server
+          fi

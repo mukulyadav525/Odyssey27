@@ -57,6 +57,17 @@ Titles are drawn from outlines of the team's lettering (`src/lib/glyphs.ts`), so
 
 Deploy a Next.js runtime with `bun run build` and `bun run start`.
 
+### The college server
+
+[odyssey.iiitd.edu.in](https://odyssey.iiitd.edu.in) only shows files, so it gets the pages as plain files while the API and the staff panel stay on Netlify. Every push to `main` runs `.github/workflows/college-server.yml`, which builds the pages and puts them on the `college-server` branch. The server fetches that branch with `deploy/update.sh`, run from cron, so nobody copies files by hand. If a build fails, the server keeps the last working site. To undo a change, revert it on `main`.
+
+- Forms, announcements, artists and the map read from Netlify as visitors use them. Schedule, event and competition pages are written during the build, so an edit in the staff panel reaches them within a few hours, or at once if you run the workflow by hand from the Actions tab.
+- `src/lib/fest/backend.ts` holds the college address. The API accepts reads and visitor forms from it, but not staff requests.
+- The Contact form needs the public Web3Forms key as a repository variable named `W3FORM_KEY`.
+- Sign-in and passes work on Netlify only, so the college pass pages link there.
+- That web server shows Home for any address that isn't a file, so `deploy/direct-links.mjs` adds a small script that makes addresses such as `/team/` open the right page.
+- The college copy leaves out `public/possibleUsableAssets`. Move a picture to `public/img` before using it on a page.
+
 ## Contact email
 
 Set `W3FORM_KEY` before building the site. Use the Web3Forms access key for the marketing inbox. The Contact page passes this public key to the browser, which submits the form directly to Web3Forms. The visitor's email is used as Reply-To. Submissions go to the inbox without a Turso write. After deploying, enable hCaptcha in the form settings in Web3Forms so the provider requires a valid challenge. The Contact page uses the Web3Forms free-plan site key. See [hCaptcha setup](https://docs.web3forms.com/getting-started/customizations/spam-protection/hcaptcha) and [Web3Forms setup](https://docs.web3forms.com/getting-started/installation).

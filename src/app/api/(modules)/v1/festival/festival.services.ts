@@ -1,3 +1,4 @@
+import { backend } from "@/lib/fest/backend";
 import { canUseStaffSection, type StaffRole } from "@/lib/staff/access";
 import sharp from "sharp";
 import { randomUUID } from "node:crypto";
@@ -189,7 +190,17 @@ const cachedSchedule = unstable_cache(async (): Promise<ScheduleSnapshot> => {
   return { events: await readEvents(), expiresAt };
 }, ["fest-schedule-snapshot"], { revalidate: 15, tags: ["fest-schedule"] });
 
+// The college server's pages are built ahead of time from the schedule the backend has at that moment.
+// A failed read stops that build, so the server keeps the pages it already shows.
+async function builtSchedule(): Promise<ScheduleSnapshot> {
+  const response = await fetch(`${backend}/api/v1/schedule`, { signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) throw new Error(`Schedule read failed: ${response.status}`);
+  const { events } = await response.json() as { events: EventRecord[] };
+  return { events, expiresAt: Infinity };
+}
+
 export const scheduleSnapshot = cache(async (): Promise<ScheduleSnapshot | null> => {
+  if (backend) return builtSchedule();
   await requestConnection();
   if (!ENV.databaseUrl) return { events: SEED_EVENTS, expiresAt: Date.now() + PUBLIC_FEED_TTL_MS };
   try { return await cachedSchedule(); }

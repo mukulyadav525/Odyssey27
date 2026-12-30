@@ -1,10 +1,12 @@
+import { collegeSite } from "@/lib/fest/backend";
 import ApiError from "../utils/api-error.utils";
 import { privateJson } from "../utils/http.utils";
 
 const WINDOW_MS = 60_000;
 
-export function checkOrigin(request: Request): void {
+export function checkOrigin(request: Request, collegeAllowed: boolean = false): void {
   const origin = request.headers.get("origin");
+  if (collegeAllowed && origin === collegeSite) return;
   if (origin !== null) {
     const url = new URL(request.url);
     const protocol = request.headers.get("x-forwarded-proto") === "https" ? "https:" : url.protocol;

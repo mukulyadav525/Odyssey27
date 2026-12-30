@@ -1,5 +1,6 @@
 "use client";
 
+import { backend } from "@/lib/fest/backend";
 import Link from "next/link";
 import qrcode from "qrcode-generator";
 import type { FormEvent, ReactElement } from "react";
@@ -53,6 +54,15 @@ function readField(event: FormEvent<HTMLFormElement>, name: string): string {
 }
 
 export function GetPass({ accountPage = false }: { accountPage?: boolean }): ReactElement {
+  if (!backend) return <PassAccount accountPage={accountPage} />;
+  // Sign-in works on one address only, so the college server's pages send guests there.
+  return <div className={accountPage ? "wrap card cream pass-account stack" : "pass-panel stack"}>
+    <p>{festivalPass.apply}</p>
+    <div><a className="btn btn-maroon" href={`${backend}/${accountPage ? "my-passes" : "passes"}`}>{accountPage ? "Open My pass" : "Get your pass"}</a></div>
+  </div>;
+}
+
+function PassAccount({ accountPage }: { accountPage: boolean }): ReactElement {
   const { view, busy, error, auth, refresh, apply } = usePassAccount();
   const account = view?.account;
   const message = auth && Object.hasOwn(passAuthMessages, auth)
