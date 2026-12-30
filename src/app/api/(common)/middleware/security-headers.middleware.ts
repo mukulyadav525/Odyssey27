@@ -18,6 +18,9 @@ export function getSecurityHeaders(
         }
       : false,
     strictTransportSecurity: ENV.production,
+    // Not "no-referrer": with it, browsers send "Origin: null" when a form such as Sign out is submitted,
+    // and checkOrigin refuses that. Other sites still get no referrer.
+    referrerPolicy: { policy: "same-origin" },
   })(request, response, (error?: unknown): void => {
     if (error) throw error;
   });
