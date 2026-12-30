@@ -3,6 +3,7 @@ import { unstable_cache, revalidateTag } from "next/cache";
 import { cache } from "react";
 import { connection as requestConnection } from "next/server";
 import { events as originalEvents, minutes } from "@/content/events";
+import { backend } from "./backend";
 import { photoUrl, sessionsSchema, type EventRecord, type ArtistRecord, type Announcement } from "./model";
 
 let client: Client | undefined;
@@ -109,7 +110,17 @@ const cachedSchedule = unstable_cache(async () => {
   return { events: await readEvents(), expiresAt };
 }, ["fest-schedule-snapshot"], { revalidate: 15, tags: ["fest-schedule"] });
 
+// The college server's pages are built ahead of time from the schedule the backend has at that moment.
+// A failed read stops that build, so the server keeps the pages it already shows.
+async function builtSchedule() {
+  const response = await fetch(`${backend}/api/v1/schedule`, { signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) throw new Error(`Schedule read failed: ${response.status}`);
+  const { events } = await response.json() as { events: EventRecord[] };
+  return { events, expiresAt: Infinity };
+}
+
 export const scheduleSnapshot = cache(async () => {
+  if (backend) return builtSchedule();
   await requestConnection();
   if (!process.env.TURSO_DATABASE_URL) return { events: seedEvents, expiresAt: Date.now() + freshnessMs };
   try { return await cachedSchedule(); }

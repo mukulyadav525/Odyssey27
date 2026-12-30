@@ -1,5 +1,6 @@
 "use client";
 
+import { backend } from "@/lib/fest/backend";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { announcements } from "@/content/fest";
@@ -57,7 +58,7 @@ export function EmailBox({ button, tone = "gold", folded = false, mode = "subscr
     setSending(true);
     const failureMessage = `Could not ${mode}. Try again.`;
     try {
-      const response = await fetch(unsubscribing ? "/api/v1/newsletter/unsubscribe" : "/api/v1/newsletter", {
+      const response = await fetch(`${backend}/api/v1/newsletter${unsubscribing ? "/unsubscribe" : ""}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),

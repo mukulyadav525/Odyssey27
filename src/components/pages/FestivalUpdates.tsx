@@ -1,5 +1,6 @@
 "use client";
 
+import { backend } from "@/lib/fest/backend";
 import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import type { Announcement } from "@/lib/fest/model";
@@ -61,7 +62,7 @@ export function ArtistLineup({ compact = false, fallback }: { compact?: boolean;
           <div className="g3 grid">
             {(compact ? items.slice(0, 3) : items).map((artist) => (
               <article className="card cream stack" key={artist.id}>
-                {artist.photoUrl && <img src={artist.photoUrl} alt={artist.name} loading="lazy" />}
+                {artist.photoUrl && <img src={backend + artist.photoUrl} alt={artist.name} loading="lazy" />}
                 {artist.badge && <span className="label">{artist.badge}</span>}
                 <h3 className="mid">{artist.name}</h3>
                 <p>{artist.role}</p>

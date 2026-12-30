@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type RefObject } from "react";
+import { backend } from "./backend";
 import type { Announcement, MapSession, PublicArtist } from "./model";
 
 import type { PublicFoundItem } from "./submission-model";
@@ -12,7 +13,7 @@ const requests = new Map<Feed, { promise: Promise<unknown>; until: number }>();
 function loadFeed<Key extends Feed>(feed: Key): Promise<PublicData[Key]> {
   const previous = requests.get(feed);
   if (previous && Date.now() < previous.until) return previous.promise as Promise<PublicData[Key]>;
-  const url = feed === "map" ? "/api/v1/schedule?view=map" : `/api/v1/${feed}`;
+  const url = backend + (feed === "map" ? "/api/v1/schedule?view=map" : `/api/v1/${feed}`);
   const started = Date.now();
   const entry = { promise: Promise.resolve<unknown>(null), until: Infinity };
   entry.promise = fetch(url, { signal: AbortSignal.timeout(8000) }).then(async (response) => {

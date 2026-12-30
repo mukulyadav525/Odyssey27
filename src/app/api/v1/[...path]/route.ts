@@ -1,3 +1,4 @@
+import { collegeSite } from "@/lib/fest/backend";
 import { ApiError, publicAnnouncements, publicArtists, scheduleSnapshot } from "@/lib/fest/db";
 import { apiError, jsonBody, privateJson, publicJson } from "@/lib/fest/http";
 import { subscribeToNewsletter, unsubscribeFromNewsletter } from "@/lib/fest/newsletter";
@@ -42,7 +43,7 @@ export async function POST(request: Request, { params }: Context) {
     const unsubscribe = module === "newsletter" && rest.length === 1 && rest[0] === "unsubscribe";
     const visitorForm = !rest.length && isSubmissionModule(module) && module !== "found-items";
     if (!signup && !unsubscribe && !visitorForm) throw new ApiError(404, "Route unavailable.");
-    if (request.headers.get("sec-fetch-site") === "cross-site") throw new ApiError(403, "Request origin is not allowed.");
+    if (request.headers.get("sec-fetch-site") === "cross-site" && request.headers.get("origin") !== collegeSite) throw new ApiError(403, "Request origin is not allowed.");
     if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
       throw new ApiError(415, "Use JSON request data.");
     }
