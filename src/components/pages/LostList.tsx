@@ -18,7 +18,7 @@ export function LostList() {
         <div className="luggage" key={kind}>
           {visible.map((item) => (
             <article key={item.id} className={item.id % 2 ? "cream" : "gold"}>
-              <p className="label accent">No. {item.id}</p><h2 className="mid">{item.title}</h2><p>{item.description}<small>{item.location}</small></p>
+              <p className="label accent">No. {item.id}</p><h3 className="mid">{item.title}</h3><p>{item.description}<small>{item.location}</small></p>
               <Link href="/map" className="btn btn-maroon btn-small">Find the help desk</Link>
             </article>
           ))}

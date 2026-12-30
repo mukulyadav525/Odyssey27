@@ -47,7 +47,7 @@ Each is 1920 pixels wide.
 |  | [Sponsor Odyssey](pages/sponsor-us.webp) | [Open](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2466-86192) |
 |  | [Media & Press](pages/press.webp) | [Open](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2466-87847) |
 |  | [Shagun](pages/shagun.webp) | [Open](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2456-70153) |
-| Help | [Contact Us](pages/contact.webp) | [Open](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2456-70212) |
+| Help (now three pages, see DECISIONS.md) | [Contact Us](pages/contact.webp) | [Open](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2456-70212) |
 |  | [FAQs](pages/faqs.webp) | [Open](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2467-90173) |
 |  | [Feedback](pages/feedback.webp) | [Open](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2456-70347) |
 |  | [Lost & Found](pages/lost-and-found.webp) | [Open](https://www.figma.com/design/y7AcjDS8aoiACJLEYD4tqF/?node-id=2467-92708) |

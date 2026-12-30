@@ -7,6 +7,7 @@ What was decided, why, and what was tried and dropped. The newest decision wins.
 | Decision | Why | Date |
 | --- | --- | --- |
 | The whole site, backend included, runs on the college server at odyssey.iiitd.edu.in and updates itself from `main` | Asked for by the team | 30 Dec 2026 |
+| Emergency Contacts is part of Contact Us. Terms, Privacy Policy and Refund Policy are part of FAQs. Lost & Found and Feedback are part of House Rules (`/code-of-conduct`). The old links lead to the right part (`next.config.ts`) | Asked for by the team | 30 Dec 2026 |
 | Live updates are part of Announcements. The separate Live Updates page, the Leaderboard and My Registrations are removed, and their old links lead to Announcements, Campus Ambassador and My Passes (`next.config.ts`) | Asked for by the team | 30 Dec 2026 |
 | Passes shows the three passes from Figma (Baraati, Sangeet, Shaadi). Every "Get this pass" button opens My Passes, where guests sign in with Google and apply. The chosen pass is saved with the application (Baraati with its day) and shown to staff, in the export and at the gate scan. All three are free | Asked for by the team; the button follows the Figma prototype | 30 Dec 2026 |
 | The **first version** of the site is the approved look, with the later animations added | It had the most life of all the versions tried | 24 Dec 2026 |
@@ -21,12 +22,12 @@ What was decided, why, and what was tried and dropped. The newest decision wins.
 | Events and Contact are indigo and Sponsors is plum, as in Figma. Team stays red | As in Figma; the red Team page was asked for by name | 25 Dec 2026, evening |
 | The Gallery, Past Editions and Aftermovies use 2023 and 2024 posts from the fest's Instagram, with credits. Films open on Instagram and are not hosted here | Asked for by the team; the college server has little space | 25 Dec 2026, evening |
 | "All pages" is in the footer and on Home, not in the laptop menu. On phones it is the "Menu" button | The menu was crowded | 25 Dec 2026 |
-| Contact opens with common questions, then the form, then Google Maps. No phone number or office list | Team review | 25 Dec 2026 |
+| Contact opens with common questions, then the form, then Google Maps, then Emergency Contacts. No other phone number or office list | Team review | 25 Dec 2026 |
 | The 3D campus is traced from the team's campus map, to scale | Outlines, roads and paths are in `src/content/campus-plan.ts`. Some building heights are estimates. The main stage and Halwai Gali spots still need checking. Keep the OpenStreetMap credit under the map | 25 Dec 2026 |
 | All 42 sessions, venues and prize pools come from the team's plan and live in `src/content/events.ts` | One place to change them, used by Schedule, Events, Competitions and the Map | 23 Dec 2026 |
 | Small colour changes, animations and additions are welcome if they fit the theme | The site should feel alive | 24 Dec 2026 |
 | Home opens straight on the sunset | A fort-gate intro was built and removed | 24 Dec 2026 |
-| 35 pages in six groups, all reachable from the "All pages" pop-up card | Too many for a menu; the card makes finding them fun | 23 Dec 2026 |
+| Every page sits in one of six groups, all reachable from the "All pages" pop-up card | Too many for a menu; the card makes finding them fun | 23 Dec 2026 |
 | Menu: Schedule, Events, Sponsors, Team, Contact, Donate, Passes | The design team's list | 23 Dec 2026 |
 | Laptop first, phones get one column | Asked for at the start | 23 Dec 2026 |
 | Next.js, TypeScript and plain CSS, with no UI kit | Kits pull every site towards the same look | 23 Dec 2026 |

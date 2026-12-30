@@ -301,6 +301,9 @@
 .find-directions p:not(:empty) { margin-top: .625rem; }
 .find-directions button:disabled { cursor: wait; opacity: .8; }
 .section-gap { margin-top: 5.5rem; }
+
+/* A page joined to another one: Emergency under Contact, policies under FAQs, Lost & Found and Feedback under House Rules */
+.part { padding-top: 7rem; scroll-margin-top: 2rem; } .part-sub { font-size: 1.875rem; line-height: 1.4; text-align: center; max-width: 80rem; margin: .75rem auto 2.5rem; padding-inline: var(--gutter); } .btns-centre { justify-content: center; }
 .find { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; margin-top: 2rem; } 
 .accordion { background: var(--cream); color: var(--ink); border-radius: 1.75rem; padding: .75rem 3rem; margin-top: 1.5rem; } .accordion > div + div { border-top: 1px solid var(--line); } .accordion button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 2rem; text-align: left; font-weight: 700; font-size: 1.875rem; letter-spacing: -.015em; min-height: 5.5rem; padding: 1rem 0; } .accordion svg { width: 2.25rem; flex: none; fill: none; stroke: var(--rani); stroke-width: 2.4; stroke-linecap: round; } .accordion .v { transform-origin: 50% 50%; transition: transform .25s var(--out); } .accordion .open .v { transform: scaleY(0); }
 .answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s var(--out); } .answer p { overflow: hidden; max-width: 72rem; } .open > .answer { grid-template-rows: 1fr; } .answer p::after { content: ""; display: block; height: 1.75rem; }
@@ -394,14 +397,14 @@ html:has(.solid-nav) .nav::before { background: var(--ink); opacity: 1; }
 
 /* Lost & Found: luggage tags on a string */
 .luggage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem; padding: 1.5rem 1rem 0; animation: rise .4s var(--out); } .luggage article { position: relative; min-height: 22.5rem; padding: 2.25rem 2rem 2rem 6.25rem; display: grid; gap: .35rem; justify-items: start; align-content: start; clip-path: polygon(4.25rem 0, calc(100% - 1rem) 0, 100% 1rem, 100% calc(100% - 1rem), calc(100% - 1rem) 100%, 4.25rem 100%, 0 calc(100% - 4.5rem), 0 4.5rem); rotate: -2deg; } .luggage article:nth-child(3n+2) { rotate: 2.2deg; } .luggage article:nth-child(3n) { rotate: 1.2deg; }
-.luggage article { mask: radial-gradient(circle 1.1rem at 3rem 50%, transparent 97%, #000); } .luggage h2 { font-size: 2.4rem; } .luggage p { margin-top: .4rem; } .luggage small { display: block; font-size: 1.3rem; opacity: .8; } .luggage .btn { margin-top: .75rem; }
-.lost-form h2 { color: var(--gold); } .lost-form .btn { background: var(--gold); color: var(--ink); } .lost-form .field-error { color: #ffc9b8; } .lost-form .form { margin-top: 1.5rem; }
+.luggage article { mask: radial-gradient(circle 1.1rem at 3rem 50%, transparent 97%, #000); } .luggage h3 { font-size: 2.4rem; } .luggage p { margin-top: .4rem; } .luggage small { display: block; font-size: 1.3rem; opacity: .8; } .luggage .btn { margin-top: .75rem; }
+.lost-form h3 { color: var(--gold); } .lost-form .btn { background: var(--gold); color: var(--ink); } .lost-form .field-error { color: #ffc9b8; } .lost-form .form { margin-top: 1.5rem; }
 
 /* Terms, refunds and privacy */
-.terms { max-width: 75rem; gap: 1.25rem; } .terms .card { padding: 2.25rem 3rem; border: 1.5px solid rgb(251 232 207 / .22); } .terms h2 { color: var(--gold); margin-bottom: .6rem; } .terms + .btns { justify-content: center; }
+.terms { max-width: 75rem; gap: 1.25rem; } .terms .card { padding: 2.25rem 3rem; border: 1.5px solid rgb(251 232 207 / .22); } .terms h3 { color: var(--gold); margin-bottom: .6rem; } .terms + .btns { justify-content: center; }
 .refund-list { gap: 1.25rem; } .refund-list section { min-height: 22.5rem; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 2.5rem 3rem; } .refund-list h2 { font-size: 3rem; } .refund-list p { font-size: 1.75rem; max-width: 40rem; } .refund-list .tag { margin-top: auto; font-size: 1.35rem; padding: .5rem 1.2rem; background: var(--ink); color: var(--cream); } .refund-list .maroon .tag { background: var(--gold); color: var(--ink); }
 .how-to-ask { margin-top: 2.5rem; padding: 2.75rem 3rem; } .how-to-ask h2 { color: var(--gold); } .how-to-ask ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; counter-reset: n; margin: 1.75rem 0 1.5rem; } .how-to-ask li { counter-increment: n; position: relative; padding-left: 4.4rem; font-size: 1.7rem; line-height: 1.45; } .how-to-ask li::before { content: counter(n); position: absolute; left: 0; top: -.1em; font-size: 4.25rem; line-height: 1; font-weight: 800; color: var(--gold); } .refund-list + .how-to-ask + .wrap { margin-top: 2.5rem; }
-.promises { margin-top: 1.75rem; gap: 1.25rem; } .promises h2 { font-size: 2.6rem; margin-bottom: 1rem; }
+.promises { margin-top: 1.75rem; gap: 1.25rem; } .promises h3 { font-size: 2.6rem; margin-bottom: 1rem; }
 
 /* Merch */
 .merch-top { padding: 12rem 0 6rem; } .merch-top .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 42rem; gap: 4rem; align-items: center; } .merch-top .page-title { color: var(--ink); font-size: 9.5rem; } .merch-code { font-size: 5rem; font-weight: 700; letter-spacing: -.045em; line-height: 1.1; margin-bottom: 2.5rem; } .merch-top .btns { margin-top: 1rem; } .merch-top .tag { font-size: 1.5rem; background: var(--cream); padding: .6rem 1.2rem; }
@@ -418,9 +421,9 @@ html:has(.solid-nav) .nav::before { background: var(--ink); opacity: 1; }
 .news-pinned > div { border: .75rem solid var(--rani); padding: 2.75rem; display: grid; gap: 1.1rem; justify-items: start; color: var(--ink); }
 
 /* Emergency Contacts: big, plain and still */
-.sos { margin-top: -7.5rem; padding: 12rem 0 6rem; } .sos .wrap { display: grid; grid-template-columns: 1fr 34rem; gap: 1rem 4rem; align-items: center; } .sos h1 { grid-column: 1 / -1; font-size: 3.75rem; letter-spacing: -.035em; } .sos-number { font-size: 30rem; font-weight: 700; letter-spacing: -.045em; line-height: .95; color: var(--ivory); text-decoration: none; } .sos .stack { gap: 3.5rem; } .sos .stack p { font-size: 2.25rem; line-height: 1.4; font-weight: 600; color: var(--gold); }
-.security { margin-top: 3.5rem; } .security h2, .helplines h2 { font-size: 1.6rem; } .security h2 { color: var(--rani); } .security a:not(.btn) { display: block; font-size: 5.5rem; font-weight: 700; letter-spacing: -.045em; word-spacing: .08em; line-height: 1.2; text-decoration: none; white-space: nowrap; }
-.helplines { margin-top: 1.5rem; gap: 1.25rem; } .helplines section { display: grid; justify-items: start; padding: 2.25rem 2.5rem; } .helplines strong { font-size: 4.25rem; letter-spacing: -.045em; word-spacing: .08em; line-height: 1.25; white-space: nowrap; } .helplines .btn { margin-top: .5rem; } .helplines .indigo h2, .helplines .maroon h2 { color: var(--gold); }
+.sos { margin-top: 2.5rem; padding: 5rem 0; } .sos .wrap { display: grid; grid-template-columns: 1fr 34rem; gap: 1rem 4rem; align-items: center; } .sos h3 { grid-column: 1 / -1; font-size: 3.75rem; letter-spacing: -.035em; } .sos-number { font-size: 30rem; font-weight: 700; letter-spacing: -.045em; line-height: .95; color: var(--ivory); text-decoration: none; } .sos .stack { gap: 3.5rem; } .sos .stack p { font-size: 2.25rem; line-height: 1.4; font-weight: 600; color: var(--gold); }
+.security { margin-top: 3.5rem; } .security h3, .helplines h3 { font-size: 1.6rem; } .security h3 { color: var(--rani); } .security a:not(.btn) { display: block; font-size: 5.5rem; font-weight: 700; letter-spacing: -.045em; word-spacing: .08em; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+.helplines { margin-top: 1.5rem; gap: 1.25rem; } .helplines section { display: grid; justify-items: start; padding: 2.25rem 2.5rem; } .helplines strong { font-size: 4.25rem; letter-spacing: -.045em; word-spacing: .08em; line-height: 1.25; white-space: nowrap; } .helplines .btn { margin-top: .5rem; } .helplines .indigo h3, .helplines .maroon h3 { color: var(--gold); }
 .wait { gap: 1.25rem; margin: 1.5rem 0 2rem; } .wait li { padding: 2.25rem; }
 
 /* House rules: one band of colour for each */
@@ -447,7 +450,7 @@ html:has(.solid-nav) .nav::before { background: var(--ink); opacity: 1; }
   .luggage { grid-template-columns: 1fr; gap: 1.5rem; } .luggage article { min-height: 19rem; }
   .how-to-ask ol { grid-template-columns: 1fr; gap: 1.75rem; } .refund-list section { min-height: 17rem; padding: 2rem; } .refund-list h2 { font-size: 2.5rem; }
   .merch-top { padding: 9rem 0 4rem; } .merch-top .wrap { grid-template-columns: minmax(0, 1fr); } .merch-code { font-size: 3.6rem; margin-bottom: 1rem; }
-  .sos { padding: 10rem 0 4rem; } .sos .wrap, .house .wrap { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .sos h1 { font-size: 3rem; } .sos-number { font-size: 19rem; } .security a:not(.btn) { font-size: 2.9rem; } .house li { padding: 2rem 0; } .house h2 { font-size: 2.6rem; }
+  .sos { padding: 4rem 0; } .sos .wrap, .house .wrap { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .sos h3 { font-size: 3rem; } .sos-number { font-size: 19rem; } .security a:not(.btn) { font-size: 2.9rem; } .house li { padding: 2rem 0; } .house h2 { font-size: 2.6rem; }
   .feedback { padding: 2rem; } .ratings { gap: .4rem; } .ratings b { width: 4.75rem; height: 4.75rem; } .ratings span { font-size: 1.1rem; }
   .partners .btns { flex-wrap: wrap; }
   .tier h2 { font-size: 4.6rem; } .tier .stamp { flex: 1 1 14rem; padding: 1.5rem; } .venue-band { background: rgb(93 22 10 / .7); }

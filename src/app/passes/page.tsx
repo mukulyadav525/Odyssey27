@@ -36,7 +36,7 @@ export default function Passes(): React.JSX.Element {
         <ol className="g3 grid steps">{passSteps.map((step) => <li key={step.title} className="card maroon"><h3 className="mid">{step.title}</h3><p>{step.text}</p></li>)}</ol>
         <div className="pass-links">
           <Link href="/accommodation">Coming from outside Delhi? See accommodation</Link>
-          <Link href="/refunds">Terms and refunds</Link>
+          <Link href="/faqs#terms">Terms and refunds</Link>
         </div>
       </section>
     </Page>

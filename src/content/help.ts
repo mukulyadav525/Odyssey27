@@ -1,4 +1,4 @@
-// Contact, FAQs, Feedback, Lost & Found, Emergency Contacts, Code of Conduct, Terms, Privacy and Refunds.
+// Contact with Emergency Contacts, FAQs with Terms, Privacy and Refunds, and House Rules with Lost & Found and Feedback.
 
 export const contact = {
   address: ["Okhla Industrial Estate, Phase III", "(near Govind Puri Metro Station)", "New Delhi 110020"],
@@ -23,7 +23,7 @@ export const faqs: Faq[] = [
   { group: "Getting here", q: "What is the closest metro station?", a: "Govind Puri. Come out, then walk or take an auto to the main gate. The Travel Guide has every other way in." },
   { group: "Getting here", q: "Is there parking?", a: pending, draft: true },
   { group: "Staying over", q: "Where do outstation guests sleep?", a: "You can ask for a place to stay on the Accommodation page. Rooms and prices are still to be announced." },
-  { group: "On the day", q: "What happens if I lose my phone, or my friends?", a: "Go to the help desk or stop any volunteer. Found items are tagged and listed on the Lost & Found page." },
+  { group: "On the day", q: "What happens if I lose my phone, or my friends?", a: "Go to the help desk or stop any volunteer. Found items are tagged and listed under Lost & Found on the House Rules page." },
 ];
 
 export const ratings = ["Poor", "Fair", "Good", "Great", "Unforgettable"];

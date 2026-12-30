@@ -32,7 +32,7 @@ export default function Travel() {
         ))}
         <section className="card night strip">
           <div><h2 className="big">Going home after Nirvana Night</h2><p>Check the last metro before the finale starts, and share your cab with someone you know. If you’re stuck, find a volunteer.</p></div>
-          <div className="btns"><Link className="btn btn-gold" href="/accommodation">Stay the night</Link><Link className="btn btn-line" href="/emergency">Get help</Link></div>
+          <div className="btns"><Link className="btn btn-gold" href="/accommodation">Stay the night</Link><Link className="btn btn-line" href="/contact#emergency">Get help</Link></div>
         </section>
         <a className="btn btn-cream" href={site.maps} target="_blank" rel="noreferrer">Open in Google Maps</a>
       </div>

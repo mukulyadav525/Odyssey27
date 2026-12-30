@@ -40,7 +40,7 @@ Movement should feel like a well-run wedding: lively, never clumsy. It comes fro
 - **A new kind of piece that should arrive on scroll:** add its selector to `PIECES` in `Entrances.tsx` **and** to the matching list in `motion.css`. If only the CSS has it, the piece stays hidden.
 - **A different entrance:** set `--come` to one of the keyframes in `motion.css` (`come-up`, `come-left`, `come-right`, `come-stamp`, `come-raise`, `come-swing`) before writing a new one.
 - **One block by itself:** wrap it in `<Reveal>`.
-- **A page that should stay still:** give `<Page>` the class `calm`, as Emergency Contacts does.
+- **A page or part that should stay still:** give it the class `calm`, as Emergency Contacts does on Contact Us.
 - **Petals** are for moments that deserve them, such as a form being completed. Not for ordinary clicks.
 - **Scroll-driven CSS** goes inside `@supports (animation-timeline: ...)`, so other browsers get a still version.
 - **3D** loads only on the pages that use it. Dispose of the scene on leaving, and keep a still picture for reduced motion.

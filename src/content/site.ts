@@ -111,13 +111,7 @@ export const rooms: Room[] = [
     pages: [
       { name: "Contact Us", href: "/contact" },
       { name: "FAQs", href: "/faqs" },
-      { name: "Feedback", href: "/feedback", minor: true },
-      { name: "Lost & Found", href: "/lost-and-found", minor: true },
-      { name: "Emergency Contacts", href: "/emergency" },
-      { name: "Code of Conduct", href: "/code-of-conduct", minor: true },
-      { name: "Terms & Conditions", href: "/terms" },
-      { name: "Privacy Policy", href: "/privacy" },
-      { name: "Refund Policy", href: "/refunds" },
+      { name: "House Rules", href: "/code-of-conduct" },
     ],
   },
 ];

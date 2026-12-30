@@ -4,12 +4,18 @@ import { getSecurityHeaders } from "./src/app/api/(common)/middleware/security-h
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  // Pages that were removed. Old links land on the closest page that is left.
+  // Pages that were removed or joined to another. Old links land on the part or page that took their place.
   async redirects() {
     return [
       { source: "/live", destination: "/announcements", permanent: false },
       { source: "/leaderboard", destination: "/campus-ambassador", permanent: false },
       { source: "/my-registrations", destination: "/my-passes", permanent: false },
+      { source: "/emergency", destination: "/contact#emergency", permanent: false },
+      { source: "/terms", destination: "/faqs#terms", permanent: false },
+      { source: "/privacy", destination: "/faqs#privacy", permanent: false },
+      { source: "/refunds", destination: "/faqs#refunds", permanent: false },
+      { source: "/lost-and-found", destination: "/code-of-conduct#lost-and-found", permanent: false },
+      { source: "/feedback", destination: "/code-of-conduct#feedback", permanent: false },
     ];
   },
   async headers(): Promise<{ source: string; headers: { key: string; value: string }[] }[]> {

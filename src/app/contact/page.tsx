@@ -6,6 +6,7 @@ import { Heading } from "@/components/Heading";
 import { Page, PageHead } from "@/components/Page";
 import { Accordion } from "@/components/pages/Accordion";
 import { CampusDirections } from "@/components/pages/CampusDirections";
+import { Emergency } from "@/components/pages/Emergency";
 import { Word } from "@/components/Word";
 import { routes } from "@/content/getting-here";
 import { contact, faqs } from "@/content/help";
@@ -17,7 +18,7 @@ export default function Contact() {
   const road = routes.find((route) => route.from === "road");
   return (
     <Page tint="indigo" long>
-      <PageHead title="contact us" flank="elephants" sub="Quick answers first. If yours isn’t here, write to us." />
+      <PageHead title="contact us" flank="elephants" sub="Quick answers first. If yours isn’t here, write to us."><div className="btns"><a className="btn btn-gold" href="#emergency">Emergency contacts</a></div></PageHead>
       <section className="wrap"><Accordion items={[0, 3, 1, 8, 5].map((i) => faqs[i])} look="bars" /><Link className="btn btn-line top-gap" href="/faqs">All questions</Link></section>
       <section className="wrap ticket cream section-gap">
         <div className="ticket-side stack hello">
@@ -43,6 +44,7 @@ export default function Contact() {
         </div>
         <div className="g2 grid top-gap">{routes.filter((route) => route.from === "airport" || route.from === "station").map((route) => <article key={route.from} className="card cream"><h3 className="heading"><Word text={`the ${route.from}`} still /></h3><p className="label accent">{route.title}</p><p>{route.steps[0]}</p></article>)}</div>
       </section>
+      <Emergency />
     </Page>
   );
 }
