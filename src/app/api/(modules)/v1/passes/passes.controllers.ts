@@ -8,7 +8,7 @@ import {
   getPassDashboard, getPassExport,
 } from "./passes.services";
 import { ensurePassType } from "./passes.queries";
-import { APPLICATION_INPUT, LIST_QUERY, PASS_ACTION, PASS_LABELS, passTypeLabel, SCAN_INPUT, SETTINGS_ACTION } from "./passes.types";
+import { APPLICATION_INPUT, LIST_QUERY, PASS_ACTION, PASS_LABELS, passTypesLabel, SCAN_INPUT, SETTINGS_ACTION } from "./passes.types";
 
 function quoteCsv(value: string): string {
   const safe = /^[\s\uFEFF]*[=+@-]/.test(value) ? `'${value}` : value;
@@ -39,9 +39,9 @@ export async function handleStaffPasses(request: Request, path: string[]): Promi
     if (route === "passes") return privateJson(await getPassDashboard(query));
     const items = await getPassExport(query);
     const rows = items.map((item) => [
-      item.name, item.email, passTypeLabel(item.pass), PASS_LABELS[item.status], new Date(item.createdAt).toISOString(), new Date(item.updatedAt).toISOString(),
+      item.name, item.email, passTypesLabel(item.passes), PASS_LABELS[item.status], new Date(item.createdAt).toISOString(), new Date(item.updatedAt).toISOString(),
     ].map(quoteCsv).join(","));
-    return new Response(["Name,Email,Pass,Status,Applied at (UTC),Updated at (UTC)", ...rows].join("\r\n"), {
+    return new Response(["Name,Email,Passes,Status,Applied at (UTC),Updated at (UTC)", ...rows].join("\r\n"), {
       headers: {
         "Cache-Control": "no-store", "Content-Type": "text/csv; charset=utf-8",
         "Content-Disposition": 'attachment; filename="odyssey-passes.csv"',

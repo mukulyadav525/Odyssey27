@@ -11,20 +11,20 @@ export const metadata: Metadata = { title: "Passes" };
 export default function Passes(): React.JSX.Element {
   return (
     <Page tint="red">
-      <PageHead title="passes" flank="elephants" sub="One pass opens the gates for the whole wedding. Pick the guest you are." />
-      <div className="wrap g3 grid passes">
+      <PageHead title="passes" flank="elephants" sub="Each day has one pass for its events and its night. Pick every one you want." />
+      <div className="wrap g4 grid passes">
         {passes.map((pass, i) => (
           <Reveal key={pass.slug} delay={i * 70}>
             <article className="pass tilt">
               <div className="pass-top">
                 <div className={`pass-art art-${pass.slug}`}><img src={pass.picture} alt="" /></div>
-                <h2><Name text={pass.name} /></h2>
+                <h2><Name text={pass.name.replace("-", " ")} /></h2>
                 <p className="accent">{pass.days}</p>
                 <p className="pass-text">{pass.text}</p>
               </div>
               <div className="pass-stub">
                 <p className="mid">{festivalPass.price}</p>
-                <p>Dates: {site.dates.toLowerCase()}</p>
+                <p>Date: {site.dates.toLowerCase()}</p>
                 <Link className="btn btn-maroon" href={`/my-passes?pass=${pass.slug}`} aria-label={`Get this pass: ${pass.name}`}>Get this pass</Link>
               </div>
             </article>

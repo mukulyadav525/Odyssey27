@@ -5,14 +5,19 @@ export const PASS_LABELS = {
   pending: "Under review", declined: "Not selected", approved: "Approved", revoked: "Revoked",
 } as const;
 
-/** The three passes on the Passes page. A Baraati pass is for one day, so each day is its own type. */
-export const PASS_TYPES = ["baraati-1", "baraati-2", "sangeet", "shaadi"] as const;
+/** The four passes on the Passes page. One application can ask for several, and its QR code covers all of them. */
+export const PASS_TYPES = ["comedian", "pre-event", "sangeet", "shaadi"] as const;
 export type PassType = (typeof PASS_TYPES)[number];
 export const PASS_TYPE_LABELS: Record<PassType, string> = {
-  "baraati-1": "Baraati, Day 1", "baraati-2": "Baraati, Day 2", sangeet: "Sangeet", shaadi: "Shaadi",
+  comedian: "Comedian", "pre-event": "Pre-event", sangeet: "Sangeet, Day 1", shaadi: "Shaadi, Day 2",
+};
+/** What was saved on 30 December 2026, before the passes changed, and the days it gave. New applications save a JSON list. */
+export const OLD_PASS_TYPES: Record<string, readonly PassType[]> = {
+  "baraati-1": ["sangeet"], "baraati-2": ["shaadi"], sangeet: ["sangeet", "shaadi"], shaadi: ["sangeet", "shaadi"],
 };
 /** Applications sent before passes had types have none. */
-export const passTypeLabel = (type: PassType | null): string => type ? PASS_TYPE_LABELS[type] : "Not chosen";
+export const passTypesLabel = (types: readonly PassType[]): string =>
+  types.map((type) => PASS_TYPE_LABELS[type]).join(" + ") || "Not chosen";
 
 export const PASS_CODE = z.string().regex(/^[A-Za-z0-9_-]{43}$/, "Enter a valid pass code.");
 const REQUEST_ID = z.uuid();
@@ -21,7 +26,11 @@ const NAME = z.string().trim().min(1, "Enter your name.").max(120).regex(/^[^\p{
 const PHONE = z.string().trim().max(32).regex(/^\+?[\d ()-]+$/, "Check the phone number.")
   .refine((phone) => /^\d{7,15}$/.test(phone.replace(/\D/g, "")), "Enter a phone number with 7 to 15 digits.");
 
-export const APPLICATION_INPUT = z.object({ requestId: REQUEST_ID, name: NAME, phone: PHONE, pass: z.enum(PASS_TYPES, "Pick a pass.") });
+export const APPLICATION_INPUT = z.object({
+  requestId: REQUEST_ID, name: NAME, phone: PHONE,
+  passes: z.array(z.enum(PASS_TYPES)).min(1, "Pick at least one pass.").max(PASS_TYPES.length)
+    .transform((picked) => PASS_TYPES.filter((type) => picked.includes(type))),
+});
 export const PASS_ACTION = z.discriminatedUnion("action", [
   z.object({ action: z.enum(["approve", "decline", "reconsider", "revoke"]), requestId: REQUEST_ID, version: VERSION }),
   z.object({ action: z.literal("rename"), requestId: REQUEST_ID, version: VERSION, name: NAME }),
@@ -52,7 +61,7 @@ export type ListQuery = z.infer<typeof LIST_QUERY>;
 export type PassStatus = (typeof PASS_STATUSES)[number];
 
 export type ApplicationSummary = {
-  id: number; name: string; email: string; status: PassStatus; pass: PassType | null;
+  id: number; name: string; email: string; status: PassStatus; passes: PassType[];
   version: number; createdAt: number; updatedAt: number;
 };
 export type ApplicationRecord = ApplicationSummary & { phone: string; code: string | null; round: number };
@@ -77,6 +86,6 @@ export type PassDashboard = {
 };
 export type GuestPass = {
   email: string; open: boolean; ended: boolean;
-  application: { name: string; pass: PassType | null; status: PassStatus; code: string | null } | null;
+  application: { name: string; passes: PassType[]; status: PassStatus; code: string | null } | null;
 };
-export type ScanResult = { status: "valid"; name: string; email: string; pass: PassType | null } | { status: "revoked" | "expired" | "unknown" };
+export type ScanResult = { status: "valid"; name: string; email: string; passes: PassType[] } | { status: "revoked" | "expired" | "unknown" };

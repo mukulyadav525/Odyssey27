@@ -189,21 +189,30 @@
 }
 
 /* Getting here */
-.passes { gap: 2rem; }
+.passes { gap: 1.75rem; } .passes > * { min-width: 0; }
 .pass { text-align: center; color: var(--ink); height: 100%; display: grid; grid-template-rows: 1fr auto; }
-.pass-top, .pass-stub { background: var(--cream); border-radius: 3.375rem; }
-.pass-top { padding: 1.75rem 1.75rem 3rem; }
-.pass-art { position: relative; overflow: hidden; aspect-ratio: 454 / 330; border-radius: 2.25rem; background: url("/img/sky.webp") center / cover; }
+.pass-top, .pass-stub { background: var(--cream); border-radius: 2.75rem; }
+.pass-top { padding: 1.5rem 1.5rem 2.5rem; }
+.pass-art { position: relative; overflow: hidden; aspect-ratio: 454 / 330; border-radius: 1.75rem; background: url("/img/sky.webp") center / cover; }
 .pass-art img { position: absolute; max-width: none; }
-.art-baraati img { width: 79.8%; left: 10.6%; top: 12.1%; transform: scaleX(-1); }
+.art-comedian img { width: 128%; left: -14%; top: -92%; }
+.art-pre-event img { width: 79.8%; left: 10.6%; top: 12.1%; transform: scaleX(-1); }
 .art-sangeet img { width: 230.75%; height: 178.57%; left: -65.38%; top: -64.29%; }
 .art-shaadi img { height: 93.9%; left: 15.9%; top: 1.8%; }
-.pass h2 { position: relative; margin-top: 1.25rem; font-size: 7.6rem; } .pass h2 .word { justify-content: center; }
+.pass h2 { position: relative; margin-top: 1.25rem; font-size: 4.6rem; } .pass h2 .word { flex-wrap: nowrap; justify-content: center; }
 .pass .accent { margin-top: .75rem; color: var(--rani); font-weight: 700; font-size: 1.625rem; }
-.pass-text { max-width: 22rem; margin: .5rem auto 0; font-size: 1.56rem; }
+.pass-text { max-width: 19rem; margin: .5rem auto 0; font-size: 1.45rem; }
 .pass-stub { position: relative; margin-top: .125rem; padding: 3.1rem 2rem 3.4rem; display: grid; justify-items: center; gap: .4rem; }
 .pass-stub::before { content: ""; position: absolute; top: -.25rem; left: 3.1rem; right: 3.1rem; border-top: .3rem dotted var(--night); }
 .pass-stub .btn { margin-top: 1.9rem; min-height: 4.7rem; padding-inline: 2.45rem; font-size: 1.75rem; }
+.pass-picks { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.pass-picks label { display: flex; align-items: center; gap: .9rem; margin: 0; padding: .8rem 1.25rem; min-height: 3.9rem; border: 1.5px solid #b98f72; border-radius: 1rem; background: var(--field); font-weight: 400; cursor: pointer; }
+.pass-picks label:has(:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.field .pass-picks input { width: 1.5rem; min-height: 0; height: 1.5rem; padding: 0; flex: none; accent-color: var(--ink); }
+.pass-picks strong { margin-right: .3rem; } .pass-picks + p { margin-top: .6rem; }
+.mypass h2.mypass-many { font-size: 4.2rem; line-height: 1.1; }
+@media (min-width: 861px) and (max-width: 1180px) { .passes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .pass-picks { grid-template-columns: minmax(0, 1fr); } .pass h2 { font-size: 5.8rem; } }
 .pass-steps { padding-block: 5.5rem 0; }
 .pass-steps .steps { gap: 2rem; } .pass-steps .card { border-radius: 2.5rem; min-height: 14.4rem; }
 .pass-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: 3rem; font-size: 1.75rem; font-weight: 500; } .pass-links a { text-underline-offset: .2em; }

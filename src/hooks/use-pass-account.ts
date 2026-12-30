@@ -11,7 +11,7 @@ type PassAccountState = {
   error: string;
   auth: string | null;
   refresh: () => Promise<void>;
-  apply: (name: string, phone: string, pass: PassType) => Promise<void>;
+  apply: (name: string, phone: string, passes: PassType[]) => Promise<void>;
 };
 
 async function requestPass<Result>(path: string, init?: RequestInit): Promise<Result> {
@@ -56,15 +56,15 @@ export function usePassAccount(): PassAccountState {
     return (): void => current.current?.abort();
   }, [refresh]);
 
-  async function apply(name: string, phone: string, pass: PassType): Promise<void> {
+  async function apply(name: string, phone: string, passes: PassType[]): Promise<void> {
     if (applying.current) return;
     applying.current = true;
     setBusy(true);
     setError("");
-    const data = JSON.stringify({ name, phone, pass });
+    const data = JSON.stringify({ name, phone, passes });
     if (attempt.current?.data !== data) attempt.current = { data, id: crypto.randomUUID() };
     try {
-      await requestPass("passes", post({ name, phone, pass, requestId: attempt.current.id }));
+      await requestPass("passes", post({ name, phone, passes, requestId: attempt.current.id }));
       attempt.current = null;
       await refresh();
     } catch (failure) {

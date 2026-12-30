@@ -67,7 +67,7 @@ export function getGuestPass(account: GuestAccount): Promise<GuestPass> {
     const ended = hasEnded(settings, Date.now());
     return {
       email: account.email, open: settings.open && !ended, ended,
-      application: record && { name: record.name, pass: record.pass, status: record.status, code: !ended && record.status === "approved" ? record.code : null },
+      application: record && { name: record.name, passes: record.passes, status: record.status, code: !ended && record.status === "approved" ? record.code : null },
     };
   });
 }
@@ -166,7 +166,7 @@ export function checkPass({ requestId, code }: ScanInput): Promise<ScanResult> {
     const status = application?.status === "revoked" ? "revoked" : application?.status === "approved"
       ? hasEnded(settings, now) ? "expired" : "valid" : "unknown";
     await addVerification(transaction, requestId, hash(code), application?.id ?? null, status, now);
-    if (status === "valid" && application) return { status, name: application.name, email: application.email, pass: application.pass };
+    if (status === "valid" && application) return { status, name: application.name, email: application.email, passes: application.passes };
     return { status: status === "valid" ? "unknown" : status };
   });
 }

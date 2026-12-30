@@ -4,6 +4,7 @@ import {
 } from "@/app/api/(common)/config/database.config";
 import ApiError from "@/app/api/(common)/utils/api-error.utils";
 import type { GuestAccount } from "../users/users.types";
+import { OLD_PASS_TYPES } from "./passes.types";
 import type {
   ApplicationInput, ApplicationRecord, ApplicationSummary, ListQuery, PassHistory, PassReport, PassSettings, PassStatus, PassType,
 } from "./passes.types";
@@ -33,10 +34,15 @@ export function ensurePassType(): Promise<void> {
   });
 }
 
+function readPassTypes(saved: unknown): PassType[] {
+  if (typeof saved !== "string") return [];
+  return [...OLD_PASS_TYPES[saved] ?? JSON.parse(saved) as PassType[]];
+}
+
 function mapSummary(row: Row): ApplicationSummary {
   return {
     id: Number(row.id), name: String(row.name), email: String(row.email), status: row.status as PassStatus,
-    pass: (row.pass_type ?? null) as PassType | null, version: Number(row.version), createdAt: Number(row.created_at_ms), updatedAt: Number(row.updated_at_ms),
+    passes: readPassTypes(row.pass_type), version: Number(row.version), createdAt: Number(row.created_at_ms), updatedAt: Number(row.updated_at_ms),
   };
 }
 
@@ -112,7 +118,7 @@ export async function submitApplication(
   const { rowsAffected } = await transaction.execute({
     sql: `UPDATE users SET name = ?, phone = ?, pass_type = ?, status = 'pending', round = ?, created_at_ms = ?, updated_at_ms = ?
       WHERE id = ? AND email = ? AND status IS NULL`,
-    args: [input.name, input.phone, input.pass, round, now, now, account.id, account.email],
+    args: [input.name, input.phone, JSON.stringify(input.passes), round, now, now, account.id, account.email],
   });
   if (rowsAffected !== 1) throw ApiError.conflict("You already have an application.");
 }
@@ -183,11 +189,11 @@ export async function findRequest(
 
 export async function findPassByCode(
   transaction: DatabaseTransaction, code: string,
-): Promise<Pick<ApplicationSummary, "id" | "email" | "name" | "status" | "pass"> | null> {
+): Promise<Pick<ApplicationSummary, "id" | "email" | "name" | "status" | "passes"> | null> {
   const { rows: [row] } = await transaction.execute({
     sql: "SELECT id, email, name, status, pass_type FROM users WHERE qr_code = ?", args: [code],
   });
-  return row ? { id: Number(row.id), email: String(row.email), name: String(row.name), status: row.status as PassStatus, pass: (row.pass_type ?? null) as PassType | null } : null;
+  return row ? { id: Number(row.id), email: String(row.email), name: String(row.name), status: row.status as PassStatus, passes: readPassTypes(row.pass_type) } : null;
 }
 
 export async function addVerification(
@@ -212,7 +218,12 @@ function filterApplications(query: ListQuery): { clauses: string[]; args: Databa
   }
   if (query.domain) { clauses.push("a.email_domain = ?"); args.push(query.domain); }
   if (query.status) { clauses.push("a.status = ?"); args.push(query.status); }
-  if (query.pass) { clauses.push("a.pass_type = ?"); args.push(query.pass); }
+  if (query.pass) {
+    const { pass } = query;
+    const old = Object.keys(OLD_PASS_TYPES).filter((saved) => OLD_PASS_TYPES[saved].includes(pass));
+    clauses.push(`(instr(a.pass_type, ?) > 0 OR a.pass_type IN (${old.map(() => "?").join(", ") || "NULL"}))`);
+    args.push(`"${pass}"`, ...old);
+  }
   return { clauses, args };
 }
 
