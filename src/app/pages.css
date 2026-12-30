@@ -189,14 +189,26 @@
 }
 
 /* Getting here */
-.pass { --cut: 36rem; border-radius: 1.75rem; text-align: center; height: 100%; display: grid; grid-template-rows: var(--cut) 1fr;
-  mask: radial-gradient(circle at 0 var(--cut), transparent 1.1rem, #000 1.15rem) left / 51% 100% no-repeat, radial-gradient(circle at 100% var(--cut), transparent 1.1rem, #000 1.15rem) right / 51% 100% no-repeat; }
-.pass-top { padding: 1.5rem; } .pass-top img { width: 100%; height: 17rem; border-radius: 1.1rem; background: url("/img/sky.webp") center / cover; padding: 1rem; } .pass-top .fit-contain { object-fit: contain; } .pass-top .fit-cover { object-fit: cover; padding: 0; }
-.pass-top h2 { font-size: 7rem; margin-top: 1rem; } .pass-top .word { justify-content: center; }
-.pass-stub { border-top: 3px dotted var(--ink); padding: 2.25rem 2rem 2.5rem; display: grid; justify-items: center; gap: .6rem; } .pass-stub .btn { margin-top: .8rem; }
-.pass.gold .accent { color: var(--ink); } .pass.indigo .accent { color: var(--gold); } .pass.indigo .pass-stub { border-color: var(--cream); }
+.passes { gap: 2rem; }
+.pass { text-align: center; color: var(--ink); height: 100%; display: grid; grid-template-rows: 1fr auto; }
+.pass-top, .pass-stub { background: var(--cream); border-radius: 3.375rem; }
+.pass-top { padding: 1.75rem 1.75rem 3rem; }
+.pass-art { position: relative; overflow: hidden; aspect-ratio: 454 / 330; border-radius: 2.25rem; background: url("/img/sky.webp") center / cover; }
+.pass-art img { position: absolute; max-width: none; }
+.art-baraati img { width: 79.8%; left: 10.6%; top: 12.1%; transform: scaleX(-1); }
+.art-sangeet img { width: 230.75%; height: 178.57%; left: -65.38%; top: -64.29%; }
+.art-shaadi img { height: 93.9%; left: 15.9%; top: 1.8%; }
+.pass h2 { position: relative; margin-top: 1.25rem; font-size: 7.6rem; } .pass h2 .word { justify-content: center; }
+.pass .accent { margin-top: .75rem; color: var(--rani); font-weight: 700; font-size: 1.625rem; }
+.pass-text { max-width: 22rem; margin: .5rem auto 0; font-size: 1.56rem; }
+.pass-stub { position: relative; margin-top: .125rem; padding: 3.1rem 2rem 3.4rem; display: grid; justify-items: center; gap: .4rem; }
+.pass-stub::before { content: ""; position: absolute; top: -.25rem; left: 3.1rem; right: 3.1rem; border-top: .3rem dotted var(--night); }
+.pass-stub .btn { margin-top: 1.9rem; min-height: 4.7rem; padding-inline: 2.45rem; font-size: 1.75rem; }
+.pass-steps { padding-block: 5.5rem 0; }
+.pass-steps .steps { gap: 2rem; } .pass-steps .card { border-radius: 2.5rem; min-height: 14.4rem; }
+.pass-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: 3rem; font-size: 1.75rem; font-weight: 500; } .pass-links a { text-underline-offset: .2em; }
 .steps { margin-top: 2rem; counter-reset: step; } .steps li { counter-increment: step; position: relative; padding-left: 7rem; } .steps li::before { content: counter(step); position: absolute; left: 2.5rem; top: 1.75rem; font-size: 4rem; font-weight: 800; color: var(--gold); line-height: 1; }
-#get-a-pass, #register { scroll-margin-top: 7rem; }
+#register { scroll-margin-top: 7rem; }
 .mypass { display: grid; grid-template-columns: 1fr 26rem; width: min(84rem, 100% - 4rem); margin: 0 auto; filter: drop-shadow(0 2rem 3rem rgb(50 5 5 / .4)); }
 .mypass > div { border-radius: 1.75rem; padding: 3.5rem; } .mypass-main svg:first-child { width: 18rem; } .mypass h2 { font-size: 8.5rem; margin-top: 1.5rem; }
 .mypass dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; } .mypass dt { color: var(--rani); font-weight: 600; font-size: 1.2rem; } .mypass dd { font-size: 1.625rem; font-weight: 600; }

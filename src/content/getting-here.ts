@@ -9,10 +9,17 @@ export const festivalPass = {
   show: "If approved, show your QR code at the gate.",
 };
 
+/** The three ways to come. Every "Get this pass" button opens My pass, where guests sign in and apply. */
+export const passes = [
+  { slug: "baraati", name: "Baraati", days: "One day", text: "Entry on the day you choose, with all daytime events", picture: "/img/elephant.webp" },
+  { slug: "sangeet", name: "Sangeet", days: "Both days", text: "Entry on both days, with all daytime events", picture: "/img/folk.webp" },
+  { slug: "shaadi", name: "Shaadi", days: "Both days and Reception night", text: "Everything, including the closing night", picture: "/img/dancer.webp" },
+];
+
 export const passSteps = [
-  { title: "Apply for a pass", text: festivalPass.apply },
-  { title: "Check your status", text: festivalPass.review },
-  { title: "Show your pass", text: festivalPass.show },
+  { title: "Pick a pass", text: "Sign in with Google, then add your name and phone number." },
+  { title: "Get your ticket", text: "Once approved, it lands on My pass with a QR code." },
+  { title: "Scan and enter", text: "Bring a photo ID that matches the name." },
 ];
 
 export const passAuthMessages = {
