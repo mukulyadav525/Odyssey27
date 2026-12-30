@@ -55,6 +55,12 @@ Titles are drawn from outlines of the team's lettering (`src/lib/glyphs.ts`), so
 
 ## Deploy the site
 
+### The college server
+
+odyssey.iiitd.edu.in runs the whole app on the college server. Every five minutes, cron runs a copy of [deploy/update.sh](deploy/update.sh). When `main` has changed, the server builds it, tries it on a second port and then switches to it. If the build fails, the last working version stays up. The settings live in `~/odyssey-app/env` on the server, never in git. The log is `~/odyssey-app/update.log`. A change to `deploy/update.sh` must be copied to the server by hand. The web server part is in [deploy/nginx-odyssey.conf](deploy/nginx-odyssey.conf).
+
+### Any other host
+
 Deploy a Next.js runtime with `bun run build` and `bun run start`.
 
 ## Contact email

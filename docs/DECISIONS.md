@@ -6,6 +6,7 @@ What was decided, why, and what was tried and dropped. The newest decision wins.
 
 | Decision | Why | Date |
 | --- | --- | --- |
+| The whole site, backend included, runs on the college server at odyssey.iiitd.edu.in and updates itself from `main` | Asked for by the team | 30 Dec 2026 |
 | The **first version** of the site is the approved look, with the later animations added | It had the most life of all the versions tried | 24 Dec 2026 |
 | Theme: Band Baaja Odyssey, the biggest wedding of the season | The fest's theme; the campus is the venue and guests are family | Dec 2026 |
 | Colours and artwork come from the design team's sunset-to-purple screens | Newer looks were tried and the original was better | 23 Dec 2026 |
