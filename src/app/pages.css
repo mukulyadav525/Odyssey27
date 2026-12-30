@@ -476,3 +476,32 @@ html:has(.solid-nav) .nav::before { background: var(--ink); opacity: 1; }
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
+
+.pass-account {
+  width: min(84rem, 100% - 4rem);
+  margin: 2rem auto 0;
+  padding: clamp(1.5rem, 3vw, 3rem);
+}
+.pass-panel, .pass-account { gap: 1.75rem; }
+.pass-session, .pass-outcome {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--ink) 24%, var(--cream));
+  border-radius: 1rem;
+  padding: .9rem 1.25rem;
+  background: var(--ivory);
+}
+.pass-session { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem 1.5rem; }
+.pass-session p { display: grid; gap: .2rem; min-width: 0; overflow-wrap: anywhere; }
+.pass-session strong { font-weight: 700; }
+.pass-session .text-link { min-height: 2.75rem; font-size: 1.25rem; text-decoration: underline; }
+.pass-outcome { display: grid; gap: .35rem; }
+.pass-form .form-end { align-items: center; }
+.pass-form .form-end p { flex: 1 1 13rem; }
+.pass-form .btn:disabled { opacity: .72; cursor: wait; }
+.pass-code-text, .mypass dd { overflow-wrap: anywhere; }
+
+@media (max-width: 860px) {
+  .pass-form .form-end .btn { width: 100%; }
+  .mypass-code { border-left: 0; border-top: 3px dotted var(--ink); }
+  .mypass-code svg { width: min(100%, 22rem); margin-inline: auto; }
+}

@@ -60,3 +60,6 @@ export function photoUrl(artist: Pick<ArtistRecord, "id" | "photoKey">) {
   const version = artist.photoKey.split("/").at(-1)?.replace(/\.webp$/, "");
   return `/api/v1/artists/${artist.id}/photo?v=${encodeURIComponent(version ?? "")}`;
 }
+
+export type NoticeEvent = Pick<EventRecord, "id" | "name" | "isArchived">;
+export type StaffWorkspace = Workspace & { noticeEvents: NoticeEvent[] };

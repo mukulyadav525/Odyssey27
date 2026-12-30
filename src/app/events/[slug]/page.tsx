@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { EventPage } from "@/components/pages/EventPage";
 import { Page, PageHead } from "@/components/Page";
 import { categories } from "@/content/functions";
-import { publicSchedule } from "@/lib/fest/db";
+import { publicSchedule } from "@/app/api/(modules)/v1/festival/festival.services";
 import { eventViews } from "@/lib/fest/presentation";
 
 type Props = { params: Promise<{ slug: string }> };

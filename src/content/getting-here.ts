@@ -1,16 +1,25 @@
 // Passes, My Passes, My Registrations, Accommodation, Travel Guide and Campus Map.
 
-export const passes = [
-  { slug: "baraati", name: "Baraati", tone: "cream", days: "One day", text: "Entry on the day you choose, with all daytime events.", price: "Price to be announced", picture: "/img/elephant.webp", fit: "contain" },
-  { slug: "sangeet", name: "Sangeet", tone: "gold", days: "Both days", text: "Entry on both days, with all daytime events.", price: "Price to be announced", picture: "/img/folk.webp", fit: "cover" },
-  { slug: "shaadi", name: "Shaadi", tone: "indigo", days: "Both days and Reception night", text: "Everything, including the closing night.", price: "Price to be announced", picture: "/img/dancer.webp", fit: "contain" },
-];
+export const festivalPass = {
+  name: "Festival pass",
+  access: "All festival events",
+  price: "Free",
+  apply: "Sign in with Google and send your application.",
+  review: "We review applications. Check My pass for your status.",
+  show: "If approved, show your QR code at the gate.",
+};
 
 export const passSteps = [
-  { title: "Pick a pass", text: "Add your name, college and email." },
-  { title: "Get your ticket", text: "It lands on My pass with a QR code." },
-  { title: "Scan and enter", text: "Bring a photo ID that matches the name." },
+  { title: "Apply for a pass", text: festivalPass.apply },
+  { title: "Check your status", text: festivalPass.review },
+  { title: "Show your pass", text: festivalPass.show },
 ];
+
+export const passAuthMessages = {
+  account: "Use the Google account and email you first signed in with.",
+  unavailable: "Sign-in is unavailable. Try again in a moment.",
+  failed: "Google sign-in did not finish. Try again.",
+} as const;
 
 /** Sample diary. Hours are on a 24-hour clock. `lane` puts clashing events side by side. */
 export const diary = [

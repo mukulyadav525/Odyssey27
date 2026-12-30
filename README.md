@@ -71,9 +71,41 @@ After you create the submissions tables, run [the feedback ratings migration](de
 
 Open **Submissions** in `/mvp` to review accommodation requests, ambassador applications, press requests, lost reports and feedback. Use the visitor’s email address to reply to requests and reports. New feedback is anonymous. Its rating report includes all responses in the selected date range. Staff publish found items from this panel and mark them as returned after pickup.
 
+## Sign-in and staff access
+
+Users sign in with Google. Apply the user and staff audit schema SQL manually in Turso before you deploy.
+
+| Server setting | Value |
+| --- | --- |
+| `PASSES_ORIGIN` | Public HTTPS origin, with no path or trailing slash |
+| `PASSES_GOOGLE_CLIENT_ID` and `PASSES_GOOGLE_CLIENT_SECRET` | Google OAuth web client credentials |
+
+Add `/api/v1/auth/google/callback` to the public origin and register that URL with Google. Google sign-in is available to any email domain. The app uses the email verification claim in the Google sign-in response.
+
+Ask staff to open `/api/v1/auth/google?next=mvp` on the site. A new account starts with the `user` role. After the first admin signs in, set that account to `admin` in Turso. Use **Staff access** in `/mvp` to assign the other roles.
+
+| Role | Staff panel access |
+| --- | --- |
+| `user` | Returns to the landing page |
+| `admin` | All sections, including staff access and the audit log |
+| `events` | Schedule, artists and notices |
+| `marketing` | Notices and newsletter |
+
+Each device has its own session. Signing out ends that device’s session. The audit log records the staff email, role, request, result and time. Changes and their audit entries commit together.
+
+## Database connections
+
+Local database files use WAL, a five-second busy timeout, and one app writer at a time. The libSQL driver enables foreign keys on local connections. Writes use `BEGIN IMMEDIATE`. Turso manages the hosted database’s settings. Use the SQLite backup API or `.backup` for a local database that is open.
+
+## Festival passes
+
+Pass decisions appear in **My Passes**. In **Passes** in `/mvp`, set capacity before opening registration. Set the pass end time in IST. Applications, approvals, and gate verification respect this time. Test Google sign-in and a camera scan on the deployed HTTPS site before opening registration.
+
+Manage the 30-day pass data cleanup manually. Personal pass data becomes restricted 30 days after the end time. Use **Clear pass data** under **Registration** in the Passes tab to clear pass records and guest accounts. The reset pauses registration and keeps capacity, the end time, staff accounts, and the staff audit log. Include personal records, saved CSV copies, and backups in the cleanup plan.
+
 ## Not connected yet
 
 - Other forms check their fields, then say that nothing was sent. The place to connect a service is `submit` in `src/components/Form.tsx`.
-- No payments, sign-in or real passes. The QR code is a sample.
+- Payments are out of scope for the free pass.
 - Guestbook notes are kept only in the browser that wrote them. Booth photos stay in the browser.
 - Anything labelled draft or sample on a page needs the team's facts.

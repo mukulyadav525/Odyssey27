@@ -54,21 +54,19 @@ export const houseRules = [
 ];
 
 export const terms = [
-  { title: "Passes", text: "who can buy, transfers and entry times." },
-  { title: "Refunds", text: "when money is returned and how long it takes." },
+  { title: "Passes", text: "how to apply for a free pass and show it at the gate." },
+  { title: "Refunds", text: "the pass is free." },
   { title: "Entry and safety", text: "ID checks, bags and items not allowed." },
   { title: "Your details", text: "what the forms collect and who can see it." },
 ];
 
 export const privacyRows = [
-  ["Your name, college and phone", "To issue your pass and find you if plans change", "Until the fest accounts close, date to be set"],
-  ["Your email", "For tickets", "Retention period to be confirmed"],
+  ["Your name, sign-in email and phone number", "To review your application and manage your pass", "Until 30 days after the festival"],
   ["Newsletter email address", "For festival updates you sign up for", "Until you unsubscribe"],
   ["Your request or report and email", "For staff to review it and reply if needed", "Retention period to be confirmed"],
   ["Feedback", "For staff to review the festival", "Retention period to be confirmed"],
-  ["Payment status", "To know your pass is paid. We never see your card", "As long as the law asks"],
   ["Photos you upload", "For the guestbook, only if you add them", "Until you ask us to remove them"],
-  ["Entry scans", "To count the crowd and keep people safe", "Until 30 days after the fest, proposed"],
+  ["Pass verification records", "To check pass validity and count pass checks", "Until 30 days after the festival"],
 ];
 export const privacyPromises = [
   { title: "We don’t sell your details", text: "Sponsors see totals, never names, unless you tick a box that says otherwise." },
@@ -76,10 +74,4 @@ export const privacyPromises = [
   { title: "Your call, always", text: "Ask to see, fix or delete what we hold. Write to odyssey@iiitd.ac.in." },
 ];
 
-export const refunds = [
-  { title: "I changed my mind", text: "Tell us before the cut-off date and we’ll sort it.", rule: "Cut-off and amount to be decided" },
-  { title: "The event was cancelled", text: "If we cancel, you get your money back or a swap. Your pick.", rule: "Proposed: full refund" },
-  { title: "It moved to another time", text: "Your seat moves with it. If you can’t make it, ask for a refund.", rule: "Proposed: ask within 24 hours" },
-  { title: "I got turned away at the gate", text: "Bring a photo ID that matches your pass. No match, no entry.", rule: "Proposed: no refund" },
-];
-export const refundSteps = ["Open My Passes and pick the pass.", "Press “Ask for a refund” and say why.", "We reply by email. Money goes back the way it came."];
+export const refundNotice = "Odyssey passes are free. Applying for a pass does not involve a payment.";

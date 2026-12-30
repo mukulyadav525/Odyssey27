@@ -1,3 +1,4 @@
+import { ENV } from "@/app/api/(common)/config/env.config";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteForm } from "@/components/Form";
@@ -26,7 +27,7 @@ export default function Contact() {
           <p>{contact.address.map((line) => <span key={line}>{line}<br /></span>)}</p>
           <p className="social">{contact.social.map((item) => item.href ? <a key={item.name} href={item.href} target="_blank" rel="noreferrer">{item.name}</a> : <span key={item.name} title="Link to be added">{item.name}</span>)}</p>
         </div>
-        <div className="ticket-main"><SiteForm web3FormsKey={process.env.W3FORM_KEY?.trim() ?? ""} id="contact" button="Send message" fields={[
+        <div className="ticket-main"><SiteForm web3FormsKey={ENV.contactFormKey} id="contact" button="Send message" fields={[
           { name: "name", label: "Your name", placeholder: "Full name", maxLength: 120 }, { name: "email", label: "Email address", type: "email", placeholder: "you@example.com", maxLength: 254 },
           { name: "topic", label: "What is it about?", type: "chips", options: contact.topics }, { name: "message", label: "Message", type: "textarea", placeholder: "Tell us what you need", maxLength: 4000 },
         ]} /></div>

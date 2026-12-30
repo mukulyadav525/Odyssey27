@@ -95,7 +95,7 @@ export function ArtistEditor({ artist, save, photo, ...editor }: EditorOptions &
 }
 
 export function NoticeEditor({ notice, events, save, ...editor }: EditorOptions & {
-  notice: Announcement | null; events: EventRecord[]; save: Save;
+  notice: Announcement | null; events: Pick<EventRecord, "id" | "name" | "isArchived">[]; save: Save;
 }) {
   const [title, setTitle] = useState(notice?.title ?? "");
   const [message, setMessage] = useState(notice?.message ?? "");

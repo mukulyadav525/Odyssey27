@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { FestivalNotices } from "@/components/pages/FestivalUpdates";
-import { publicSchedule } from "@/lib/fest/db";
+import { publicSchedule } from "@/app/api/(modules)/v1/festival/festival.services";
 import { eventViews } from "@/lib/fest/presentation";
 import type { Metadata } from "next";
 import { Page, PageHead } from "@/components/Page";

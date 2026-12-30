@@ -575,3 +575,41 @@ html:has(.odd-editor-dialog[open]) {
     max-height: calc(100dvh - 18px);
   }
 }
+
+.odd-pass-panel { display: grid; gap: 1rem; }
+.odd-pass-panel p, .odd-pass-panel dd { overflow-wrap: anywhere; }
+.odd-pass-panel h3, .odd-pass-panel h4 { margin: 0; }
+.odd-pass-panel dd { margin: 0; font-weight: 650; }
+.odd-pass-camera { width: min(100%, 32rem); border-radius: var(--odd-radius); }
+
+.odd-pass-heading, .odd-pass-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem 1rem;
+}
+.odd-pass-heading .odd-caption { margin-top: .35rem; }
+.odd-pass-filters, .odd-pass-settings, .odd-pass-case { display: grid; gap: 1rem; }
+.odd-pass-filters details > div { margin-top: .65rem; }
+.odd-pass-row-status { font-size: .875em; font-weight: 600; }
+.odd-pass-panel .odd-list li[data-selected="true"] { background: var(--odd-input); }
+.odd-pass-case {
+  flex-basis: 100%;
+  min-width: 0;
+  padding: .85rem 0 .25rem;
+  border-top: 1px solid var(--odd-border);
+}
+.odd-pass-report {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .8rem;
+}
+.odd-pass-report section {
+  padding: .85rem 1rem;
+  border: 1px solid var(--odd-border);
+  border-radius: var(--odd-radius);
+}
+.odd-pass-report dl { margin-top: .6rem; }
+.odd-pass-report dl div { display: flex; justify-content: space-between; gap: .5rem; }
+.odd-pass-report dl div + div { margin-top: .4rem; }
