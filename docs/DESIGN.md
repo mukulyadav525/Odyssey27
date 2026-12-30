@@ -65,8 +65,8 @@ Every page except Home uses `<Page tint="...">`, which brings the painted sky, m
 | Tint | Feels like | Pages |
 | --- | --- | --- |
 | `red` | Late sunset, ceremony | About, Announcements, Schedule, Competitions, Guests, Passes, My Passes, Guestbook, Merchandise, Team (with indigo rosettes), Campus Ambassador, Shagun, Emergency, Refunds |
-| `plum` | Dusk, people and memories | Past Editions, Gallery, Workshops, Travel, Photo Booth, Leaderboard, Press, Feedback, Lost & Found, Sponsors, Privacy |
-| `indigo` | Night, going places | Events and every event page, Contact, Code of Conduct, Artists, Aftermovies, My Registrations, Accommodation, Map, Treasure Hunt, Live Updates, Sponsor Odyssey, FAQs, Terms |
+| `plum` | Dusk, people and memories | Past Editions, Gallery, Workshops, Travel, Photo Booth, Press, Feedback, Lost & Found, Sponsors, Privacy |
+| `indigo` | Night, going places | Events and every event page, Contact, Code of Conduct, Artists, Aftermovies, Accommodation, Map, Treasure Hunt, Sponsor Odyssey, FAQs, Terms |
 
 A new page takes one of these three. Don't add a fourth. The sky (`sky-red`, `sky-plum`, `sky-indigo`) is one picture stretched over the whole page, dark at the top and bright behind the rooftops, as in Figma. Long pages take a second pair of rosettes with `<Page long>`.
 

@@ -1,4 +1,4 @@
-// Passes, My Passes, My Registrations, Accommodation, Travel Guide and Campus Map.
+// Passes, My Passes, Accommodation, Travel Guide and Campus Map.
 
 export const festivalPass = {
   name: "Festival pass",
@@ -20,15 +20,6 @@ export const passAuthMessages = {
   unavailable: "Sign-in is unavailable. Try again in a moment.",
   failed: "Google sign-in did not finish. Try again.",
 } as const;
-
-/** Sample diary. Hours are on a 24-hour clock. `lane` puts clashing events side by side. */
-export const diary = [
-  { id: "mehendi", day: 0, from: 11, to: 13.5, note: "Workshop, seat 14", tone: "gold", spot: "Confirmed", lane: "full" },
-  { id: "street dance", day: 0, from: 15, to: 18, note: "The Mandap, crew of 8", tone: "rani", spot: "Confirmed", lane: "full" },
-  { id: "rangoli", day: 1, from: 12, to: 14, note: "Workshop", tone: "indigo", spot: "Waiting list", lane: "left" },
-  { id: "debate", day: 1, from: 12.5, to: 14.5, note: "Literature", tone: "rani", spot: "Confirmed", lane: "right" },
-  { id: "nirvana night", day: 1, from: 19, to: 21.5, note: "The Reception", tone: "maroon", spot: "", lane: "full" },
-];
 
 export const stay = [
   { label: "Rooms", text: "Location and type to be announced" },

@@ -7,6 +7,7 @@ What was decided, why, and what was tried and dropped. The newest decision wins.
 | Decision | Why | Date |
 | --- | --- | --- |
 | The whole site, backend included, runs on the college server at odyssey.iiitd.edu.in and updates itself from `main` | Asked for by the team | 30 Dec 2026 |
+| Live updates are part of Announcements. The separate Live Updates page, the Leaderboard and My Registrations are removed, and their old links lead to Announcements, Campus Ambassador and My Passes (`next.config.ts`) | Asked for by the team | 30 Dec 2026 |
 | The **first version** of the site is the approved look, with the later animations added | It had the most life of all the versions tried | 24 Dec 2026 |
 | Theme: Band Baaja Odyssey, the biggest wedding of the season | The fest's theme; the campus is the venue and guests are family | Dec 2026 |
 | Colours and artwork come from the design team's sunset-to-purple screens | Newer looks were tried and the original was better | 23 Dec 2026 |
@@ -24,7 +25,7 @@ What was decided, why, and what was tried and dropped. The newest decision wins.
 | All 42 sessions, venues and prize pools come from the team's plan and live in `src/content/events.ts` | One place to change them, used by Schedule, Events, Competitions and the Map | 23 Dec 2026 |
 | Small colour changes, animations and additions are welcome if they fit the theme | The site should feel alive | 24 Dec 2026 |
 | Home opens straight on the sunset | A fort-gate intro was built and removed | 24 Dec 2026 |
-| 39 pages in six groups, all reachable from the "All pages" pop-up card | Too many for a menu; the card makes finding them fun | 23 Dec 2026 |
+| 35 pages in six groups, all reachable from the "All pages" pop-up card | Too many for a menu; the card makes finding them fun | 23 Dec 2026 |
 | Menu: Schedule, Events, Sponsors, Team, Contact, Donate, Passes | The design team's list | 23 Dec 2026 |
 | Laptop first, phones get one column | Asked for at the start | 23 Dec 2026 |
 | Next.js, TypeScript and plain CSS, with no UI kit | Kits pull every site towards the same look | 23 Dec 2026 |

@@ -73,7 +73,6 @@ export const rooms: Room[] = [
     pages: [
       { name: "Passes", href: "/passes" },
       { name: "My Passes", href: "/my-passes", minor: true },
-      { name: "My Registrations", href: "/my-registrations", minor: true },
       { name: "Accommodation", href: "/accommodation" },
       { name: "Travel Guide", href: "/travel" },
       { name: "Campus Map", href: "/map" },
@@ -87,9 +86,7 @@ export const rooms: Room[] = [
     pages: [
       { name: "Digital Photo Booth", href: "/photo-booth" },
       { name: "Guestbook", href: "/guestbook", minor: true },
-      { name: "Leaderboard", href: "/leaderboard", minor: true },
       { name: "Merchandise", href: "/merch" },
-      { name: "Live Updates", href: "/live", minor: true },
     ],
   },
   {

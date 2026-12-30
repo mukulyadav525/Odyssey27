@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteForm } from "@/components/Form";
 import { Draft, Page, PageHead } from "@/components/Page";
 import { Word } from "@/components/Word";
@@ -14,7 +13,6 @@ export default function CampusAmbassador() {
       <div className="wrap ca-grid">
         <div className="stack">
           <p className="ca-lead">One person who knows everyone, posts fast and can fill a bus. Send us your biodata.</p>
-          <Link className="btn btn-line" href="/leaderboard">See the leaderboard</Link>
           <section className="card maroon"><h2 className="mid">What you do</h2><ul className="dots">{ambassadorDoes.map((item) => <li key={item}>{item}</li>)}</ul></section>
           <section className="card gold"><h2 className="mid">What you get</h2><ul className="dots">{ambassadorGets.map((item) => <li key={item}>{item}</li>)}</ul></section>
           <Draft>Rewards are proposed. The team needs to confirm them.</Draft>

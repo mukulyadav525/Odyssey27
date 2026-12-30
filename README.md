@@ -33,8 +33,8 @@ All the wording lives in `src/content`, one file per section:
 | `fest.ts` | Home, About, Past Editions, Aftermovies, Gallery, Announcements |
 | `events.ts` | Every event with its day, time, venue, club and prize pool: Schedule, Events, Competitions, Map |
 | `functions.ts` | Event categories, Workshops, Artists, Guests |
-| `getting-here.ts` | Passes, My Passes, Registrations, Accommodation, Travel, Map |
-| `play.ts` | Guestbook, Leaderboard, Merchandise, Live Updates |
+| `getting-here.ts` | Passes, My Passes, Accommodation, Travel, Map |
+| `play.ts` | Guestbook, Merchandise |
 | `family.ts` | Team, Ambassador, Sponsors, Press, Shagun |
 | `help.ts` | Contact, FAQs, Feedback, Lost & Found, Emergency and the policies |
 
