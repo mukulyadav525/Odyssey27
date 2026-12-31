@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { clues } from "@/content/functions";
-import { Word } from "../Word";
+import { Word } from "@/components/Word";
 
 /** Three sealed clues. Opening one lifts the flap and shows its note. */
 export function Envelopes() {

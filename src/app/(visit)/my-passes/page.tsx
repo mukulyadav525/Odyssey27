@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Page, PageHead } from "@/components/Page";
-import { GetPass } from "@/components/pages/GetPass";
+import { GetPass } from "@/components/pages/visit/GetPass";
 
 export const metadata: Metadata = { title: "My Passes", robots: { index: false, follow: false } };
 

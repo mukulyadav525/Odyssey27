@@ -50,6 +50,7 @@ export function GalleryArc({ photos, viewerOpen, onPick }: {
         if (!visible) continue;
         const rise = -Math.abs(depth) * .37;
         card.style.transform = `translate3d(${x}px,${rise}px,${depth}px) rotateY(${-angle}rad)`;
+        card.style.setProperty("--shade", String(Math.min(.45, Math.abs(distance) * .16)));
         card.style.zIndex = String(Math.round(100 - Math.abs(distance) * 10));
         card.tabIndex = Math.abs(x) < width / 2 + stepSize.current * .3 ? 0 : -1;
       }

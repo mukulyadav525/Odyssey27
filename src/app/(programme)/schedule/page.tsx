@@ -1,10 +1,10 @@
 import { Suspense } from "react";
-import { FestivalNotices } from "@/components/pages/FestivalUpdates";
+import { FestivalNotices } from "@/components/pages/programme/FestivalUpdates";
 import { publicSchedule } from "@/app/api/(modules)/v1/festival/festival.services";
 import { eventViews } from "@/lib/fest/presentation";
 import type { Metadata } from "next";
 import { Page, PageHead } from "@/components/Page";
-import { DaySchedule } from "@/components/pages/DaySchedule";
+import { DaySchedule } from "@/components/pages/programme/DaySchedule";
 
 export const metadata: Metadata = { title: "Schedule" };
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Page, PageHead } from "@/components/Page";
-import { PassCatalog } from "@/components/pages/PassCatalog";
+import { PassCatalog } from "@/components/pages/visit/PassCatalog";
 import { passSteps } from "@/content/getting-here";
 
 export const metadata: Metadata = { title: "Passes" };

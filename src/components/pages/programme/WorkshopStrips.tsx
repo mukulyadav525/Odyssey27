@@ -2,8 +2,8 @@
 
 import { useState, type CSSProperties } from "react";
 import { workshops } from "@/content/functions";
-import { DemoButton } from "../Form";
-import { Name } from "../Name";
+import { DemoButton } from "@/components/Form";
+import { Name } from "@/components/Name";
 
 /** Five strips. The chosen one slides open and the others make room. */
 export function WorkshopStrips() {

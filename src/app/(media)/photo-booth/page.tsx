@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Page, PageHead } from "@/components/Page";
-import { Booth } from "@/components/pages/Booth";
+import { Booth } from "@/components/pages/media/Booth";
 
 export const metadata: Metadata = { title: "Digital Photo Booth" };
 

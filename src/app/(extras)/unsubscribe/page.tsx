@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Page, PageHead } from "@/components/Page";
-import { EmailBox } from "@/components/pages/News";
+import { EmailBox } from "@/components/pages/programme/News";
 
 export const metadata: Metadata = {
   title: "Unsubscribe",

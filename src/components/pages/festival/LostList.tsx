@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { lostKinds } from "@/content/help";
 import { usePublicFeed } from "@/lib/fest/public-client";
-import { Filters } from "../Filters";
+import { Filters } from "@/components/Filters";
 
 export function LostList() {
   const target = useRef<HTMLDivElement>(null);

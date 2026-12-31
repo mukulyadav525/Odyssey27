@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Page, PageHead } from "@/components/Page";
-import { Give } from "@/components/pages/Give";
+import { Give } from "@/components/pages/extras/Give";
 import { Name } from "@/components/Name";
 import { giveElse } from "@/content/family";
 

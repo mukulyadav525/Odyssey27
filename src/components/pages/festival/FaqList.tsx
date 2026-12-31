@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { faqGroups, faqs } from "@/content/help";
-import { Draft } from "../Page";
+import { Draft } from "@/components/Page";
 import { Accordion } from "./Accordion";
 
 export function FaqList() {

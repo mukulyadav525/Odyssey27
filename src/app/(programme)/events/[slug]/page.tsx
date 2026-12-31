@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { EventPage } from "@/components/pages/EventPage";
+import { EventPage } from "@/components/pages/programme/EventPage";
 import { Page, PageHead } from "@/components/Page";
 import { categories } from "@/content/functions";
 import { publicSchedule } from "@/app/api/(modules)/v1/festival/festival.services";

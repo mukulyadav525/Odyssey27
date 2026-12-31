@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Heading } from "@/components/Heading";
 import { Draft, Page, PageHead } from "@/components/Page";
-import { WorkshopStrips } from "@/components/pages/WorkshopStrips";
+import { WorkshopStrips } from "@/components/pages/programme/WorkshopStrips";
 import { workshopSteps } from "@/content/functions";
 
 export const metadata: Metadata = { title: "Workshops" };

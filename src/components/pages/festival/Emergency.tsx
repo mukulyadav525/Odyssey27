@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { helplines, whileYouWait } from "@/content/help";
-import { Heading } from "../Heading";
-import { Draft } from "../Page";
+import { Heading } from "@/components/Heading";
+import { Draft } from "@/components/Page";
 
 const tel = (number: string) => `tel:${number.startsWith("0") ? `+91${number.slice(1)}`.replace(/ /g, "") : number.replace(/ /g, "")}`;
 

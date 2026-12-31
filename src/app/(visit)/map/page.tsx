@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Draft, Page, PageHead } from "@/components/Page";
-import { CampusMap } from "@/components/pages/CampusMap";
+import { CampusMap } from "@/components/pages/visit/CampusMap";
 
 export const metadata: Metadata = { title: "Campus Map" };
 

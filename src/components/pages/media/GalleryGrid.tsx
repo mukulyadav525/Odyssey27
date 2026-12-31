@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { gallery } from "@/content/fest";
-import { Filters } from "../Filters";
+import { Filters } from "@/components/Filters";
 import { GalleryArc } from "./GalleryArc";
 import { GalleryRibbon } from "./GalleryRibbon";
 import { GalleryInfiniteGrid } from "./GalleryInfiniteGrid";

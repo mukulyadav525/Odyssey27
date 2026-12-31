@@ -1,7 +1,7 @@
 import { categories } from "@/content/functions";
 import { ratings } from "@/content/help";
 import { ratingValues } from "@/lib/fest/submission-model";
-import { SiteForm } from "../Form";
+import { SiteForm } from "@/components/Form";
 
 const scores = ratingValues.map(String);
 

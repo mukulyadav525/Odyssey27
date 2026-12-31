@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { SiteForm } from "../Form";
-import { Heading } from "../Heading";
+import { SiteForm } from "@/components/Form";
+import { Heading } from "@/components/Heading";
 import { LostList } from "./LostList";
 
 /** Found items and the form to report a lost one, below the house rules. */

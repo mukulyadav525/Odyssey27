@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { rupees, type FestEvent } from "@/content/events";
 import { categories, categoryOf } from "@/content/functions";
-import { Filters } from "../Filters";
-import { Arch } from "../Page";
-import { Name } from "../Name";
+import { Filters } from "@/components/Filters";
+import { Arch } from "@/components/Page";
+import { Name } from "@/components/Name";
 
 export function CompetitionList({ events }: { events: FestEvent[] }) {
   const [kind, setKind] = useState("All");

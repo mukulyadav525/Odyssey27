@@ -35,10 +35,11 @@
   width: var(--photo-width);
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--gold) 53%, transparent);
-  border-radius: 1.1rem;
+  border: .3rem solid var(--cream);
+  border-radius: .9rem;
+  filter: brightness(calc(1 - var(--shade, 0)));
   background: var(--night);
-  box-shadow: 0 1.15rem 2.2rem color-mix(in srgb, var(--night) 52%, transparent);
+  box-shadow: 0 1.4rem 2.6rem color-mix(in srgb, var(--night) 60%, transparent);
 }
 
 .rail[data-ready] .photo {
@@ -56,21 +57,22 @@
   display: block;
   object-fit: cover;
   pointer-events: none;
+  transition: scale .5s var(--out);
 }
 
 .controls {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .65rem;
+  gap: .9rem;
   padding: .65rem 0;
 }
 
 .controls button {
   display: grid;
   place-items: center;
-  width: 3.1rem;
-  height: 3.1rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1px solid color-mix(in srgb, var(--cream) 55%, transparent);
   border-radius: 50%;
   background: color-mix(in srgb, var(--night) 76%, transparent);
@@ -80,6 +82,7 @@
 .controls svg { width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (hover: hover) and (pointer: fine) {
+  .photo:hover img { scale: 1.05; }
   .controls button:hover { color: var(--gold); border-color: currentColor; }
 }
 

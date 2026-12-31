@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Page, PageHead } from "@/components/Page";
-import { FaqList } from "@/components/pages/FaqList";
-import { Policies } from "@/components/pages/Policies";
+import { FaqList } from "@/components/pages/festival/FaqList";
+import { Policies } from "@/components/pages/festival/Policies";
 
 export const metadata: Metadata = { title: "FAQs" };
 

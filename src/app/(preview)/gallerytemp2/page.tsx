@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { GalleryGrid } from "@/components/pages/GalleryGrid";
+import { GalleryGrid } from "@/components/pages/media/GalleryGrid";
 import { Page } from "@/components/Page";
 import { Word } from "@/components/Word";
 import { infiniteGallery } from "@/content/fest";
-import styles from "@/components/pages/GalleryInfiniteGrid.module.css";
+import styles from "@/components/pages/media/GalleryInfiniteGrid.module.css";
 
 export const metadata: Metadata = {
   title: infiniteGallery.title,

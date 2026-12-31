@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Page } from "@/components/Page";
-import { VenueWalk } from "@/components/pages/VenueWalk";
-import { AboutIntro } from "@/components/pages/AboutIntro";
+import { VenueWalk } from "@/components/pages/festival/VenueWalk";
+import { AboutIntro } from "@/components/pages/festival/AboutIntro";
 import { about } from "@/content/fest";
 
 export const metadata: Metadata = { title: "About Odyssey" };

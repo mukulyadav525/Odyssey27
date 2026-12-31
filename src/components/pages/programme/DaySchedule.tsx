@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { days, partOfDay, running, type FestEvent } from "@/content/events";
 import { categoryOf } from "@/content/functions";
 import { prefersStill } from "@/lib/hooks";
-import { Name } from "../Name";
+import { Name } from "@/components/Name";
 
 export function DaySchedule({ events }: { events: FestEvent[] }) {
   const [day, setDay] = useState<1 | 2>(1);

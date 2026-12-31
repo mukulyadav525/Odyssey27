@@ -1,4 +1,4 @@
-import { ArtistLineup, HomeAnnouncements } from "@/components/pages/FestivalUpdates";
+import { ArtistLineup, HomeAnnouncements } from "@/components/pages/programme/FestivalUpdates";
 import Link from "next/link";
 import { EventsWalk } from "@/components/home/EventsWalk";
 import { Hero } from "@/components/home/Hero";

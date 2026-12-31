@@ -9,7 +9,7 @@ import { usePublicFeed } from "@/lib/fest/public-client";
 import { places } from "@/content/campus-plan";
 import { stops, type MapStop } from "@/content/getting-here";
 import { prefersStill } from "@/lib/hooks";
-import { Name } from "../Name";
+import { Name } from "@/components/Name";
 import type { CampusScene } from "./campus-scene";
 
 const SHOWN = 6;

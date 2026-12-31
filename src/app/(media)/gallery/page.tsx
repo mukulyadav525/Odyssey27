@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Page, PageHead } from "@/components/Page";
-import { GalleryGrid } from "@/components/pages/GalleryGrid";
-import styles from "@/components/pages/GalleryArc.module.css";
+import { GalleryGrid } from "@/components/pages/media/GalleryGrid";
+import styles from "@/components/pages/media/GalleryArc.module.css";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = { title: "Gallery" };

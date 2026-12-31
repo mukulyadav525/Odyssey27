@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { about, days, rupees, type FestEvent } from "@/content/events";
 import { categories, categoryOf, countOf, type EventCategory } from "@/content/functions";
-import { DemoForm, type Field } from "../Form";
-import { Arch, Page } from "../Page";
-import { Name } from "../Name";
-import { Word } from "../Word";
+import { DemoForm, type Field } from "@/components/Form";
+import { Arch, Page } from "@/components/Page";
+import { Name } from "@/components/Name";
+import { Word } from "@/components/Word";
 import { FestivalNotices } from "./FestivalUpdates";
 
 const groupFields: Field[] = [

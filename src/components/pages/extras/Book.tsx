@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { pinned, signatures } from "@/content/play";
-import { showerFrom } from "../Motion";
-import { Draft } from "../Page";
-import { Word } from "../Word";
+import { showerFrom } from "@/components/Motion";
+import { Draft } from "@/components/Page";
+import { Word } from "@/components/Word";
 
 type Note = { text: string; from: string; tone: string };
 const KEPT = "odyssey-guestbook";

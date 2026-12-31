@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Heading } from "@/components/Heading";
 import { Page, PageHead } from "@/components/Page";
-import { Film } from "@/components/pages/Film";
+import { Film } from "@/components/pages/media/Film";
 import { films, mainFilm } from "@/content/fest";
 import { site } from "@/content/site";
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { privacyPromises, privacyRows, terms } from "@/content/help";
-import { Heading } from "../Heading";
-import { Draft } from "../Page";
+import { Heading } from "@/components/Heading";
+import { Draft } from "@/components/Page";
 
 export function Policies() {
   return (

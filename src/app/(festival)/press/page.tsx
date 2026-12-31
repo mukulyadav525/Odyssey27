@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteForm } from "@/components/Form";
 import { Heading } from "@/components/Heading";
 import { Arch, Page } from "@/components/Page";
-import { CopyParagraph, Logos, Swatches } from "@/components/pages/PressKit";
+import { CopyParagraph, Logos, Swatches } from "@/components/pages/festival/PressKit";
 import { Word } from "@/components/Word";
 import { site } from "@/content/site";
 

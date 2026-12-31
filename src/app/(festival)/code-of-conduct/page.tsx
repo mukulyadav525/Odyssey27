@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Heading } from "@/components/Heading";
 import { Draft, Page, PageHead } from "@/components/Page";
-import { FeedbackForm } from "@/components/pages/FeedbackForm";
-import { LostAndFound } from "@/components/pages/LostAndFound";
+import { FeedbackForm } from "@/components/pages/festival/FeedbackForm";
+import { LostAndFound } from "@/components/pages/festival/LostAndFound";
 import { Reveal } from "@/components/Reveal";
 import { houseRules } from "@/content/help";
 

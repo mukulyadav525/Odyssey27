@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Page, PageHead } from "@/components/Page";
-import { Book } from "@/components/pages/Book";
+import { Book } from "@/components/pages/extras/Book";
 
 export const metadata: Metadata = { title: "Guestbook" };
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import type { Announcement } from "@/lib/fest/model";
 import { usePublicFeed } from "@/lib/fest/public-client";
-import { Heading } from "../Heading";
+import { Heading } from "@/components/Heading";
 
 function NoticeCard({ notice, compact = false }: { notice: Announcement; compact?: boolean }) {
   const Title = compact ? "h3" : "h2";

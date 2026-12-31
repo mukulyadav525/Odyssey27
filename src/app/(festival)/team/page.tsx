@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Page, PageHead } from "@/components/Page";
-import { TeamGrid } from "@/components/pages/TeamGrid";
+import { TeamGrid } from "@/components/pages/festival/TeamGrid";
 
 export const metadata: Metadata = { title: "Organising Team" };
 

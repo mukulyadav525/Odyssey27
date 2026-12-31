@@ -1,4 +1,4 @@
-import { Word } from "../Word";
+import { Word } from "@/components/Word";
 
 /** Drawn stand-ins for the merch. Replace with product photos when there are samples. */
 export function Product({ id, word }: { id: string; word: string }) {

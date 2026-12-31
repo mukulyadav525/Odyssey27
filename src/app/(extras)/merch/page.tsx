@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DemoButton } from "@/components/Form";
 import { Heading } from "@/components/Heading";
 import { Draft, Page } from "@/components/Page";
-import { Product } from "@/components/pages/Product";
+import { Product } from "@/components/pages/extras/Product";
 import { Reveal } from "@/components/Reveal";
 import { Word } from "@/components/Word";
 import { merch } from "@/content/play";

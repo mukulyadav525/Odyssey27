@@ -1,10 +1,10 @@
-import { ArtistLineup } from "@/components/pages/FestivalUpdates";
+import { ArtistLineup } from "@/components/pages/programme/FestivalUpdates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Heading } from "@/components/Heading";
 import { Page } from "@/components/Page";
-import { Envelopes } from "@/components/pages/Envelopes";
-import { EmailBox } from "@/components/pages/News";
+import { Envelopes } from "@/components/pages/programme/Envelopes";
+import { EmailBox } from "@/components/pages/programme/News";
 import { Word } from "@/components/Word";
 import { receptionArtwork } from "@/content/fest";
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { team } from "@/content/family";
-import { Word } from "../Word";
+import { Word } from "@/components/Word";
 
 /** Which teams share a row, as on the design team's page. */
 const ROWS = [

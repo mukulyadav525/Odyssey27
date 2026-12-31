@@ -4,10 +4,10 @@ import { useRef } from "react";
 import Link from "next/link";
 import { venue } from "@/content/fest";
 import { useScrollProgress } from "@/lib/hooks";
-import { Heading } from "../Heading";
-import { Name } from "../Name";
-import { Arch } from "../Page";
-import { Reveal } from "../Reveal";
+import { Heading } from "@/components/Heading";
+import { Name } from "@/components/Name";
+import { Arch } from "@/components/Page";
+import { Reveal } from "@/components/Reveal";
 import styles from "./VenueWalk.module.css";
 
 const routePath = "M72 4 C72 55 53 66 53 118 S90 177 90 238 S54 297 54 358 S89 419 89 478 S55 540 55 599 S72 654 72 716";

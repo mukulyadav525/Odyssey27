@@ -3,7 +3,7 @@ import { publicSchedule } from "@/app/api/(modules)/v1/festival/festival.service
 import { eventViews } from "@/lib/fest/presentation";
 import type { Metadata } from "next";
 import { Page, PageHead } from "@/components/Page";
-import { CompetitionList } from "@/components/pages/CompetitionList";
+import { CompetitionList } from "@/components/pages/programme/CompetitionList";
 
 export const metadata: Metadata = { title: "Competitions" };
 

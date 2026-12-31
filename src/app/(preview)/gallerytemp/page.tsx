@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { GalleryGrid } from "@/components/pages/GalleryGrid";
+import { GalleryGrid } from "@/components/pages/media/GalleryGrid";
 import { Page } from "@/components/Page";
 import { Wordmark } from "@/components/Wordmark";
 import { galleryPreview } from "@/content/fest";
-import styles from "@/components/pages/GalleryWall.module.css";
+import styles from "@/components/pages/media/GalleryWall.module.css";
 
 export const metadata: Metadata = {
   title: "Gallery preview",

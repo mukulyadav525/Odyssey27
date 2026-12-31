@@ -2,9 +2,9 @@
 
 import { useState, type MouseEvent } from "react";
 import { shagunAmounts } from "@/content/family";
-import { NotSent } from "../Form";
-import { showerFrom } from "../Motion";
-import { Word } from "../Word";
+import { NotSent } from "@/components/Form";
+import { showerFrom } from "@/components/Motion";
+import { Word } from "@/components/Word";
 
 const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 

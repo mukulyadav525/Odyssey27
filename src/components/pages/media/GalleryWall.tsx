@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { galleryPreview, type gallery } from "@/content/fest";
-import { Heading } from "../Heading";
+import { Heading } from "@/components/Heading";
 import styles from "./GalleryWall.module.css";
 
 type Photo = (typeof gallery)[number];
