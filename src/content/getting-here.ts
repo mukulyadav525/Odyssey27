@@ -1,20 +1,16 @@
 // Passes, My Passes, Accommodation, Travel Guide and Campus Map.
-import type { PassType } from "@/app/api/(modules)/v1/passes/passes.types";
+import type { PassCategory } from "@/app/api/(modules)/v1/passes/passes.types";
 
 export const festivalPass = {
   name: "Festival pass",
   access: "All festival events",
   price: "Free",
   apply: "Sign in with Google and send your application.",
-  review: "We review applications. Check My pass for your status.",
+  review: "We review applications. Check My Passes for your status.",
   show: "If approved, show your QR code at the gate.",
 };
 
-type Pass = { slug: PassType; name: string; days: string; text: string; picture: string };
-
-/** The four passes. Every "Get this pass" button opens My pass, where guests sign in and apply for one or more.
-    When the pre-event has a name, change it here and in PASS_TYPE_LABELS in passes.types.ts, and keep the slug. */
-export const passes: Pass[] = [
+export const passes: PassCategory[] = [
   { slug: "comedian", name: "Comedian", days: "Comedy show", text: "Entry to the comedian’s show", picture: "/img/new/comedian.webp" },
   { slug: "pre-event", name: "Pre-event", days: "Name to be announced", text: "Entry to the event before the fest", picture: "/img/new/pre-event.webp" },
   { slug: "sangeet", name: "Sangeet", days: "Day 1", text: "All daytime events and Nirvana Night", picture: "/img/new/sangeet.webp" },
@@ -22,9 +18,9 @@ export const passes: Pass[] = [
 ];
 
 export const passSteps = [
-  { title: "Pick your passes", text: "Sign in with Google, then add your name and phone number." },
-  { title: "Get your ticket", text: "Once approved, it lands on My pass with a QR code." },
-  { title: "Scan and enter", text: "Bring a photo ID that matches the name." },
+  { title: "Pick your passes", text: "Choose your passes, sign in with Google, and submit your details." },
+  { title: "Get your ticket", text: "After approval, find your QR code in My Passes." },
+  { title: "Scan and enter", text: "Show your QR code and a photo ID with the same name." },
 ];
 
 export const passAuthMessages = {

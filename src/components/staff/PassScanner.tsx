@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState, type ReactElement } from "react";
 import type { IScannerControls } from "@zxing/browser";
 import { usePassScanner, type StaffRequest } from "@/hooks/use-pass-admin";
-import { passTypesLabel } from "@/app/api/(modules)/v1/passes/passes.types";
+import { passTypesLabel, type PassCategory } from "@/app/api/(modules)/v1/passes/passes.types";
 import { Actions, Field, string } from "./fields";
 
-export function PassScanner({ request, onCheck }: {
+export function PassScanner({ request, onCheck, catalog }: {
+  catalog: PassCategory[];
   request: StaffRequest; onCheck: () => Promise<void>;
 }): ReactElement {
   const scanner = usePassScanner(request, onCheck);
@@ -87,7 +88,7 @@ export function PassScanner({ request, onCheck }: {
     </form>
     {scanner.error && <p role="alert">{scanner.error}</p>}
     {scanner.result && <div role="status">
-      {scanner.result.status === "valid" ? <><strong>Valid pass</strong><p>Pass: {passTypesLabel(scanner.result.passes)}</p><p>{scanner.result.name}</p><p>{scanner.result.email}</p></>
+      {scanner.result.status === "valid" ? <><strong>Valid pass</strong><p>Pass: {passTypesLabel(scanner.result.passes, catalog)}</p><p>{scanner.result.name}</p><p>{scanner.result.email}</p></>
         : <strong>{scanner.result.status === "revoked" ? "Revoked pass" : scanner.result.status === "expired" ? "Expired pass" : "Pass code not found"}</strong>}
     </div>}
   </section>;

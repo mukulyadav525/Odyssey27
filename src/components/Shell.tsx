@@ -16,7 +16,6 @@ import { Wordmark } from "./Wordmark";
 const OpenPages = createContext<() => void>(() => {});
 
 const navArtwork: Record<string, ReactNode> = {
-  "/": <path d="M12 2c1.1 6 3.9 8.8 10 10-6.1 1.2-8.9 4-10 10-1.2-6-4-8.8-10-10 6-1.2 8.8-4 10-10Z" fill="var(--gold)" stroke="var(--cream)" />,
   menu: (
     <g className="nav-confetti" stroke="var(--gold)">
       <path d="m5 18-2-9 6-2 3 10Z" fill="var(--rani)" />
@@ -172,9 +171,8 @@ function PublicShell({ children, pathname }: { children: ReactNode; pathname: st
       <Loader />
       <a className="skip" href="#content">Skip to the page</a>
       <header className={`nav ${scrolled ? "nav-shown" : ""}`}>
-        <Link href="/" className="nav-mark nav-interactive" aria-label="Odyssey home">
-          <NavLabel><img src="/img/odyssey-logo.webp" alt="" width="797" height="851" /></NavLabel>
-          <NavAccent destination="/" />
+        <Link href="/" className="nav-mark" aria-label="Odyssey home">
+          <img src="/img/odyssey-logo.webp" alt="" width="797" height="851" />
         </Link>
         <button type="button" className="nav-all nav-interactive" onClick={openPages}>
           <CardIcon /> <NavLabel><Word text="menu" still /></NavLabel>

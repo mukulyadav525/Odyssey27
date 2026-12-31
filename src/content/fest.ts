@@ -51,13 +51,13 @@ export type FestivalFilm = {
   title: string;
   text: string;
   still: string;
-  video?: { slug: string; portrait?: boolean; centerCrop?: boolean };
+  video?: { slug: string; portrait?: boolean };
 };
 
 export const mainFilm: FestivalFilm = { title: "Odyssey 2024", text: "The official aftermovie. Over 50,000 views across platforms.", still: "/vid/aftermovies/odyssey-2024-poster.webp", video: { slug: "odyssey-2024" } };
 export const films: FestivalFilm[] = [
   { title: "Odyssey 2023", text: "The official aftermovie", still: "/vid/aftermovies/odyssey-2023-poster.webp", video: { slug: "odyssey-2023" } },
-  { title: "Nirvana Night 2024", text: "Shankar-Ehsaan-Loy", still: "/vid/aftermovies/nirvana-night-2024-poster.webp", video: { slug: "nirvana-night-2024", portrait: true, centerCrop: true } },
+  { title: "Nirvana Night 2024", text: "Shankar-Ehsaan-Loy", still: "/vid/aftermovies/nirvana-night-2024-poster.webp", video: { slug: "nirvana-night-2024", portrait: true } },
   { title: "Nirvana Night 2023", text: "Salim-Sulaiman", still: "/img/past/blue-23.webp", video: { slug: "nirvana-night-2023", portrait: true } },
   { title: "Band Baaja Odyssey", text: "Save the date, 2027", still: "/img/roofs.webp" },
 ];

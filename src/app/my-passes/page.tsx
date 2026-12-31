@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "My Passes", robots: { index: false, 
 export default function MyPasses(): React.JSX.Element {
   return (
     <Page tint="red">
-      <PageHead title="my pass" flank="elephants" sub="Check your application and show your pass at the gate." />
-      <GetPass accountPage />
+      <PageHead title="my passes" flank="elephants" sub="Check your applications and show your QR code at the gate." />
+      <GetPass />
     </Page>
   );
 }

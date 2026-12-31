@@ -1,17 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { GuestPass, PassType } from "@/app/api/(modules)/v1/passes/passes.types";
+import type { GuestPass, PassCategory, PassType } from "@/app/api/(modules)/v1/passes/passes.types";
 import type { ApiResponse } from "@/app/api/(common)/utils/api-response.utils";
 
-type AccountView = { available: boolean; account: GuestPass | null };
+type AccountView = { available: boolean; account: GuestPass | null; catalog: PassCategory[] };
 type PassAccountState = {
   view: AccountView | null;
   busy: boolean;
   error: string;
   auth: string | null;
   refresh: () => Promise<void>;
-  apply: (name: string, phone: string, passes: PassType[]) => Promise<void>;
+  apply: (name: string, phone: string, passes: PassType[]) => Promise<boolean>;
 };
 
 async function requestPass<Result>(path: string, init?: RequestInit): Promise<Result> {
@@ -56,8 +56,8 @@ export function usePassAccount(): PassAccountState {
     return (): void => current.current?.abort();
   }, [refresh]);
 
-  async function apply(name: string, phone: string, passes: PassType[]): Promise<void> {
-    if (applying.current) return;
+  async function apply(name: string, phone: string, passes: PassType[]): Promise<boolean> {
+    if (applying.current) return false;
     applying.current = true;
     setBusy(true);
     setError("");
@@ -67,8 +67,10 @@ export function usePassAccount(): PassAccountState {
       await requestPass("passes", post({ name, phone, passes, requestId: attempt.current.id }));
       attempt.current = null;
       await refresh();
+      return true;
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : "Could not send your application.");
+      return false;
     } finally {
       applying.current = false;
       setBusy(false);

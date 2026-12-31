@@ -150,12 +150,6 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
 .nav-artwork-drawing { transform: rotate(var(--nav-art-lean)); transform-origin: center; }
 
-.nav-mark {
-  --nav-art-inset: -.6rem -.64rem auto auto;
-  --nav-art-size: 1.45rem;
-  --nav-art-lean: 12deg;
-}
-
 .nav-all {
   --nav-art-inset: -.65rem auto auto -.6rem;
   --nav-art-size: 1.9rem;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactElement } from "react";
-import { PASS_LABELS, PASS_STATUSES, PASS_TYPES, PASS_TYPE_LABELS, passTypesLabel, type PassDashboard, type PassHistory, type PassReport, type PassStatus } from "@/app/api/(modules)/v1/passes/passes.types";
+import { PASS_LABELS, PASS_STATUSES, passTypesLabel, type PassCategory, type PassDashboard, type PassHistory, type PassReport, type PassStatus } from "@/app/api/(modules)/v1/passes/passes.types";
 import { usePassAdmin, type StaffRequest } from "@/hooks/use-pass-admin";
 import { Actions, Check, Field, Select, festivalTimestamp, string, toFestivalInput } from "./fields";
 import { PassScanner } from "./PassScanner";
@@ -9,7 +9,7 @@ import { PassScanner } from "./PassScanner";
 type PassAdmin = ReturnType<typeof usePassAdmin>;
 type PassWorkspace = { panel: PassAdmin; dashboard: PassDashboard };
 
-const VIEWS = ["Review queue", "Gate checks", "Registration", "Reports"] as const;
+const VIEWS = ["Review queue", "Gate checks", "Registration", "Categories", "Reports"] as const;
 type PassView = (typeof VIEWS)[number];
 
 const ACTIONS: Record<PassStatus, readonly ("approve" | "decline" | "reconsider" | "revoke")[]> = {
@@ -26,7 +26,7 @@ function History({ items }: { items: PassHistory[] }): ReactElement {
   </details>;
 }
 
-function PassFilters({ panel, expanded = false }: { panel: PassAdmin; expanded?: boolean }): ReactElement {
+function PassFilters({ panel, catalog, expanded = false }: { panel: PassAdmin; catalog: PassCategory[]; expanded?: boolean }): ReactElement {
   const query = new URLSearchParams(panel.filters);
 
   function applyFilters(event: FormEvent<HTMLFormElement>): void {
@@ -47,7 +47,7 @@ function PassFilters({ panel, expanded = false }: { panel: PassAdmin; expanded?:
       </Select>
       <Select label="Pass" name="pass" defaultValue={query.get("pass") ?? ""}>
         <option value="">All passes</option>
-        {PASS_TYPES.map((type) => <option value={type} key={type}>{PASS_TYPE_LABELS[type]}</option>)}
+        {catalog.map((category) => <option value={category.slug} key={category.slug}>{category.name}</option>)}
       </Select>
     </div>
     <details open={expanded || ["domain", "from", "through"].some((name) => query.has(name))}>
@@ -65,7 +65,7 @@ function PassFilters({ panel, expanded = false }: { panel: PassAdmin; expanded?:
   </form>;
 }
 
-function ApplicationReview({ detail, panel }: { detail: NonNullable<PassAdmin["detail"]>; panel: PassAdmin }): ReactElement {
+function ApplicationReview({ detail, panel, catalog }: { detail: NonNullable<PassAdmin["detail"]>; panel: PassAdmin; catalog: PassCategory[] }): ReactElement {
   const title = useRef<HTMLHeadingElement>(null);
   const id = detail.id;
   useEffect((): void => {
@@ -76,7 +76,7 @@ function ApplicationReview({ detail, panel }: { detail: NonNullable<PassAdmin["d
     <div className="odd-pass-heading">
       <div>
         <h4 ref={title} tabIndex={-1}>Application details</h4>
-        <p className="odd-caption">Pass: {passTypesLabel(detail.passes)} · Phone: {detail.phone}</p>
+        <p className="odd-caption">Pass: {passTypesLabel(detail.passes, catalog)} · Phone: {detail.phone}</p>
       </div>
       <button type="button" onClick={(): void => { void panel.select(null); }}>Close details</button>
     </div>
@@ -117,19 +117,19 @@ function ReviewQueue({ panel, dashboard }: PassWorkspace): ReactElement {
         <button disabled={panel.loading} onClick={(): void => { void panel.refresh(); }}>Reload</button>
       </Actions>
     </div>
-    <PassFilters panel={panel} />
+    <PassFilters panel={panel} catalog={dashboard.catalog} />
     {panel.loading && <p role="status">Loading applications…</p>}
     {!panel.loading && !dashboard.items.length && <p>No applications match the filters.</p>}
     <ul className="odd-list">
       {dashboard.items.map((item) => <li key={item.id} data-selected={detail?.id === item.id}>
-        <div><strong>{item.name}</strong><span>{item.email}</span><span>Pass: {passTypesLabel(item.passes)}</span></div>
+        <div><strong>{item.name}</strong><span>{item.email}</span><span>Pass: {passTypesLabel(item.passes, dashboard.catalog)}</span></div>
         <div className="odd-pass-row-actions">
           <span className="odd-pass-row-status">{PASS_LABELS[item.status]}</span>
           <button disabled={panel.busy} aria-expanded={detail?.id === item.id} onClick={(): void => {
             void panel.select(detail?.id === item.id ? null : item.id);
           }}>{detail?.id === item.id ? "Hide" : "Review"}</button>
         </div>
-        {detail?.id === item.id && <ApplicationReview detail={detail} panel={panel} />}
+        {detail?.id === item.id && <ApplicationReview detail={detail} panel={panel} catalog={dashboard.catalog} />}
       </li>)}
     </ul>
     {(panel.before !== null || dashboard.next !== null) && <Actions>
@@ -170,6 +170,72 @@ function ClearPassData({ panel, dashboard }: PassWorkspace): ReactElement {
       </Actions>
     </form>}
   </section>;
+}
+
+function CategoryForm({ category, panel, version, onCancel }: {
+  category?: PassCategory; panel: PassAdmin; version: number; onCancel?: () => void;
+}): ReactElement {
+  const disabled = panel.busy || panel.loading;
+  return <form className="odd-fields" onSubmit={(event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    void panel.save("passes/settings", {
+      action: category ? "edit category" : "add category", version,
+      slug: category?.slug ?? string(data, "slug"), name: string(data, "name"),
+      days: string(data, "days"), text: string(data, "text"),
+    });
+  }}>
+    <Field label="Pass name" name="name" required maxLength={70} defaultValue={category?.name} />
+    {!category && <Field label="Pass ID (e.g. campus-open-mic)" name="slug" required maxLength={64} pattern="[a-z0-9]+(-[a-z0-9]+)*" />}
+    <Field label="Day or event" name="days" required maxLength={90} defaultValue={category?.days} />
+    <Field label="What this pass includes" name="text" required maxLength={180} defaultValue={category?.text} />
+    <Actions>
+      <button className="odd-primary" disabled={disabled}>{category ? "Save category" : "Add category"}</button>
+      {onCancel && <button type="button" disabled={disabled} onClick={onCancel}>Close editor</button>}
+    </Actions>
+  </form>;
+}
+
+function Categories({ dashboard, panel }: PassWorkspace): ReactElement {
+  const [editing, setEditing] = useState<string | null>(null);
+  const { catalog, settings: { version } } = dashboard;
+  const disabled = panel.busy || panel.loading;
+  const active = catalog.filter(({ archived }) => !archived);
+
+  return <div className="odd-pass-settings">
+    <section className="odd-editor" aria-labelledby="category-editor-title">
+      <h3 id="category-editor-title">Pass categories</h3>
+      <p className="odd-caption">{active.length} available for applications. Archived categories keep existing tickets and application history.</p>
+      <ul className="odd-list">
+        {catalog.map((category) => <li key={category.slug} data-selected={editing === category.slug}>
+          <div>
+            <strong>{category.name}</strong>
+            <span>{category.days} · {category.slug}{category.archived ? " · Archived" : ""}</span>
+            <span>{category.text}</span>
+          </div>
+          <Actions>
+            <button type="button" disabled={disabled} aria-expanded={editing === category.slug}
+              onClick={() => setEditing(editing === category.slug ? null : category.slug)}>Edit</button>
+            <button type="button" disabled={disabled} onClick={() => {
+              void panel.save("passes/settings", { action: "archive category", version, slug: category.slug, archived: !category.archived });
+            }}>{category.archived ? "Restore" : "Archive"}</button>
+            {category.archived && !category.builtIn && <button type="button" className="odd-warning" disabled={disabled} onClick={() => {
+              if (window.confirm(`Permanently delete the ${category.name} category?`)) {
+                void panel.save("passes/settings", { action: "delete category", version, slug: category.slug });
+              }
+            }}>Delete</button>}
+          </Actions>
+          {editing === category.slug && <div className="odd-pass-case">
+            <CategoryForm category={category} panel={panel} version={version} onCancel={() => setEditing(null)} />
+          </div>}
+        </li>)}
+      </ul>
+    </section>
+    <section className="odd-editor">
+      <h3>Add a category</h3>
+      <CategoryForm key={catalog.length} panel={panel} version={version} />
+    </section>
+  </div>;
 }
 
 function Registration({ panel, dashboard }: PassWorkspace): ReactElement {
@@ -277,8 +343,9 @@ export function Passes({ request }: { request: StaffRequest }): ReactElement {
       {panel.error ? <p role="alert">{panel.error}</p> : <p role="status">{panel.message}</p>}
     </div>}
     {current === "Review queue" && <ReviewQueue panel={panel} dashboard={dashboard} />}
-    {current === "Gate checks" && <PassScanner request={request} onCheck={panel.refresh} />}
+    {current === "Gate checks" && <PassScanner catalog={dashboard.catalog} request={request} onCheck={panel.refresh} />}
     {current === "Registration" && <Registration panel={panel} dashboard={dashboard} />}
+    {current === "Categories" && <Categories panel={panel} dashboard={dashboard} />}
     {current === "Reports" && <section className="odd-editor">
       <div className="odd-pass-heading">
         <div>
@@ -289,7 +356,7 @@ export function Passes({ request }: { request: StaffRequest }): ReactElement {
       </div>
       {dashboard.restricted
         ? <p>{archived ? "Festival totals are kept." : "Personal pass data is restricted after the cleanup cutoff."}</p>
-        : <PassFilters panel={panel} expanded />}
+        : <PassFilters panel={panel} catalog={dashboard.catalog} expanded />}
       {panel.loading && <p role="status">Updating reports…</p>}
       <Report report={dashboard.report} />
       <History items={dashboard.history} />

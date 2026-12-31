@@ -4,9 +4,9 @@ import { getStaffRequest } from "@/app/api/(common)/middleware/staff-context";
 import ApiError from "@/app/api/(common)/utils/api-error.utils";
 import type { GuestAccount } from "../users/users.types";
 import {
-  addVerification, advanceReviewVersion, clearPassData, closePending, collectReport, countActive, countPending,
+  addVerification, advanceReviewVersion, clearPassData, closePending, collectReport, countActive, countPending, deletePassCategory,
   findPassByCode, findRequest, listApplications, readApplication,
-  readGuestApplication, readHistory, readSettings, saveActivity, submitApplication, updateApplication, updateSettings, type PassAudit,
+  readGuestApplications, readPassCatalog, readHistory, readSettings, saveActivity, savePassCategory, submitApplication, updateApplication, updateSettings, type PassAudit,
 } from "./passes.queries";
 import type {
   ApplicationInput, ApplicationSummary, GuestPass, ListQuery, PassAction, PassDashboard, PassHistory,
@@ -53,21 +53,25 @@ async function performOnce(
     const event = await operation(transaction);
     const staff = getStaffRequest();
     if (staff) staff.detail = event.action;
-    const result: Receipt = { success: true, affected: event.affected };
+    const result: Receipt = event.affected === undefined ? { success: true } : { success: true, affected: event.affected };
     await saveActivity(transaction, event, { scope, id: requestId, fingerprint, receipt: JSON.stringify(result) });
     return result;
   });
 }
 
+export const getPassCatalog = () => read(readPassCatalog);
+
 export function getGuestPass(account: GuestAccount): Promise<GuestPass> {
   return read(async (connection): Promise<GuestPass> => {
     const settings = await readSettings(connection);
     requireActiveData(settings);
-    const record = await readGuestApplication(connection, account);
+    const applications = await readGuestApplications(connection, account);
     const ended = hasEnded(settings, Date.now());
     return {
       email: account.email, open: settings.open && !ended, ended,
-      application: record && { name: record.name, passes: record.passes, status: record.status, code: !ended && record.status === "approved" ? record.code : null },
+      applications: applications.map(({ id, name, passes, status, code }) => ({
+        id, name, passes, status, code: !ended && status === "approved" ? code : null,
+      })),
     };
   });
 }
@@ -76,12 +80,19 @@ export function applyForPass(account: GuestAccount, input: ApplicationInput): Pr
   return performOnce(`guest:${account.id}`, input.requestId, input, async (transaction): Promise<SavedChange> => {
     const settings = await readSettings(transaction);
     requireActiveData(settings);
-    if (await readGuestApplication(transaction, account)) throw ApiError.conflict("You already have an application.");
     const at = Date.now();
     if (!settings.open || hasEnded(settings, at)) throw ApiError.conflict("Pass registration is closed.");
-    await submitApplication(transaction, account, input, settings.round, at);
+    const catalog = await readPassCatalog(transaction);
+    if (input.passes.some((slug) => !catalog.some((category) => category.slug === slug && !category.archived))) {
+      throw ApiError.badRequest("Select an available pass from the list.");
+    }
+    const applications = await readGuestApplications(transaction, account);
+    if (applications.some((application) => application.passes.some((slug) => input.passes.includes(slug)))) {
+      throw ApiError.conflict("You already applied for at least one of these passes.");
+    }
+    const applicationId = await submitApplication(transaction, account, input, settings.round, at);
     await advanceReviewVersion(transaction);
-    return { action: "submit", actor: "guest", at, guestId: account.id };
+    return { action: "submit", actor: "guest", at, guestId: account.id, applicationId };
   });
 }
 
@@ -118,7 +129,7 @@ export function changeApplication(id: number, command: PassAction): Promise<Rece
       now,
     });
     await advanceReviewVersion(transaction);
-    return { action, actor: "staff", at: now, guestId: id };
+    return { action, actor: "staff", at: now, guestId: application.guestId, applicationId: id };
   });
 }
 
@@ -138,6 +149,21 @@ export function changePassSettings(command: SettingsAction): Promise<Receipt> {
       return { action: "set end time", actor: "staff", at, details: command.endsAt ?? "cleared" };
     }
     requireActiveData(settings);
+    if (command.action === "add category" || command.action === "edit category" || command.action === "archive category" || command.action === "delete category") {
+      const category = (await readPassCatalog(transaction)).find(({ slug }) => slug === command.slug);
+      if (command.action === "add category") {
+        if (category) throw ApiError.conflict("That pass ID is already in use.");
+        await savePassCategory(transaction, command);
+      } else {
+        if (!category) throw ApiError.notFound("Pass category unavailable.");
+        if (command.action === "delete category") await deletePassCategory(transaction, category);
+        else if (command.action === "archive category") await savePassCategory(transaction, { ...category, archived: command.archived });
+        else await savePassCategory(transaction, { ...category, ...command });
+      }
+      await advanceReviewVersion(transaction);
+      const action = command.action === "archive category" && !command.archived ? "restore category" : command.action;
+      return { action, actor: "staff", at, details: command.slug };
+    }
     if (command.action === "capacity") {
       if (command.capacity < await countActive(transaction)) throw ApiError.conflict("Capacity cannot be below the active pass count.");
       await updateSettings(transaction, { ...settings, capacity: command.capacity });
@@ -165,7 +191,7 @@ export function checkPass({ requestId, code }: ScanInput): Promise<ScanResult> {
     const application = await findPassByCode(transaction, code);
     const status = application?.status === "revoked" ? "revoked" : application?.status === "approved"
       ? hasEnded(settings, now) ? "expired" : "valid" : "unknown";
-    await addVerification(transaction, requestId, hash(code), application?.id ?? null, status, now);
+    await addVerification(transaction, requestId, hash(code), application, status, now);
     if (status === "valid" && application) return { status, name: application.name, email: application.email, passes: application.passes };
     return { status: status === "valid" ? "unknown" : status };
   });
@@ -180,7 +206,7 @@ export function getPassDashboard(query: ListQuery): Promise<PassDashboard> {
     const items = restricted ? [] : await listApplications(connection, query, PAGE_SIZE + 1);
     const page = items.slice(0, PAGE_SIZE);
     return {
-      settings, report, items: page, ended: hasEnded(settings, now), restricted, next: items.length > PAGE_SIZE ? page.at(-1)?.id ?? null : null,
+      settings, report, catalog: await readPassCatalog(connection), items: page, ended: hasEnded(settings, now), restricted, next: items.length > PAGE_SIZE ? page.at(-1)?.id ?? null : null,
       pendingInRound: restricted ? 0 : await countPending(connection, settings.round),
       history: restricted ? [] : await readHistory(connection),
     };
@@ -192,7 +218,7 @@ export function getApplicationDetails(id: number): Promise<ApplicationDetails> {
     requireActiveData(await readSettings(connection));
     const record = await readApplication(connection, id);
     if (!record) throw ApiError.notFound("Application unavailable.");
-    const { code, round, ...details } = record;
+    const { code, round, guestId, ...details } = record;
     return { ...details, history: await readHistory(connection, id) };
   });
 }

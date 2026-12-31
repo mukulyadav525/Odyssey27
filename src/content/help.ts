@@ -1,4 +1,4 @@
-// Contact with Emergency Contacts, FAQs with Terms, Privacy and Refunds, and House Rules with Lost & Found and Feedback.
+// Contact with Emergency Contacts, FAQs with Terms, Privacy, and House Rules with Lost & Found and Feedback.
 
 export const contact = {
   address: ["Okhla Industrial Estate, Phase III", "(near Govind Puri Metro Station)", "New Delhi 110020"],
@@ -55,7 +55,6 @@ export const houseRules = [
 
 export const terms = [
   { title: "Passes", text: "how to apply for a free pass and show it at the gate." },
-  { title: "Refunds", text: "the pass is free." },
   { title: "Entry and safety", text: "ID checks, bags and items not allowed." },
   { title: "Your details", text: "what the forms collect and who can see it." },
 ];
@@ -73,5 +72,3 @@ export const privacyPromises = [
   { title: "You’ll be on camera", text: "We film the fest for the aftermovie. Tell a volunteer if you want to stay out of shot." },
   { title: "Your call, always", text: "Ask to see, fix or delete what we hold. Write to odyssey@iiitd.ac.in." },
 ];
-
-export const refundNotice = "Odyssey passes are free. Applying for a pass does not involve a payment.";

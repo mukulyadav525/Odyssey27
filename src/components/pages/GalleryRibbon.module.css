@@ -1,0 +1,66 @@
+.preview :global(.page-head) {
+  padding-bottom: 0;
+}
+
+.preview :global(.page-sub) {
+  margin-bottom: .6rem;
+}
+
+.section {
+  margin-block: 1.5rem 4rem;
+}
+
+.ribbon {
+  display: flex;
+  align-items: center;
+  gap: clamp(.8rem, 1.2vw, 1.45rem);
+  overflow-x: auto;
+  padding: 2.5rem clamp(1.25rem, 4vw, 5rem);
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: clamp(1.25rem, 4vw, 5rem);
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+  overscroll-behavior-inline: contain;
+}
+
+.photo {
+  flex: 0 0 clamp(10rem, 14.5vw, 21rem);
+  height: clamp(15rem, 26vw, 32rem);
+  border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent);
+  border-radius: clamp(.8rem, 1.4vw, 1.8rem);
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: 0 .7rem 1.6rem color-mix(in srgb, var(--ink) 40%, transparent);
+  scroll-snap-align: start;
+  perspective: 65rem;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .8rem;
+  padding: 1.5rem 1rem 0;
+}
+
+@supports (animation-timeline: view(inline)) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 701px) {
+    .photo {
+      animation: fan both linear;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@keyframes fan {
+  0% { transform: perspective(60rem) rotateY(19deg) translateY(-.85rem) scaleY(1.05); }
+  50% { transform: perspective(60rem) rotateY(0deg) translateY(.8rem) scaleY(.83); }
+  100% { transform: perspective(60rem) rotateY(-19deg) translateY(-.85rem) scaleY(1.05); }
+}

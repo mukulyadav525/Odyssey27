@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import { Page, PageHead } from "@/components/Page";
 import { GalleryGrid } from "@/components/pages/GalleryGrid";
+import styles from "@/components/pages/GalleryArc.module.css";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = { title: "Gallery" };
 
 export default function Gallery() {
   return (
-    <Page tint="plum">
-      <PageHead title="gallery" flank="elephants" />
-      <GalleryGrid />
-      <section className="wrap card cream strip">
-        <div><h2 className="mid">More photos and videos from every edition</h2><p>We post them on Instagram through the year.</p></div>
-        <a className="btn btn-maroon" href={site.instagram} target="_blank" rel="noreferrer">Follow {site.handle}</a>
-      </section>
+    <Page tint="plum" className={styles.page}>
+      <PageHead title="gallery" />
+      <GalleryGrid curved />
+      <div className={`wrap ${styles.more}`}>
+        <a className="btn btn-line btn-small" href={site.instagram} target="_blank" rel="noreferrer">More photos on Instagram</a>
+      </div>
     </Page>
   );
 }

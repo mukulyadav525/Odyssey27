@@ -1,0 +1,88 @@
+.page :global(.page-head) { min-height: 0; padding-bottom: 0; }
+
+.section { margin: .65rem 0 1rem; }
+.more { display: flex; justify-content: center; margin-bottom: 2.25rem; }
+
+.rail {
+  --photo-width: clamp(11rem, 19.5vw, 22rem);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: clamp(18rem, 31vw, 35rem);
+  overflow-x: auto;
+  overflow-y: clip;
+  padding-inline: var(--gutter);
+}
+
+.rail[data-ready] {
+  display: block;
+  padding: 0;
+  overflow: clip;
+  perspective: clamp(46rem, 92vw, 105rem);
+  perspective-origin: center 48%;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.rail:focus-visible { outline-offset: -3px; }
+.rail[data-dragging], .rail[data-dragging] .photo { cursor: grabbing; }
+
+.photo {
+  display: block;
+  flex: 0 0 var(--photo-width);
+  width: var(--photo-width);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--gold) 53%, transparent);
+  border-radius: 1.1rem;
+  background: var(--night);
+  box-shadow: 0 1.15rem 2.2rem color-mix(in srgb, var(--night) 52%, transparent);
+}
+
+.rail[data-ready] .photo {
+  position: absolute;
+  inset: auto auto 1.9rem calc(50% - var(--photo-width) / 2);
+  backface-visibility: hidden;
+}
+
+.photo[hidden] { display: none; }
+.photo:focus-visible { outline-offset: -4px; }
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  padding: .65rem 0;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  border: 1px solid color-mix(in srgb, var(--cream) 55%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--night) 76%, transparent);
+  color: var(--ivory);
+}
+
+.controls svg { width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (hover: hover) and (pointer: fine) {
+  .controls button:hover { color: var(--gold); border-color: currentColor; }
+}
+
+@media (max-width: 700px) {
+  .rail { --photo-width: clamp(10.5rem, 42vw, 17rem); height: clamp(18rem, 62vw, 26rem); }
+}

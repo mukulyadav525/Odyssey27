@@ -24,7 +24,7 @@ const config: NextConfig = {
       },
       { source: "/terms", destination: "/faqs#terms", permanent: false },
       { source: "/privacy", destination: "/faqs#privacy", permanent: false },
-      { source: "/refunds", destination: "/faqs#refunds", permanent: false },
+      { source: "/refunds", destination: "/faqs", permanent: false },
       {
         source: "/lost-and-found",
         destination: "/code-of-conduct#lost-and-found",
@@ -44,6 +44,10 @@ const config: NextConfig = {
       { source: "/:path*", headers: getSecurityHeaders(false) },
       {
         source: "/vid/aftermovies/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      },
+      {
+        source: "/vid/baraat-walk/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
       },
       {
