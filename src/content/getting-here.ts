@@ -15,10 +15,10 @@ type Pass = { slug: PassType; name: string; days: string; text: string; picture:
 /** The four passes. Every "Get this pass" button opens My pass, where guests sign in and apply for one or more.
     When the pre-event has a name, change it here and in PASS_TYPE_LABELS in passes.types.ts, and keep the slug. */
 export const passes: Pass[] = [
-  { slug: "comedian", name: "Comedian", days: "Comedy show", text: "Entry to the comedian’s show", picture: "/img/literature.webp" },
-  { slug: "pre-event", name: "Pre-event", days: "Name to be announced", text: "Entry to the event before the fest", picture: "/img/elephant.webp" },
-  { slug: "sangeet", name: "Sangeet", days: "Day 1", text: "All daytime events and Nirvana Night", picture: "/img/folk.webp" },
-  { slug: "shaadi", name: "Shaadi", days: "Day 2", text: "All daytime events and the night show", picture: "/img/dancer.webp" },
+  { slug: "comedian", name: "Comedian", days: "Comedy show", text: "Entry to the comedian’s show", picture: "/img/new/comedian.webp" },
+  { slug: "pre-event", name: "Pre-event", days: "Name to be announced", text: "Entry to the event before the fest", picture: "/img/new/pre-event.webp" },
+  { slug: "sangeet", name: "Sangeet", days: "Day 1", text: "All daytime events and Nirvana Night", picture: "/img/new/sangeet.webp" },
+  { slug: "shaadi", name: "Shaadi", days: "Day 2", text: "All daytime events and the night show", picture: "/img/new/shaadi.webp" },
 ];
 
 export const passSteps = [

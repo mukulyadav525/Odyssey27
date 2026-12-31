@@ -17,7 +17,7 @@ export default function Passes(): React.JSX.Element {
           <Reveal key={pass.slug} delay={i * 70}>
             <article className="pass tilt">
               <div className="pass-top">
-                <div className={`pass-art art-${pass.slug}`}><img src={pass.picture} alt="" /></div>
+                <div className="pass-art"><img src={pass.picture} alt="" /></div>
                 <h2><Name text={pass.name.replace("-", " ")} /></h2>
                 <p className="accent">{pass.days}</p>
                 <p className="pass-text">{pass.text}</p>

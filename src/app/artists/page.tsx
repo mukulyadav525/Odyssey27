@@ -6,6 +6,7 @@ import { Page } from "@/components/Page";
 import { Envelopes } from "@/components/pages/Envelopes";
 import { EmailBox } from "@/components/pages/News";
 import { Word } from "@/components/Word";
+import { receptionArtwork } from "@/content/fest";
 
 export const metadata: Metadata = { title: "Artist Lineup" };
 
@@ -13,7 +14,7 @@ export default function Artists() {
   return (
     <Page tint="indigo" className="artists">
       <ArtistLineup fallback={<section className="nirvana">
-        <img className="nirvana-stage" src="/img/past/fireworks.webp" alt="" />
+        <img className="nirvana-stage" src={receptionArtwork} alt="" />
         <div className="nirvana-beams" aria-hidden><i /><i /><i /><i /><i /></div>
         <h1 className="page-title"><Word text="nirvana night" /></h1>
         <p className="nirvana-ask">Who walks out last?</p>

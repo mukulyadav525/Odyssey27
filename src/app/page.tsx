@@ -8,7 +8,7 @@ import { Rooftops } from "@/components/Page";
 import { PopupCard } from "@/components/PopupCard";
 import { Reveal } from "@/components/Reveal";
 import { Typed } from "@/components/Typed";
-import { about } from "@/content/fest";
+import { about, passInvitation } from "@/content/fest";
 
 export default function Home() {
   return (
@@ -23,7 +23,7 @@ export default function Home() {
             <Reveal><p className="h-lead"><Typed text={about.lead} /></p></Reveal>
             <Reveal delay={80}><p className="h-body">{about.home}</p></Reveal>
             <Reveal delay={140} className="btns">
-              <Link className="btn btn-rani btn-big" href="/passes">Get your pass</Link>
+              <Link className="btn btn-rani btn-big" href="/passes">{passInvitation.trigger}</Link>
               <Link className="text-link" href="/about">More about Odyssey</Link>
             </Reveal>
           </div>
@@ -37,7 +37,6 @@ export default function Home() {
             <Reveal key={item.label} delay={i * 80}><dt>{item.label}</dt><dd>{item.value}</dd></Reveal>
           ))}
         </dl>
-        <img className="h-band" src="/img/band.webp" alt="Painted wedding band of musicians and dancers" loading="lazy" />
       </section>
 
       <PastNames />

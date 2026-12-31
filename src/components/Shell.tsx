@@ -15,6 +15,98 @@ import { Wordmark } from "./Wordmark";
 
 const OpenPages = createContext<() => void>(() => {});
 
+const navArtwork: Record<string, ReactNode> = {
+  "/": <path d="M12 2c1.1 6 3.9 8.8 10 10-6.1 1.2-8.9 4-10 10-1.2-6-4-8.8-10-10 6-1.2 8.8-4 10-10Z" fill="var(--gold)" stroke="var(--cream)" />,
+  menu: (
+    <g className="nav-confetti" stroke="var(--gold)">
+      <path d="m5 18-2-9 6-2 3 10Z" fill="var(--rani)" />
+      <path d="M9 17V6h7v11Z" fill="var(--cream)" />
+      <path d="m13 18 3-10 6 2-3 10Z" fill="var(--rani)" />
+    </g>
+  ),
+  "/schedule": (
+    <>
+      <g className="nav-scroll-paper">
+        <path d="M6 5h13v15H6z" fill="var(--cream)" stroke="var(--gold)" />
+        <path d="M9 7v11m7-11v11" stroke="var(--rani)" strokeDasharray=".3 1.5" />
+        <path d="m12.5 8 1.7 2-1.7 2-1.7-2Zm-2 6h4m-4 2h4" fill="none" stroke="var(--ink)" />
+      </g>
+      <rect x="4.5" y="4" width="16" height="2.8" rx="1" fill="var(--gold)" stroke="var(--ink)" />
+      <rect className="nav-scroll-roll" x="4.5" y="19" width="16" height="2.8" rx="1" fill="var(--gold)" stroke="var(--ink)" />
+    </>
+  ),
+  "/events": (
+    <g className="nav-confetti">
+      <path d="M12 11c-3-2-4-6-2-8 3 2 4 5 2 8Zm3 1c0-3 3-5 6-5 0 3-3 5-6 5Z" fill="var(--gold)" />
+      <path d="M9 14c-3 0-5-2-6-5 3 0 5 2 6 5Zm7 1c3-1 6 1 7 3-3 1-6 0-7-3Z" fill="var(--rani)" stroke="var(--gold)" />
+      <path d="m12 15 1.1 2.8 2.9 1.2-2.9 1.1L12 23l-1.1-2.9L8 19l2.9-1.2Z" fill="var(--cream)" />
+      <path d="m18 3 1-1M4 17l-2 1m18 3 1 1" stroke="var(--gold)" strokeLinecap="round" />
+    </g>
+  ),
+  "/sponsors": (
+    <g stroke="var(--ink)">
+      <circle cx="9" cy="9" r="5" fill="var(--gold)" />
+      <circle className="nav-shagun-coin" cx="15.5" cy="15" r="5.7" fill="var(--cream)" />
+      <path className="nav-shagun-coin" d="M13 15h5m-2.5-2.5v5" stroke="var(--rani)" />
+    </g>
+  ),
+  "/team": (
+    <g className="nav-confetti" stroke="var(--gold)" strokeLinejoin="round">
+      <path d="M3 20v-6a4 4 0 0 1 4-4h3v10Zm11 0V9h3a4 4 0 0 1 4 4v7Z" fill="var(--rani)" />
+      <circle cx="7" cy="7" r="2.4" fill="var(--cream)" />
+      <circle cx="17" cy="5.5" r="2.4" fill="var(--cream)" />
+      <path d="M10 20v-5a2 2 0 0 1 4 0v5Z" fill="var(--gold)" />
+    </g>
+  ),
+  "/contact": (
+    <g stroke="var(--gold)">
+      <path d="M5 12h14v9H5Z" fill="var(--rani)" />
+      <g className="nav-letter">
+        <path d="M8 5h8v12H8Z" fill="var(--cream)" />
+        <path d="M10 8h4m-4 2.5h3" stroke="var(--ink)" />
+      </g>
+      <path d="m5 12 7 4 7-4v9H5Z" fill="var(--rani)" />
+    </g>
+  ),
+  "/shagun": (
+    <>
+      <path d="m4 13 8-5 8 5v8H4Z" fill="var(--rani)" stroke="var(--gold)" />
+      <g className="nav-shagun-coin">
+        <circle cx="12" cy="7" r="4" fill="var(--gold)" stroke="var(--ink)" />
+        <circle cx="12" cy="7" r="2.4" fill="none" stroke="var(--ink)" strokeDasharray="1 1" />
+      </g>
+      <path d="M4 13l8 4 8-4v8H4Z" fill="var(--cream)" stroke="var(--gold)" />
+      <path d="m4 21 5-4m11 4-5-4" stroke="var(--rani)" strokeDasharray=".4 1.4" />
+    </>
+  ),
+  "/passes": (
+    <g className="nav-ticket" stroke="var(--ink)">
+      <path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4Z" fill="var(--gold)" />
+      <path d="M16 8v8" strokeDasharray="1 1" />
+      <path d="m10 9 1 2 2 1-2 1-1 2-1-2-2-1 2-1Z" fill="var(--rani)" />
+    </g>
+  ),
+};
+
+function NavAccent({ destination }: { destination: string }) {
+  return navArtwork[destination] ? (
+    <svg className="nav-artwork" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false">
+      <g className="nav-artwork-drawing">{navArtwork[destination]}</g>
+    </svg>
+  ) : null;
+}
+
+function NavLabel({ children }: { children: ReactNode }) {
+  return (
+    <span className="nav-label">
+      <span className="nav-frame" aria-hidden="true">
+        <span /><span /><span /><span />
+      </span>
+      {children}
+    </span>
+  );
+}
+
 /** Opens the pop-up card that lists every page. */
 export const useOpenPages = () => useContext(OpenPages);
 
@@ -80,16 +172,23 @@ function PublicShell({ children, pathname }: { children: ReactNode; pathname: st
       <Loader />
       <a className="skip" href="#content">Skip to the page</a>
       <header className={`nav ${scrolled ? "nav-shown" : ""}`}>
-        <Link href="/" className="nav-mark" aria-label="Odyssey home"><img src="/img/odyssey-logo.webp" alt="" width="797" height="851" /></Link>
-        <button type="button" className="nav-all" onClick={openPages}>
-          <CardIcon /> <Word text="menu" still />
+        <Link href="/" className="nav-mark nav-interactive" aria-label="Odyssey home">
+          <NavLabel><img src="/img/odyssey-logo.webp" alt="" width="797" height="851" /></NavLabel>
+          <NavAccent destination="/" />
+        </Link>
+        <button type="button" className="nav-all nav-interactive" onClick={openPages}>
+          <CardIcon /> <NavLabel><Word text="menu" still /></NavLabel>
+          <NavAccent destination="menu" />
         </button>
         <nav aria-label="Main">
           {mainNav.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}><Word text={item.name} still /></Link>
+            <Link key={item.href} href={item.href} className="nav-interactive" aria-current={pathname === item.href ? "page" : undefined}>
+              <NavLabel><Word text={item.name} still /></NavLabel>
+              <NavAccent destination={item.href} />
+            </Link>
           ))}
         </nav>
-        <Link href="/passes" className="nav-pass"><Word text="passes" still /></Link>
+        <Link href="/passes" className="nav-pass nav-interactive"><NavLabel><Word text="passes" still /></NavLabel><NavAccent destination="/passes" /></Link>
       </header>
       <div id="content">{children}</div>
       <Entrances />

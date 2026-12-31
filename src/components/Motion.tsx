@@ -37,7 +37,7 @@ export function Motion() {
       if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !document.startViewTransition || still()) return;
       const link = (event.target as Element).closest?.("a");
       const href = link?.getAttribute("href");
-      if (!link || !href?.startsWith("/") || link.target || href.split("#")[0] === location.pathname) return;
+      if (!link || !href?.startsWith("/") || link.target || link.hasAttribute("data-delayed-navigation") || href.split("#")[0] === location.pathname) return;
       event.preventDefault();
       const change = document.startViewTransition(() => new Promise<void>((done) => {
         const late = setTimeout(done, 1500);

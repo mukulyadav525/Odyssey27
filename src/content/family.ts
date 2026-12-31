@@ -4,16 +4,16 @@
 export const team: { team: string; people: { name: string; role?: string; photo?: string }[] }[] = [
   { team: "Convenors", people: [{ name: "Prerak Tanwar", role: "Convenor", photo: "/img/team/prerak-tanwar.webp" }, { name: "Yuvraj Singh", role: "Convenor", photo: "/img/team/yuvraj-singh.webp" }] },
   { team: "Treasurer", people: [{ name: "Garv Jain", role: "Treasurer", photo: "/img/team/garv-jain.webp" }] },
-  { team: "Events", people: [{ name: "Daksha Hirani" }, { name: "Gaurav Jindal" }, { name: "Gaurav Goyal" }] },
-  { team: "Operations", people: [{ name: "Dhruv Tanwar" }, { name: "Shaffil Saini" }] },
-  { team: "Logistics", people: [{ name: "Mukul Yadav", photo: "/img/team/mukul-yadav.webp" }, { name: "Navrun Singh" }] },
-  { team: "Ambience", people: [{ name: "Ashnoor Wadhera" }, { name: "Krishna Agarwal" }, { name: "Ashita Singh" }] },
-  { team: "Security", people: [{ name: "Rudransh Choudhary" }, { name: "Piyush Bhambri", photo: "/img/team/piyush-bhambri.webp" }] },
-  { team: "Public Relations", people: [{ name: "Vishakha Yadav" }, { name: "Hemant Meena", photo: "/img/team/hemant-meena.webp" }] },
+  { team: "Logistics", people: [{ name: "Mukul Yadav", photo: "/img/team/mukul-yadav.webp" }, { name: "Navrun Singh", photo: "/img/team/navrun-singh.webp" }] },
+  { team: "Web Development", people: [{ name: "Paramveer Oberoi", photo: "/img/team/paramveer-oberoi.webp" }] },
+  { team: "Events", people: [{ name: "Daksha Hirani", photo: "/img/team/daksha-hirani.webp" }, { name: "Gaurav Jindal", photo: "/img/team/gaurav-jindal.webp" }, { name: "Gaurav Goyal", photo: "/img/team/gaurav-goyal.webp" }] },
+  { team: "Operations", people: [{ name: "Dhruv Tanwar", photo: "/img/team/dhruv-tanwar.webp" }, { name: "Shaffil Saini", photo: "/img/team/shaffil-saini.webp" }] },
+  { team: "Ambience", people: [{ name: "Ashnoor Wadhera", photo: "/img/team/ashnoor-wadhera.webp" }, { name: "Krishna Agarwal" }, { name: "Ashita Singh", photo: "/img/team/ashita-singh.webp" }] },
+  { team: "Security", people: [{ name: "Rudransh Choudhary", photo: "/img/team/rudransh-choudhary.webp" }, { name: "Piyush Bhambri", photo: "/img/team/piyush-bhambri.webp" }] },
+  { team: "Public Relations", people: [{ name: "Vishakha Yadav", photo: "/img/team/vishakha-yadav.webp" }, { name: "Hemant Meena", photo: "/img/team/hemant-meena.webp" }] },
   { team: "Design", people: [{ name: "Sumeet Redhu", photo: "/img/team/sumeet-redhu.webp" }, { name: "Ashutosh M Singh", photo: "/img/team/ashutosh-m-singh.webp" }] },
-  { team: "Web Development", people: [{ name: "Paramveer Singh" }, { name: "Vasu Mehta" }] },
   { team: "Coverage", people: [{ name: "Nirmit Jain", photo: "/img/team/nirmit-jain.webp" }, { name: "Gauranshi Garg", photo: "/img/team/gauranshi-garg.webp" }] },
-  { team: "Sponsorship", people: [{ name: "Parth Kumar" }, { name: "Ayush Kumar" }] },
+  { team: "Sponsorship", people: [{ name: "Parth Kumar", photo: "/img/team/parth-kumar.webp" }, { name: "Ayush Kumar", photo: "/img/team/ayush-kumar.webp" }] },
 ];
 
 export const ambassadorDoes = ["Spread the word, online and off", "Get teams to sign up for competitions", "Bring a crowd on both days", "Send us ideas we haven’t thought of"];

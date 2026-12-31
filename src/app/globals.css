@@ -81,13 +81,144 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .nav nav { display: flex; gap: 2.4rem; margin-left: auto; }
 .nav .word { flex-wrap: nowrap; }
 .nav nav a, .nav-pass { font-size: 2.1rem; text-decoration: none; color: var(--ivory); min-height: 3.75rem; display: grid; align-items: center; }
-.nav nav a { position: relative; }
+.nav-interactive { position: relative; isolation: isolate; }
 .nav nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .1rem; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--out); }
 .nav nav a[aria-current]::after { transform: none; }
+.nav-interactive:focus-visible {
+  --nav-art-open: 1;
+  outline-color: transparent;
+}
+
+.nav-interactive:focus-visible .nav-frame { --nav-frame-line: currentColor; }
+
+@media (forced-colors: active) {
+  .nav-interactive:focus-visible { outline-color: Highlight; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-interactive:hover { --nav-art-open: 1; }
+}
+
+.nav-frame, .nav-artwork {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--nav-art-open, 0);
+}
+
+.nav-label {
+  position: relative;
+  display: inline-flex;
+  justify-self: start;
+  width: max-content;
+}
+
+.nav-frame {
+  --nav-frame-line: color-mix(in srgb, currentColor 82%, transparent);
+  --nav-handle-size: .28rem;
+  inset: -.18rem -.28rem;
+  color: var(--gold);
+  display: grid;
+  grid-template: repeat(2, 1fr) / repeat(2, 1fr);
+  background:
+    linear-gradient(var(--nav-frame-line), var(--nav-frame-line)) center top / calc(100% - var(--nav-handle-size)) 1px no-repeat,
+    linear-gradient(var(--nav-frame-line), var(--nav-frame-line)) center bottom / calc(100% - var(--nav-handle-size)) 1px no-repeat,
+    linear-gradient(var(--nav-frame-line), var(--nav-frame-line)) left center / 1px calc(100% - var(--nav-handle-size)) no-repeat,
+    linear-gradient(var(--nav-frame-line), var(--nav-frame-line)) right center / 1px calc(100% - var(--nav-handle-size)) no-repeat;
+  transform: scaleX(calc(.94 + var(--nav-art-open, 0) * .06));
+}
+
+.nav-frame > span {
+  place-self: start;
+  width: var(--nav-handle-size);
+  height: var(--nav-handle-size);
+  margin: calc(var(--nav-handle-size) / -2);
+  border: 1px solid currentColor;
+}
+
+.nav-frame > span:nth-child(even) { justify-self: end; }
+.nav-frame > span:nth-child(n + 3) { align-self: end; }
+
+.nav-pass .nav-frame { color: var(--ink); }
+
+.nav-artwork {
+  inset: var(--nav-art-inset);
+  width: var(--nav-art-size);
+  height: var(--nav-art-size);
+  stroke-width: .85;
+}
+
+.nav-artwork-drawing { transform: rotate(var(--nav-art-lean)); transform-origin: center; }
+
+.nav-mark {
+  --nav-art-inset: -.6rem -.64rem auto auto;
+  --nav-art-size: 1.45rem;
+  --nav-art-lean: 12deg;
+}
+
+.nav-all {
+  --nav-art-inset: -.65rem auto auto -.6rem;
+  --nav-art-size: 1.9rem;
+  --nav-art-lean: -15deg;
+}
+
+.nav-interactive[href="/schedule"] {
+  --nav-art-inset: -.8rem -1rem auto auto;
+  --nav-art-size: 2.65rem;
+  --nav-art-lean: 15deg;
+}
+
+.nav-interactive[href="/events"] {
+  --nav-art-inset: -.78rem auto auto -.92rem;
+  --nav-art-size: 2.65rem;
+  --nav-art-lean: -20deg;
+}
+
+.nav-interactive[href="/sponsors"] {
+  --nav-art-inset: auto -.9rem -.66rem auto;
+  --nav-art-size: 2.1rem;
+  --nav-art-lean: -18deg;
+}
+
+.nav-interactive[href="/team"] {
+  --nav-art-inset: -.8rem calc(50% - .8rem) auto auto;
+  --nav-art-size: 1.65rem;
+  --nav-art-lean: 3deg;
+}
+
+.nav-interactive[href="/contact"] {
+  --nav-art-inset: auto auto -.66rem -.9rem;
+  --nav-art-size: 2.1rem;
+  --nav-art-lean: -16deg;
+}
+
+.nav-interactive[href="/shagun"] {
+  --nav-art-inset: -.78rem -.9rem auto auto;
+  --nav-art-size: 2.35rem;
+  --nav-art-lean: 15deg;
+}
+
+.nav-pass {
+  --nav-art-inset: auto auto -.54rem -.6rem;
+  --nav-art-size: 2.05rem;
+  --nav-art-lean: -23deg;
+}
+
+.nav-scroll-paper, .nav-confetti, .nav-ticket { transform-box: fill-box; }
+.nav-scroll-paper { transform-origin: center top; transform: scaleY(calc(.18 + var(--nav-art-open, 0) * .82)); }
+.nav-scroll-roll { transform: translateY(calc((1 - var(--nav-art-open, 0)) * -12px)); }
+.nav-confetti { transform-origin: center bottom; transform: scale(calc(.35 + var(--nav-art-open, 0) * .65)); }
+.nav-shagun-coin, .nav-letter { transform: translateY(calc((1 - var(--nav-art-open, 0)) * 7px)); }
+.nav-ticket { transform-origin: center; transform: rotate(calc((1 - var(--nav-art-open, 0)) * 38deg)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-frame { transition: opacity .2s var(--out), transform .28s var(--out); }
+  .nav-artwork { transition: opacity .2s var(--out); }
+  .nav-scroll-paper, .nav-scroll-roll, .nav-confetti, .nav-shagun-coin, .nav-letter, .nav-ticket { transition: transform .34s var(--out); }
+}
 .nav-pass { background: var(--ivory); color: var(--ink); padding: 0 2.1rem; border-radius: 99rem; transition: transform .16s var(--out), background-color .2s; }
 .nav-pass:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) {
-  .nav nav a:hover::after { transform: none; }
   .nav-all:hover { background: var(--night); }
   .nav-pass:hover { background: #fff; }
 }

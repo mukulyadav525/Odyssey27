@@ -5,7 +5,17 @@ import { team } from "@/content/family";
 import { Word } from "../Word";
 
 /** Which teams share a row, as on the design team's page. */
-const ROWS = [["Convenors", "Treasurer"], ["Events", "Operations"], ["Logistics", "Ambience"], ["Security", "Public Relations", "Design"], ["Web Development", "Coverage", "Sponsorship"]];
+const ROWS = [
+  ["Convenors", "Treasurer"],
+  ["Logistics", "Web Development"],
+  ["Operations", "Security"],
+  ["Events"],
+  ["Public Relations", "Design"],
+  ["Ambience"],
+  ["Coverage", "Sponsorship"],
+];
+const teamRows = ROWS.map((names) => team.filter((item) => names.includes(item.team)));
+const orderedTeams = teamRows.flat();
 const idOf = (name: string) => `team-${name.toLowerCase().replaceAll(" ", "-")}`;
 
 /** The family portraits. The buttons walk down to a team and light up as it comes into view. */
@@ -15,8 +25,12 @@ export function TeamGrid() {
   useEffect(() => {
     const read = () => {
       const line = innerHeight * 0.45;
-      const above = team.filter((item) => (document.getElementById(idOf(item.team))?.getBoundingClientRect().top ?? Infinity) < line);
-      const row = ROWS.find((names) => names.includes(above.at(-1)?.team ?? "Convenors")) ?? ROWS[0];
+      const above = orderedTeams.map(({ team: name }) => ({
+        name,
+        top: document.getElementById(idOf(name))?.getBoundingClientRect().top ?? Infinity,
+      })).filter(({ top }) => top < line);
+      const visibleRow = above.at(-1);
+      const row = visibleRow ? above.filter(({ top }) => top === visibleRow.top).map(({ name }) => name) : ROWS[0];
       // Teams side by side are passed together, so a team that was picked stays lit while its row is in view.
       setCurrent((before) => (row.includes(before) ? before : row[0]));
     };
@@ -27,11 +41,11 @@ export function TeamGrid() {
   return (
     <div className="family">
       <nav className="pills filters" aria-label="Teams">
-        {team.map((item) => <a key={item.team} className="pill" href={`#${idOf(item.team)}`} aria-current={item.team === current ? "true" : undefined} onClick={() => setTimeout(() => setCurrent(item.team), 1200)}>{item.team}</a>)}
+        {orderedTeams.map((item) => <a key={item.team} className="pill" href={`#${idOf(item.team)}`} aria-current={item.team === current ? "true" : undefined} onClick={() => setTimeout(() => setCurrent(item.team), 1200)}>{item.team}</a>)}
       </nav>
-      {ROWS.map((names, i) => (
-        <div key={names[0]} className={`family-row ${i === 0 ? "family-heads" : ""}`}>
-          {team.filter((item) => names.includes(item.team)).map((item) => (
+      {teamRows.map((row, i) => (
+        <div key={ROWS[i][0]} className={`family-row ${i === 0 ? "family-heads" : ""}`}>
+          {row.map((item) => (
             <section key={item.team} id={idOf(item.team)} aria-label={item.team}>
               {i > 0 && <h2>{item.team}</h2>}
               <div className="people">

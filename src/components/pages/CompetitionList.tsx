@@ -24,7 +24,7 @@ export function CompetitionList({ events }: { events: FestEvent[] }) {
       <div className="comps" key={kind}>
         {flagship && fits(flagship) && (
           <article className="card cream comp-flag">
-            <Arch src="/img/dance.webp" tone="rani" />
+            <Arch src={categoryOf(flagship).picture} tone="rani" />
             <div className="stack">
               <span className="tag">Flagship</span>
               <h2><Name text={flagship.name} /></h2>
