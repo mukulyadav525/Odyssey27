@@ -14,6 +14,10 @@ const ROWS = [
   ["Ambience"],
   ["Coverage", "Sponsorship"],
 ];
+const PROFILE_LINKS = [
+  { key: "instagram", label: "Instagram", icon: "M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8ZM17 7h.01" },
+  { key: "linkedin", label: "LinkedIn", icon: "M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM8 11v6M8 7.5h.01M12 17v-6M12 13a2.5 2.5 0 0 1 5 0v4" },
+] as const;
 const teamRows = ROWS.map((names) => team.filter((item) => names.includes(item.team)));
 const orderedTeams = teamRows.flat();
 const idOf = (name: string) => `team-${name.toLowerCase().replaceAll(" ", "-")}`;
@@ -56,7 +60,17 @@ export function TeamGrid() {
                       {!person.photo && <span aria-hidden><Word text={person.name[0]} still /></span>}
                       <img className="arch-frame" src="/img/arch-line.webp" alt="" loading="lazy" />
                     </div>
-                    <figcaption><strong>{person.name}</strong>{person.role && <span>{person.role}</span>}</figcaption>
+                    <figcaption>
+                      <strong>{person.name}</strong>
+                      {person.role && <span>{person.role}</span>}
+                      {(person.instagram || person.linkedin) && (
+                        <div className="profile-links">
+                          {PROFILE_LINKS.map(({ key, label, icon }) => person[key] && (
+                            <a key={key} className="profile-link" href={person[key]} target="_blank" rel="noreferrer" aria-label={`${person.name} on ${label}`} title={label}><svg viewBox="0 0 24 24" aria-hidden><path d={icon} /></svg></a>
+                          ))}
+                        </div>
+                      )}
+                    </figcaption>
                   </figure>
                 ))}
               </div>

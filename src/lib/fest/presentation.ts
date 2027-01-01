@@ -13,7 +13,7 @@ export function clockInput(minutes: number) {
 
 export function eventViews(events: EventRecord[]): FestEvent[] {
   return events.map((event) => ({
-    id: event.id, slug: event.slug, name: event.name, kind: event.category, club: event.club,
+    id: event.id, photoUrl: event.photoUrl ?? undefined, slug: event.slug, name: event.name, kind: event.category, club: event.club,
     line: event.summary, text: event.description, entry: event.entry ?? undefined,
     group: event.groupLabel ?? undefined, prize: event.prizeRupees ?? undefined,
     sessions: event.sessions.map((session) => ({

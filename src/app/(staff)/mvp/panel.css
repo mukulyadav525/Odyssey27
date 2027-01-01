@@ -613,3 +613,5 @@ html:has(.odd-editor-dialog[open]) {
 .odd-pass-report dl { margin-top: .6rem; }
 .odd-pass-report dl div { display: flex; justify-content: space-between; gap: .5rem; }
 .odd-pass-report dl div + div { margin-top: .4rem; }
+
+.odd-event-preview img { max-width: 240px; max-height: 240px; object-fit: contain; }

@@ -12,9 +12,7 @@ export default function Events() {
     <Page tint="indigo">
       <PageHead title="events" flank="baraat" sub="Explore seven event categories.">
         <div className="btns">
-          <Link className="btn btn-cream" href="/competitions">All competitions</Link>
-          <Link className="btn btn-line" href="/workshops">Workshops</Link>
-          <Link className="btn btn-line" href="/schedule">By day</Link>
+          <Link className="btn btn-cream" href="/schedule">View schedule</Link>
         </div>
       </PageHead>
       <div className="wrap event-grid">

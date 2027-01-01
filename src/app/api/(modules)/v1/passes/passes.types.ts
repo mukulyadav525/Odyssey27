@@ -7,7 +7,7 @@ export const PASS_LABELS = {
 
 export const PASS_SLUG = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(64);
 export type PassType = z.infer<typeof PASS_SLUG>;
-export type PassCategory = { slug: PassType; name: string; days: string; text: string; picture: string; archived?: boolean; builtIn?: boolean };
+export type PassCategory = { slug: PassType; name: string; days: string; text: string; picture: string; registrationUrl: string; archived?: boolean; builtIn?: boolean };
 
 export const OLD_PASS_TYPES: Record<string, readonly PassType[]> = {
   "baraati-1": ["sangeet"], "baraati-2": ["shaadi"], sangeet: ["sangeet", "shaadi"], shaadi: ["sangeet", "shaadi"],
@@ -32,9 +32,18 @@ export const PASS_ACTION = z.discriminatedUnion("action", [
   z.object({ action: z.enum(["approve", "decline", "reconsider", "revoke"]), requestId: REQUEST_ID, version: VERSION }),
   z.object({ action: z.literal("rename"), requestId: REQUEST_ID, version: VERSION, name: NAME }),
 ]);
+const REGISTRATION_URL = z.string().trim().max(2048).refine((value) => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && Boolean(url.hostname) && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}, "Enter a valid HTTPS registration URL.");
+
 const CATEGORY_FIELDS = {
   requestId: REQUEST_ID, version: VERSION, slug: PASS_SLUG,
-  name: z.string().trim().min(1).max(70), days: z.string().trim().min(1).max(90), text: z.string().trim().min(1).max(180),
+  name: z.string().trim().min(1).max(70), days: z.string().trim().min(1).max(90), text: z.string().trim().min(1).max(180), registrationUrl: REGISTRATION_URL,
 };
 
 export const SETTINGS_ACTION = z.discriminatedUnion("action", [

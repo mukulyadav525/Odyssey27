@@ -3,22 +3,41 @@
 import { useEffect } from "react";
 
 // The pieces of a page that come in when they are first seen. The same list stands in motion.css, which hides them until then.
-const PIECES = ".card, .ticket, .slots li, .comp, .facts div, .event-list a, .more-doors a, .people figure, .pins li, .book, .podium li, .ranks li, .feed li, .steps li, .ruled li, .grew li, .ticks li, .tag, .film, .gallery .stamp, .past-row p, .strips, .table li, .route-how li, .accordion > div, .mypass > div, .envelopes > *, .amounts button, .swatches > *, .live-now, .campus-view, .reach div, .about-numbers div, .they li, .lanyard, .helplines a, .luggage article, .umbrella";
+const PIECES = ".card, .ticket, .slots li, .facts div, .event-list a, .more-doors a, .people figure, .podium li, .ranks li, .feed li, .steps li, .grew li, .ticks li, .tag, .film, .gallery .stamp, .past-row p, .table li, .route-how li, .accordion > div, .mypass > div, .envelopes > *, .amounts button, .swatches > *, .live-now, .campus-view, .reach div, .about-numbers div, .they li, .lanyard, .helplines a, .luggage article, .umbrella";
 const WATCHED = `main:not(.calm) :is(${PIECES}):not([data-seen], .reveal *, .calm *, dialog *)`;
 const NUMBERS = ".h-numbers dd, .reach dd, .about-numbers dd, .past-row p strong";
 
-/** Runs a number like "40,000+" up from nothing, keeping whatever stands around it. A range such as "17 to 30" stays still. */
+/** Rolls the digits of a number like "40,000+" into place, one wheel after another. A range such as "17 to 30" stays still. */
 function count(element: HTMLElement) {
   const whole = element.textContent ?? "";
   const found = whole.match(/^(\D*)([\d,]+)(\D*)$/);
   if (!found || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const [, before, digits, after] = found;
-  const end = Number(digits.replaceAll(",", "")), start = performance.now();
-  const write = (value: number) => { element.textContent = `${before}${digits.includes(",") ? value.toLocaleString("en-US") : value}${after}`; };
-  requestAnimationFrame(function step(now) {
-    const t = Math.min(1, Math.max(0, (now - start) / 1300));
-    if (t < 1) { write(Math.round(end * (1 - (1 - t) ** 4))); requestAnimationFrame(step); } else element.textContent = whole;
+  const easing = "cubic-bezier(.16, 1, .3, 1)";
+  const animations: Animation[] = [];
+  let wheelCount = 0;
+  const wheels = Array.from(digits, (character) => {
+    if (character === ",") return character;
+    const stopIndex = 10 * (1 + Math.min(wheelCount, 2)) + Number(character);
+    const wheel = document.createElement("span");
+    const strip = document.createElement("span");
+    wheel.className = "wheel";
+    strip.textContent = Array.from({ length: stopIndex + 1 }, (_, index) => index % 10).join("\n");
+    wheel.append(strip);
+    animations.push(strip.animate({ translate: ["0 0", `0 ${(-100 * stopIndex) / (stopIndex + 1)}%`] },
+      { duration: 1300 + wheelCount++ * 220, easing, fill: "forwards" }));
+    return wheel;
   });
+  const suffix = document.createElement("span");
+  suffix.className = "wheel-suffix";
+  suffix.textContent = after;
+  element.classList.add("odometer");
+  element.replaceChildren(before, ...wheels, suffix);
+  animations.push(suffix.animate({ scale: [0, 1.35, 1], opacity: [0, 1, 1] },
+    { duration: 500, delay: 1000 + wheelCount * 220, easing, fill: "both" }));
+  Promise.all(animations.map((animation) => animation.finished))
+    .then(() => { element.textContent = whole; })
+    .catch(() => { element.textContent = whole; });
 }
 
 /**

@@ -1,20 +1,11 @@
 import Link from "next/link";
 import { about, days, rupees, type FestEvent } from "@/content/events";
 import { categories, categoryOf, countOf, type EventCategory } from "@/content/functions";
-import { DemoForm, type Field } from "@/components/Form";
+import { site } from "@/content/site";
 import { Arch, Page } from "@/components/Page";
 import { Name } from "@/components/Name";
 import { Word } from "@/components/Word";
 import { FestivalNotices } from "./FestivalUpdates";
-
-const groupFields: Field[] = [
-  { name: "group", label: "Group name", placeholder: "What do we announce you as?" },
-  { name: "lead", label: "Group lead", placeholder: "Full name" },
-  { name: "email", label: "Email address", type: "email", placeholder: "you@example.com" },
-  { name: "phone", label: "Phone", type: "tel", placeholder: "10-digit number" },
-  { name: "college", label: "College", placeholder: "Your college or school" },
-  { name: "people", label: "Number of people", type: "number", placeholder: "How many of you?" },
-];
 
 export function EventPage({ slug, events }: { slug: string; events: FestEvent[] }) {
   const category = categories.find((item) => item.slug === slug);
@@ -36,7 +27,13 @@ function CategoryPage({ category, events }: { category: EventCategory; events: F
           <span className="tag tone-tag">{countOf(category, events)}</span>
           <div className="event-list">
             {inside.map((event) => (
-              <Link key={event.slug} href={`/events/${event.slug}`}><Name text={event.name} /><span>{event.line}</span></Link>
+              <Link key={event.slug} href={`/events/${event.slug}`}>
+                <div className="event-list-name">
+                  {event.photoUrl && <img src={event.photoUrl} alt="" loading="lazy" decoding="async" />}
+                  <Name text={event.name} />
+                </div>
+                <span>{event.line}</span>
+              </Link>
             ))}
           </div>
         </div>
@@ -61,7 +58,7 @@ function SingleEvent({ event }: { event: FestEvent }) {
   return (
     <Page tint="indigo" className={`tone-${home.tone}`}>
       <div className="wrap event-top">
-        <Arch src={home.picture} gate={home.gate} />
+        <Arch src={event.photoUrl ?? home.picture} gate={home.gate} />
         <div className="stack">
           <p className="crumbs"><Link href="/events">Events</Link> / <Link href={`/events/${home.slug}`}>{home.name}</Link></p>
           <h1 className="page-title"><Name text={event.name} /></h1>
@@ -71,21 +68,12 @@ function SingleEvent({ event }: { event: FestEvent }) {
             {facts.map(([label, value], index) => <div key={`${label}-${index}`}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
           <div className="btns">
-            <a className="btn btn-cream" href="#register">Register</a>
+            <a className="btn btn-cream" href={site.registration}>Register</a>
             <Link className="btn btn-line" href="/code-of-conduct">Read the rules</Link>
           </div>
         </div>
       </div>
       <FestivalNotices eventId={event.id} urgentOnly />
-      <section id="register" className="wrap ticket cream top-gap">
-        <div className="ticket-side stack">
-          <h2 className="heading"><Word text="register" still /></h2>
-          <p>One form for the whole group. The group lead fills it in.</p>
-          <p className="label accent">You need an Odyssey pass to take part.</p>
-          <Link className="btn btn-line btn-small" href="/passes">See passes</Link>
-        </div>
-        <div className="ticket-main"><DemoForm id="event" fields={groupFields} button="Send registration" note="We reply by email with your slot." /></div>
-      </section>
     </Page>
   );
 }

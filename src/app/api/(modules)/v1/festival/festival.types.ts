@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { announcementSchema, artistSchema, eventSchema, sessionFields, shiftSchema } from "@/lib/fest/model";
 
-export const EVENT_PATCH_SCHEMA = eventSchema.omit({ slug: true }).partial().extend({
+export const EVENT_FORM_SCHEMA = eventSchema.extend({ removePhoto: z.boolean().optional() });
+export const EVENT_PATCH_SCHEMA = EVENT_FORM_SCHEMA.omit({ slug: true }).partial().extend({
   updatedAtMs: z.number().int().nonnegative().optional(),
 });
 export const ANNOUNCEMENT_PATCH_SCHEMA = announcementSchema.partial();

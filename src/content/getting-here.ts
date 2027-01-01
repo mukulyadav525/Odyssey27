@@ -1,5 +1,6 @@
 // Passes, My Passes, Accommodation, Travel Guide and Campus Map.
 import type { PassCategory } from "@/app/api/(modules)/v1/passes/passes.types";
+import { site } from "./site";
 
 export const festivalPass = {
   name: "Festival pass",
@@ -15,12 +16,12 @@ export const passes: PassCategory[] = [
   { slug: "pre-event", name: "Pre-event", days: "Name to be announced", text: "Entry to the event before the fest", picture: "/img/new/pre-event.webp" },
   { slug: "sangeet", name: "Sangeet", days: "Day 1", text: "All daytime events and Nirvana Night", picture: "/img/new/sangeet.webp" },
   { slug: "shaadi", name: "Shaadi", days: "Day 2", text: "All daytime events and the night show", picture: "/img/new/shaadi.webp" },
-];
+].map((category) => ({ ...category, registrationUrl: site.registration }));
 
 export const passSteps = [
-  { title: "Pick your passes", text: "Choose your passes, sign in with Google, and submit your details." },
-  { title: "Get your ticket", text: "After approval, find your QR code in My Passes." },
-  { title: "Scan and enter", text: "Show your QR code and a photo ID with the same name." },
+  { title: "Pick your passes", text: "Choose a pass and select Apply." },
+  { title: "Get your ticket", text: "Follow the instructions on the registration website." },
+  { title: "Enter the fest", text: "Show your pass and photo ID at the gate." },
 ];
 
 export const passAuthMessages = {

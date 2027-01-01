@@ -12,11 +12,11 @@ export type Session = { day: 1 | 2; from: string; to: string; venue: string; id?
 
 export type FestEvent = {
   id?: number;
+  photoUrl?: string;
   slug: string;
   name: string;
   kind: Kind;
   club: string;
-  /** One short line for the schedule and the competitions list. */
   line: string;
   /** The full description on the event's own page. */
   text: string;
@@ -261,9 +261,6 @@ export const events: FestEvent[] = [
     sessions: [{ day: 2, from: "2 pm", to: "3 pm", venue: "Main Stage" }],
   },
 ];
-
-/** The one shown large at the top of Competitions. */
-export const flagship = events.find((event) => event.slug === "crew-dance-battle") as FestEvent;
 
 export const rupees = (amount: number) => `INR ${amount.toLocaleString("en-IN")}`;
 

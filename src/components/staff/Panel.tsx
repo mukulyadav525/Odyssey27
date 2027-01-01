@@ -6,7 +6,7 @@ import { getStaffSections, type StaffRole, type StaffSection } from "@/lib/staff
 import { StaffAccess, StaffAudit } from "./StaffAccess";
 import { Actions, Field } from "./fields";
 import { ArtistEditor, artistStatus, NoticeEditor, noticeStatus } from "./PublishingEditor";
-import { ScheduleEditor } from "./ScheduleEditor";
+import { EventEditor, ScheduleEditor } from "./ScheduleEditor";
 import { Newsletter } from "./Newsletter";
 import { Submissions } from "./Submissions";
 import { Passes } from "./Passes";
@@ -68,8 +68,10 @@ export function Panel({ role, email }: { role: StaffRole; email: string }): Reac
   const [workspace, setWorkspace] = useState<StaffWorkspace | null>(null);
   const [tab, setTab] = useState<StaffSection>(tabs[0]);
   const [theme, setTheme] = useState<"light" | "dark">("dark");
-  const [editor, setEditor] = useState<{ artist: StaffArtist | null } | { notice: Announcement | null } | null>(null);
+  const [editor, setEditor] = useState<{ artist: StaffArtist | null } | { notice: Announcement | null } | { event: EventRecord | null } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [eventQuery, setEventQuery] = useState("");
+  const [showArchived, setShowArchived] = useState(false);
   const [artistQuery, setArtistQuery] = useState("");
   const [noticeQuery, setNoticeQuery] = useState("");
   const [dirty, setDirty] = useState(false);
@@ -106,7 +108,7 @@ export function Panel({ role, email }: { role: StaffRole; email: string }): Reac
 
   const privateFetch = useCallback(async (path: string, options?: RequestInit): Promise<Response> => {
     const response = await fetch(`${base}/${path}`, { ...options, cache: "no-store" });
-    if (response.status === 401 || response.status === 403) window.location.replace("/");
+    if (response.status === 401) window.location.replace("/mvp");
     const currentRole = response.headers.get("X-Staff-Role");
     if (response.ok && currentRole && currentRole !== role) {
       window.location.reload();
@@ -165,11 +167,13 @@ export function Panel({ role, email }: { role: StaffRole; email: string }): Reac
     close(); setTab(next); setError(""); setStatus("");
   };
 
+  const events = (workspace?.events ?? []).filter((event) => event.isArchived === showArchived &&
+    `${event.name} ${event.club} ${event.category}`.toLowerCase().includes(eventQuery.trim().toLowerCase()));
   const artists = (workspace?.artists ?? []).filter(({ name, role, badge }) =>
     `${name} ${role} ${badge ?? ""}`.toLowerCase().includes(artistQuery.trim().toLowerCase()));
   const notices = (workspace?.announcements ?? []).filter(({ title, message }) =>
     `${title} ${message}`.toLowerCase().includes(noticeQuery.trim().toLowerCase()));
-  const festivalTab = tab === "Schedule" || tab === "Artists" || tab === "Notices";
+  const festivalTab = tab === "Events" || tab === "Schedule" || tab === "Artists" || tab === "Notices";
   const editorOptions = { busy, error, close, editGuard: setDirty };
 
   return <main className="odd calm" data-theme={theme}>
@@ -177,7 +181,7 @@ export function Panel({ role, email }: { role: StaffRole; email: string }): Reac
       {themeButton}
       <span>{email} · {role}</span>
       {festivalTab && <button onClick={(): void => { void reload(); }} disabled={busy}>Reload data</button>}
-      <form action="/api/v1/auth/logout?next=landing" method="post" onSubmit={(event): void => {
+      <form action="/api/v1/auth/logout?next=mvp" method="post" onSubmit={(event): void => {
         if (!canLeave()) event.preventDefault();
       }}><button type="submit">Sign out</button></form>
     </PanelHeading>
@@ -191,6 +195,26 @@ export function Panel({ role, email }: { role: StaffRole; email: string }): Reac
     {tab === "Passes" && <Passes request={privateFetch} />}
     {tab === "Newsletter" && <Newsletter request={privateFetch} />}
     {tab === "Submissions" && <Submissions request={privateFetch} editGuard={setDirty} />}
+    {tab === "Events" && workspace && <>
+      <button className="odd-primary" disabled={busy} onClick={() => { if (canLeave()) { setError(""); setEditor({ event: null }); } }}>Add event</button>
+      {editor && "event" in editor && <EventEditor key={editor.event?.id ?? "new"} event={editor.event} save={save} {...editorOptions} />}
+      <div className="odd-fields">
+        <Field label="Search events" type="search" value={eventQuery} onChange={(event) => setEventQuery(event.target.value)} />
+        <label className="odd-check"><input type="checkbox" checked={showArchived} onChange={(event) => setShowArchived(event.target.checked)} />Archived events</label>
+      </div>
+      {!events.length && <p>No matching events.</p>}
+      <ul className="odd-list">{events.map((event) => <li key={event.id}>
+        <div><strong>{event.name}</strong><span>{event.category} · {event.club} · {event.sessions.length} sessions</span></div>
+        <Actions>
+          <button disabled={busy} onClick={() => { if (canLeave()) { setError(""); setEditor({ event }); } }}>Edit</button>
+          <button disabled={busy || dirty} onClick={() => {
+            if (window.confirm(`${event.isArchived ? "Restore" : "Archive"} ${event.name}?`)) {
+              void save(`events/${event.id}`, { isArchived: !event.isArchived, updatedAtMs: event.updatedAtMs }, true);
+            }
+          }}>{event.isArchived ? "Restore" : "Archive"}</button>
+        </Actions>
+      </li>)}</ul>
+    </>}
     {tab === "Schedule" && workspace && <ScheduleEditor events={workspace.events} save={save} busy={busy} error={error} editGuard={setDirty} clearError={() => setError("")} />}
     {tab === "Artists" && workspace && <>
       <button className="odd-primary" onClick={() => { if (canLeave()) { setError(""); setEditor({ artist: null }); } }}>Add artist</button>

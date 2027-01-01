@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { categories, type Announcement, type EventRecord, type SessionRecord } from "@/lib/fest/model";
 import { clockInput, clockTime } from "@/lib/fest/presentation";
 import { Actions, Check, Field, Select, TextArea, checked, number, string, timeMinutes } from "./fields";
@@ -99,11 +99,22 @@ export function ScheduleEditor({ events, save, busy, error, editGuard, clearErro
   );
 }
 
-function EventEditor({ event, save, ...editor }: EditorOptions & { event: EventRecord | null; save: Save }) {
+export function EventEditor({ event, save, ...editor }: EditorOptions & { event: EventRecord | null; save: Save }) {
   const [sessions, setSessions] = useState(event?.sessions ?? [newSession()]);
   const [name, setName] = useState(event?.name ?? "");
   const [slug, setSlug] = useState<string | null>(null);
   const [sessionsChanged, setSessionsChanged] = useState(false);
+  const [photo, setPhoto] = useState<File | null>(null);
+  const [removePhoto, setRemovePhoto] = useState(false);
+  const [preview, setPreview] = useState("");
+  const [photoError, setPhotoError] = useState("");
+
+  useEffect(() => {
+    if (!photo) { setPreview(""); return; }
+    const url = URL.createObjectURL(photo);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [photo]);
   function changeSessions(update: (list: SessionRecord[]) => SessionRecord[]) {
     setSessions(update);
     setSessionsChanged(true);
@@ -119,9 +130,13 @@ function EventEditor({ event, save, ...editor }: EditorOptions & { event: EventR
       club: string(form, "club"), summary: string(form, "summary"), description: string(form, "description"),
       entry: string(form, "entry") || null, groupLabel: string(form, "groupLabel") || null,
       prizeRupees: prize ? Number(prize) : null, isArchived: checked(form, "archived"),
-      updatedAtMs: event?.updatedAtMs, sessions,
+      updatedAtMs: event?.updatedAtMs, sessions, removePhoto,
     };
-    if (await save(event ? `events/${event.id}` : "events", data, Boolean(event))) editor.close();
+    if (photoError) return;
+    const upload = new FormData();
+    upload.set("event", JSON.stringify(data));
+    if (photo) upload.set("photo", photo);
+    if (await save(event ? `events/${event.id}` : "events", upload, Boolean(event))) editor.close();
   }
 
   return <EditorForm {...editor} title={event ? `Edit ${event.name}` : "Add event"} onSubmit={submit}
@@ -138,6 +153,36 @@ function EventEditor({ event, save, ...editor }: EditorOptions & { event: EventR
     </div>
     <TextArea label="Summary" name="summary" defaultValue={event?.summary} rows={2} />
     <TextArea label="Description" name="description" defaultValue={event?.description} rows={4} />
+    <div className="odd-upload">
+      <strong>Event photo</strong>
+      <p className="odd-caption">JPEG, PNG, or WebP · up to 5 MB</p>
+      <Actions>
+        <label className="odd-file-button">
+          {photo || (event?.photoUrl && !removePhoto) ? "Replace photo" : "Choose photo"}
+          <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(change) => {
+            const file = change.currentTarget.files?.[0];
+            change.currentTarget.value = "";
+            if (!file) return;
+            if (file.size > 5_000_000) { setPhotoError("Choose a photo under 5 MB."); return; }
+            setPhoto(file);
+            setRemovePhoto(false);
+            setPhotoError("");
+          }} />
+        </label>
+        {photo && <button type="button" onClick={() => { setPhoto(null); setPhotoError(""); }}>Clear selection</button>}
+        {!photo && event?.photoUrl && <button type="button" onClick={() => {
+          setRemovePhoto(!removePhoto);
+          setPhotoError("");
+          editor.editGuard(true);
+        }}>{removePhoto ? "Keep current photo" : "Remove photo"}</button>}
+      </Actions>
+      {photo && <p>{photo.name}</p>}
+      {photoError && <p role="alert">{photoError}</p>}
+      {removePhoto && <p className="odd-caption">Photo will be removed when you save.</p>}
+      {(preview || (event?.photoUrl && !removePhoto)) && <div className="odd-preview odd-event-preview">
+        <img src={preview || `/api/v1/control/mvp/events/${event?.id}/photo?${event?.photoUrl?.split("?")[1] ?? ""}`} alt="Event photo preview" />
+      </div>}
+    </div>
     <h3>Sessions</h3>
     {sessions.map((session, index) => <fieldset key={session.id} className="odd-fields">
       <legend>Session {index + 1}</legend>

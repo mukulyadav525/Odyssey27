@@ -48,12 +48,16 @@ export const shiftSchema = z.object({
 export type SessionRecord = z.infer<typeof session>;
 export type MapSession = Pick<SessionRecord, "dayIndex" | "startMinute" | "venue"> & { title: string };
 type Saved = { id: number; createdAtMs: number; updatedAtMs: number };
-export type EventRecord = Saved & z.infer<typeof eventSchema>;
+export type EventRecord = Saved & z.infer<typeof eventSchema> & { photoUrl: string | null };
 export type ArtistRecord = Saved & z.infer<typeof artistSchema> & { photoKey: string | null };
 export type StaffArtist = Omit<ArtistRecord, "photoKey"> & { hasPhoto: boolean };
 export type Announcement = Saved & z.infer<typeof announcementSchema>;
 export type PublicArtist = Pick<ArtistRecord, "id" | "name" | "role" | "badge"> & { photoUrl: string | null };
 export type Workspace = { events: EventRecord[]; artists: StaffArtist[]; announcements: Announcement[] };
+
+export function eventPhotoUrl(id: number, photoKey: string | null): string | null {
+  return photoKey ? `/api/v1/events/${id}/photo?v=${encodeURIComponent(photoKey)}` : null;
+}
 
 export function photoUrl(artist: Pick<ArtistRecord, "id" | "photoKey">) {
   if (!artist.photoKey) return null;

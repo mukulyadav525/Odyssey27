@@ -1,4 +1,8 @@
 /* Opening */
+:root {
+  --gate-height: clamp(3.5rem, min(9vw, 13vh), 9rem);
+}
+
 .hero {
   position: relative;
   height: 250vh;
@@ -132,7 +136,8 @@
 .hero-invite {
   opacity: 0;
   visibility: hidden;
-  padding-top: 15vh;
+  justify-content: center;
+  padding-block: 8vh var(--gate-height);
 }
 
 /* A dusk shade behind the words, so lanterns never wash them out */
@@ -145,7 +150,7 @@
 }
 
 .hero-invite-title {
-  font-size: clamp(5rem, 9rem, 15vw);
+  font-size: min(9rem, 15vw, 15vh);
   color: var(--ivory);
 }
 
@@ -154,21 +159,21 @@
 }
 
 .hero-invite-line {
-  font-size: 2.25rem;
+  font-size: min(2.25rem, 4vh, 5vw);
   font-weight: 600;
   margin-top: .5rem;
 }
 
 .count {
-  margin-top: 3.5vh;
+  margin-top: 2.5vh;
 }
 
 .hero-invite>.btn {
-  margin-top: 3.5vh;
+  margin-top: 2.5vh;
 }
 
 .count-title {
-  font-size: 2.75rem;
+  font-size: min(2.75rem, 5vh, 7vw);
   font-weight: 800;
   letter-spacing: -.03em;
   color: var(--ivory);
@@ -177,21 +182,21 @@
 .count dl {
   display: flex;
   gap: 1.25rem;
-  margin-top: 1.25rem;
+  margin-top: 1.5vh;
 }
 
 .count dl>div {
   display: flex;
   flex-direction: column-reverse;
   width: 11rem;
-  padding: 1.25rem .5rem 1rem;
+  padding: min(1.25rem, 1.8vh) .5rem min(1rem, 1.5vh);
   border-radius: 1.5rem;
   background: var(--ink);
   box-shadow: inset 0 0 0 .2rem var(--gold);
 }
 
 .count dd {
-  font-size: 5.5rem;
+  font-size: min(5.5rem, 9vh, 10vw);
   font-weight: 800;
   letter-spacing: -.045em;
   line-height: 1;
@@ -202,14 +207,6 @@
   font-size: 1.3rem;
   font-weight: 600;
   margin-top: .4rem;
-}
-
-.hero-swirl {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  right: 0;
-  bottom: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -306,8 +303,27 @@
   background: url("/img/mandala-panel.webp") 50% 50% / cover, #fae0bb;
   background-blend-mode: soft-light;
   color: var(--ink);
-  padding-top: 11rem;
+  --gate-shape: url("/img/gate-crest.svg");
+  position: relative;
+  z-index: 3;
+  margin-top: calc(-1 * var(--gate-height));
+  padding-top: calc(var(--gate-height) + 2rem);
   overflow: clip;
+  mask:
+    var(--gate-shape) top / 100% var(--gate-height) no-repeat,
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--gate-height) + 1px) no-repeat;
+}
+
+.h-about::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--gate-height);
+  background: var(--gold);
+  mask:
+    var(--gate-shape) 0 0 / 100% var(--gate-height) no-repeat,
+    var(--gate-shape) 0 .55rem / 100% var(--gate-height) no-repeat;
+  mask-composite: subtract;
 }
 
 .h-about-grid {
@@ -320,24 +336,29 @@
 .h-about .heading {
   font-size: 7rem;
   margin-left: -.1rem;
+  margin-bottom: 1.5rem;
 }
 
 .h-lead {
-  font-size: 3.25rem;
-  font-weight: 700;
-  letter-spacing: -.028em;
-  line-height: 1.16;
+  font-size: 2.5rem;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  line-height: 1.32;
   text-wrap: balance;
 }
 
 .h-body {
   font-size: 1.625rem;
-  line-height: 1.55;
-  max-width: 46rem;
+  line-height: 1.65;
+}
+
+.h-lead,
+.h-body {
+  max-width: 40rem;
 }
 
 .h-about .btns {
-  margin-top: 1rem;
+  margin-top: 1.5rem;
 }
 
 .h-dancer {
@@ -368,7 +389,7 @@
   grid-template-columns: repeat(3, auto);
   justify-content: space-between;
   margin-top: 6rem;
-  padding-block: 3rem 5rem;
+  padding-block: 3rem 8rem;
   border-top: 2px solid rgb(93 16 4 / .2);
 }
 
@@ -390,13 +411,14 @@
 }
 
 /* Past editions */
-.h-past { position: relative; padding: 7rem 0 8rem; overflow: clip; background: linear-gradient(rgb(166 19 58 / .93), rgb(94 14 62 / .95)), url("/img/mandala.webp") 50% 20% / 70rem, #5a0f35; }
+.h-past { position: relative; padding: 7rem 0 8rem; overflow-x: clip; border-top: .55rem solid var(--gold); background: linear-gradient(rgb(166 19 58 / .93), rgb(94 14 62 / .95)), url("/img/mandala.webp") 50% 20% / 70rem, #5a0f35; }
 .h-past-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem; }
 .h-past-head .heading, .walk .heading, .h-inside .heading { font-size: 7rem; color: var(--ivory); }
 .h-past-head p { font-size: 1.75rem; padding-bottom: 1.5rem; }
 .names { margin: 3rem 0 5rem; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
-.names-row { display: flex; width: max-content; font-size: 9.5rem; font-weight: 800; letter-spacing: -.055em; line-height: 1.12; white-space: nowrap; animation: run-past 60s linear infinite; }
+.names-row { display: flex; width: max-content; font-size: 9.5rem; font-weight: 800; letter-spacing: -.055em; line-height: 1.12; white-space: nowrap; user-select: none; -webkit-touch-callout: none; animation: run-past 60s linear infinite; }
 .names-row:nth-child(even) { animation-direction: reverse; animation-duration: 75s; }
+.names-row:active { animation-play-state: paused; }
 .names-row p { display: flex; gap: 4rem; padding-right: 4rem; }
 @keyframes run-past { to { transform: translateX(-50%); } }
 .names-row span:nth-child(even) { color: var(--gold); }
@@ -404,12 +426,14 @@
 .h-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.75rem; }
 .h-photos .reveal:nth-child(even) { margin-top: 3rem; }
 .h-photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.h-photos .stamp { background: var(--cream); }
-.h-photos .stamp { overflow: hidden; }
+.h-photos .stamp { background: var(--cream); overflow: hidden; rotate: -2deg; }
+.h-photos .reveal:nth-child(even) .stamp { rotate: 2deg; }
+.h-past-foot .stack { gap: 2rem; }
+.h-past-foot .big { font-weight: 500; line-height: 1.32; text-wrap: balance; }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .names:hover .names-row { animation-play-state: paused; }
   .h-photos .stamp > img { transition: transform .45s var(--out); }
+  .h-photos .reveal .stamp:hover { rotate: 0deg; }
   .h-photos .stamp:hover > img {
     transform: translate(var(--photo-x, 0rem), var(--photo-y, 0rem)) skewX(var(--photo-skew, 0deg)) scale(1.12);
   }
@@ -562,29 +586,40 @@
 /* Step inside */
 .h-inside {
   position: relative;
-  padding-top: 7rem;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding-block: 7rem .5rem;
   overflow: clip;
-  background: linear-gradient(#6a1d3b, #7b3568 40%, #c0607e 82%, #e58a76);
-  isolation: isolate;
+  color: var(--cream);
+  border-top: .55rem solid var(--gold);
+  background:
+    url("/img/inside/rooftops.webp") bottom center / max(100%, 90rem) auto no-repeat,
+    url("/img/inside/sky.webp") center / cover,
+    #3d1238;
 }
+.h-inside .heading.heading { font-size: 5.5rem; color: var(--ivory); }
+.h-inside .popup { position: relative; }
+.h-inside .pill { background: rgb(36 14 58 / .75); color: var(--cream); border-color: var(--gold); }
+.h-inside .pill[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+.h-inside .popup-controls { margin-top: .75rem; }
+
+.turn { position: absolute; z-index: 2; top: 45%; display: grid; justify-items: center; gap: .6rem; padding: 0; border: 0; background: none; color: var(--ivory); font: 700 1.5rem/1.2 "DM Sans", system-ui, sans-serif; cursor: pointer; }
+.turn .round { width: 5rem; height: 5rem; background: var(--gold); color: var(--ink); }
+.turn-previous { left: max(1rem, 50% - var(--w) - 8rem); }
+.turn-next { right: max(1rem, 50% - var(--w) - 8rem); }
+.turn-hint { position: absolute; left: 50%; bottom: 0; translate: -50% 0; white-space: nowrap; font-size: 1.3rem; }
+.turn-hint, .turn > span:last-child { padding: .3rem 1.25rem; border-radius: 99rem; background: rgb(36 14 58 / .85); }
+.pages-dialog .turn-hint { display: none; }
 
 .h-inside-head {
   text-align: center;
   display: grid;
   justify-items: center;
-  margin-bottom: 1rem;
 }
 
 .h-inside-head p {
-  font-size: 1.875rem;
-  max-width: 46rem;
-  margin-top: .75rem;
-}
-
-/* The city stands behind the card */
-.h-inside .rooftops {
-  margin-top: -19rem;
-  z-index: -1;
+  font-size: 1.5rem;
 }
 
 @media (max-width: 860px) {
@@ -639,18 +674,13 @@
     align-items: flex-start;
   }
 
-  .h-inside .rooftops {
-    margin-top: 1rem;
-  }
-
   .h-about .heading,
-  .h-past-head .heading,
-  .h-inside .heading {
+  .h-past-head .heading {
     font-size: 4.6rem;
   }
 
   .h-lead {
-    font-size: 2.3rem;
+    font-size: 2.1rem;
   }
 
   .walk {
@@ -709,4 +739,13 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   overflow: hidden;
+}
+
+@media (max-width: 860px) {
+  .h-inside .heading.heading { font-size: 4rem; }
+  .h-inside .popup-controls { order: 1; }
+  .h-inside .popup-controls .pills { display: none; }
+  .turn { top: auto; bottom: 3.5rem; }
+  .turn-previous { left: .75rem; }
+  .turn-next { right: .75rem; }
 }

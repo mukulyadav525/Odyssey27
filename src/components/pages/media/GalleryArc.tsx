@@ -97,7 +97,7 @@ export function GalleryArc({ photos, viewerOpen, onPick }: {
     });
     const updatePreference = () => {
       setReduced(preference.matches);
-      shift.current = 0;
+      if (preference.matches) shift.current = 0;
       velocity.current = 0;
       wake();
     };
@@ -118,6 +118,7 @@ export function GalleryArc({ photos, viewerOpen, onPick }: {
   }, [photos, paused, viewerOpen]);
 
   function move(direction: number) {
+    setPaused(true);
     velocity.current = 0;
     if (reduced) {
       offset.current += direction;

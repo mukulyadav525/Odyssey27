@@ -129,7 +129,6 @@ export function Hero() {
           <Link className="btn btn-gold btn-big" href="/passes">{passInvitation.trigger}</Link>
         </div>
       </div>
-      <div className="swirl hero-swirl" aria-hidden />
     </section>
   );
 }

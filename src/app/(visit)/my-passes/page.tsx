@@ -1,3 +1,6 @@
+import { redirect } from "next/navigation";
+
+/*
 import type { Metadata } from "next";
 import { Page, PageHead } from "@/components/Page";
 import { GetPass } from "@/components/pages/visit/GetPass";
@@ -11,4 +14,9 @@ export default function MyPasses(): React.JSX.Element {
       <GetPass />
     </Page>
   );
+}
+*/
+
+export default function MyPasses(): never {
+  redirect("/passes");
 }

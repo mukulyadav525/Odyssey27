@@ -7,3 +7,5 @@ next-env.d.ts
 .DS_Store
 *.zip
 illustrations/
+tree.txt
+files_to_zip.txt

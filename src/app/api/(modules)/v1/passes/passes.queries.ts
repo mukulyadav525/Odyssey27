@@ -3,6 +3,7 @@ import {
   database, type DatabaseTransaction, type DatabaseValue,
 } from "@/app/api/(common)/config/database.config";
 import { passes } from "@/content/getting-here";
+import { site } from "@/content/site";
 import ApiError from "@/app/api/(common)/utils/api-error.utils";
 import type { GuestAccount } from "../users/users.types";
 import { OLD_PASS_TYPES } from "./passes.types";
@@ -49,10 +50,11 @@ export function ensurePassStorage(): Promise<void> {
         SELECT id, id, name, email, email_domain, COALESCE(phone, ''), status, pass_type, round, qr_code, version, created_at_ms, updated_at_ms
         FROM users WHERE status IS NOT NULL ON CONFLICT(id) DO NOTHING`,
       `CREATE TABLE IF NOT EXISTS pass_categories (
-        slug TEXT PRIMARY KEY, name TEXT NOT NULL, days TEXT NOT NULL, text TEXT NOT NULL, archived INTEGER NOT NULL DEFAULT 0
+        slug TEXT PRIMARY KEY, name TEXT NOT NULL, days TEXT NOT NULL, text TEXT NOT NULL, archived INTEGER NOT NULL DEFAULT 0, registration_url TEXT
       )`,
     ], "write");
     await ensureColumn("pass_categories", "archived", "INTEGER NOT NULL DEFAULT 0");
+    await ensureColumn("pass_categories", "registration_url", "TEXT");
   })().catch((error: unknown): never => {
     passStorageReady = undefined;
     throw error;
@@ -60,7 +62,7 @@ export function ensurePassStorage(): Promise<void> {
 }
 
 export async function readPassCatalog(connection: DatabaseTransaction): Promise<PassCategory[]> {
-  const { rows } = await connection.execute("SELECT slug, name, days, text, archived FROM pass_categories ORDER BY rowid");
+  const { rows } = await connection.execute("SELECT slug, name, days, text, archived, registration_url FROM pass_categories ORDER BY rowid");
   const catalog = new Map<string, PassCategory>(passes.map((category) => [category.slug, { ...category, builtIn: true }]));
   for (const row of rows) {
     const slug = String(row.slug);
@@ -68,16 +70,17 @@ export async function readPassCatalog(connection: DatabaseTransaction): Promise<
     catalog.set(slug, {
       slug, name: String(row.name), days: String(row.days), text: String(row.text),
       picture: original?.picture ?? "/img/new/pre-event.webp", builtIn: Boolean(original), archived: Boolean(row.archived),
+      registrationUrl: typeof row.registration_url === "string" && row.registration_url ? row.registration_url : site.registration,
     });
   }
   return [...catalog.values()];
 }
 
-export async function savePassCategory(transaction: DatabaseTransaction, category: Pick<PassCategory, "slug" | "name" | "days" | "text" | "archived">): Promise<void> {
+export async function savePassCategory(transaction: DatabaseTransaction, category: Pick<PassCategory, "slug" | "name" | "days" | "text" | "archived" | "registrationUrl">): Promise<void> {
   await transaction.execute({
-    sql: `INSERT INTO pass_categories (slug, name, days, text, archived) VALUES (?, ?, ?, ?, ?)
-      ON CONFLICT(slug) DO UPDATE SET name = excluded.name, days = excluded.days, text = excluded.text, archived = excluded.archived`,
-    args: [category.slug, category.name, category.days, category.text, Number(Boolean(category.archived))],
+    sql: `INSERT INTO pass_categories (slug, name, days, text, archived, registration_url) VALUES (?, ?, ?, ?, ?, ?)
+      ON CONFLICT(slug) DO UPDATE SET name = excluded.name, days = excluded.days, text = excluded.text, archived = excluded.archived, registration_url = excluded.registration_url`,
+    args: [category.slug, category.name, category.days, category.text, Number(Boolean(category.archived)), category.registrationUrl],
   });
 }
 

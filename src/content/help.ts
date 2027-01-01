@@ -19,7 +19,7 @@ export const faqs: Faq[] = [
   { group: "The basics", q: "Is there a dress code?", a: "None that anyone will enforce. It is a wedding, though, so nobody will stop you from overdressing." },
   { group: "Passes", q: "Do I need a pass for daytime events?", a: pending, draft: true },
   { group: "Passes", q: "Can I bring a plus one?", a: pending, draft: true },
-  { group: "Events", q: "How do I register a team?", a: "Open the event’s page and press Register. One form covers the whole group, and the group lead fills it in." },
+  { group: "Events", q: "How do I register a team?", a: "Open the event page and select Register to continue to Unstop." },
   { group: "Getting here", q: "What is the closest metro station?", a: "Govind Puri. Come out, then walk or take an auto to the main gate. The Travel Guide has every other way in." },
   { group: "Getting here", q: "Is there parking?", a: pending, draft: true },
   { group: "Staying over", q: "Where do outstation guests sleep?", a: "You can ask for a place to stay on the Accommodation page. Rooms and prices are still to be announced." },
@@ -32,6 +32,12 @@ export const foundKinds = ["Phones and chargers", "Bags", "Clothes", "IDs and ca
 export const lostKinds = ["Everything", ...foundKinds];
 
 // Checked in December 2026: 112 and 181 (ncw.gov.in), 14416 (Press Information Bureau), campus numbers from iiitd.ac.in.
+export const campusHealth = {
+  name: "Campus Health Centre",
+  location: "Ground floor, Student Centre building.",
+  number: "011 2690 7531",
+};
+
 export const helplines = [
   { name: "Women’s helpline", number: "181" },
   { name: "Mental health, Tele-MANAS", number: "14416" },
@@ -64,7 +70,6 @@ export const privacyRows = [
   ["Newsletter email address", "For festival updates you sign up for", "Until you unsubscribe"],
   ["Your request or report and email", "For staff to review it and reply if needed", "Retention period to be confirmed"],
   ["Feedback", "For staff to review the festival", "Retention period to be confirmed"],
-  ["Photos you upload", "For the guestbook, only if you add them", "Until you ask us to remove them"],
   ["Pass verification records", "To check pass validity and count pass checks", "Until 30 days after the festival"],
 ];
 export const privacyPromises = [

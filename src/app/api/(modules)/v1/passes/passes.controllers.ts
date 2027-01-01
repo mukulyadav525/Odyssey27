@@ -61,7 +61,7 @@ export async function handleStaffPasses(request: Request, path: string[]): Promi
     return privateJson(await checkPass(SCAN_INPUT.parse(await jsonBody(request, 1024))));
   }
   if (request.method === "PATCH" && route === "passes/settings") {
-    return privateJson(await changePassSettings(SETTINGS_ACTION.parse(await jsonBody(request, 2048))));
+    return privateJson(await changePassSettings(SETTINGS_ACTION.parse(await jsonBody(request, 4096))));
   }
   if (path.length === 3 && path[1] === "applications") {
     const id = parseRecordId(path[2]);

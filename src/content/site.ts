@@ -9,6 +9,7 @@ export const site = {
   email: "odyssey@iiitd.ac.in",
   instagram: "https://instagram.com/iiitdodyssey",
   handle: "@iiitdodyssey",
+  registration: "https://unstop.com/college-fests/odyssey27-indraprastha-institute-of-information-technology-iiit-delhi-609081",
   /** Set this to the opening time, such as "2030-01-01T09:00:00+05:30", and the sealed countdown on Home starts running. */
   startsAt: "",
   maps: "https://www.google.com/maps/search/?api=1&query=IIIT-Delhi+Okhla+Phase+III",
@@ -20,17 +21,11 @@ export const mainNav = [
   { name: "Sponsors", href: "/sponsors" },
   { name: "Team", href: "/team" },
   { name: "Contact", href: "/contact" },
-  { name: "Donate", href: "/shagun" },
 ];
 
 export type Room = {
   name: string;
   line: string;
-  /** Left wall, right wall, right wall text and floor colours of the pop-up card room. */
-  wall: string;
-  side: string;
-  sideInk: string;
-  floor: string;
   picture: string;
   pages: { name: string; href: string }[];
 };
@@ -39,7 +34,6 @@ export const rooms: Room[] = [
   {
     name: "The fest",
     line: "How it began, and what’s new.",
-    wall: "#a6133a", side: "#f0a93b", sideInk: "#5d1004", floor: "#7d1f2a",
     picture: "/img/elephant.webp",
     pages: [
       { name: "Home", href: "/" },
@@ -53,25 +47,19 @@ export const rooms: Room[] = [
   {
     name: "The functions",
     line: "On stage and off it.",
-    wall: "#2a1650", side: "#a6133a", sideInk: "#fbe8cf", floor: "#f6d9b2",
     picture: "/img/dancer.webp",
     pages: [
       { name: "Schedule", href: "/schedule" },
       { name: "Events", href: "/events" },
-      { name: "Competitions", href: "/competitions" },
-      { name: "Workshops", href: "/workshops" },
       { name: "Artist Lineup", href: "/artists" },
-      { name: "Special Guests", href: "/guests" },
     ],
   },
   {
     name: "Getting here",
     line: "Get in, get around, stay over.",
-    wall: "#5d1004", side: "#f0a93b", sideInk: "#5d1004", floor: "#f6d9b2",
     picture: "/img/baraat.webp",
     pages: [
       { name: "Passes", href: "/passes" },
-      { name: "My Passes", href: "/my-passes" },
       { name: "Accommodation", href: "/accommodation" },
       { name: "Travel Guide", href: "/travel" },
       { name: "Campus Map", href: "/map" },
@@ -79,19 +67,15 @@ export const rooms: Room[] = [
   },
   {
     name: "Play along",
-    line: "Photos, notes and bragging rights.",
-    wall: "#f0a93b", side: "#2a1650", sideInk: "#fbe8cf", floor: "#5d1004",
+    line: "Take photos.",
     picture: "/img/juti.svg",
     pages: [
       { name: "Digital Photo Booth", href: "/photo-booth" },
-      { name: "Guestbook", href: "/guestbook" },
-      { name: "Merchandise", href: "/merch" },
     ],
   },
   {
     name: "The family",
     line: "The people paying for and planning it.",
-    wall: "#a6133a", side: "#fbe8cf", sideInk: "#5d1004", floor: "#fbe8cf",
     picture: "/img/emblem.webp",
     pages: [
       { name: "Organising Team", href: "/team" },
@@ -99,13 +83,11 @@ export const rooms: Room[] = [
       { name: "Sponsors", href: "/sponsors" },
       { name: "Sponsor Odyssey", href: "/sponsor-us" },
       { name: "Media & Press", href: "/press" },
-      { name: "Shagun", href: "/shagun" },
     ],
   },
   {
     name: "Help",
     line: "Rules, answers and numbers to call.",
-    wall: "#2a1650", side: "#f0a93b", sideInk: "#5d1004", floor: "#5d1004",
     picture: "/img/elephant.webp",
     pages: [
       { name: "Contact Us", href: "/contact" },

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { SiteForm } from "@/components/Form";
-import { Draft, Page, PageHead } from "@/components/Page";
+import { Page, PageHead } from "@/components/Page";
 import { Word } from "@/components/Word";
-import { ambassadorDoes, ambassadorGets } from "@/content/family";
+import { ambassadorDoes } from "@/content/family";
 
 export const metadata: Metadata = { title: "Campus Ambassador" };
 
@@ -14,11 +14,8 @@ export default function CampusAmbassador() {
         <div className="stack">
           <p className="ca-lead">One person who knows everyone, posts fast and can fill a bus. Send us your biodata.</p>
           <section className="card maroon"><h2 className="mid">What you do</h2><ul className="dots">{ambassadorDoes.map((item) => <li key={item}>{item}</li>)}</ul></section>
-          <section className="card gold"><h2 className="mid">What you get</h2><ul className="dots">{ambassadorGets.map((item) => <li key={item}>{item}</li>)}</ul></section>
-          <Draft>Rewards are proposed. The team needs to confirm them.</Draft>
         </div>
         <section id="biodata" className="stamp-cream"><div className="biodata">
-          <div className="biodata-photo" aria-hidden><i /><span>Your photo</span></div>
           <h2><Word text="biodata" /></h2>
           <SiteForm
             id="ca" visitorForm="ambassador-applications" button="Send my biodata" note="We use your email to reply to your application."

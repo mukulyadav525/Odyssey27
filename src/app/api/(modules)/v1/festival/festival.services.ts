@@ -11,8 +11,8 @@ import { nextUpdatedAt, write, type DatabaseTransaction, type DatabaseValue } fr
 import ApiError from "@/app/api/(common)/utils/api-error.utils";
 import { PUBLIC_FEED_TTL_MS, publicFeedCache } from "@/app/api/(common)/utils/feed-cache.utils";
 import {
-  announcementRecord, artistRecord, eventRecord, hasEventSlug, readAnnouncements,
-  readArtistPhoto, readArtists, readEvents, readNoticeEvents, readRow, writeRow,
+  announcementRecord, artistRecord, ensureEventStorage, eventRecord, hasEventSlug, readAnnouncements,
+  readArtistPhoto, readArtists, readEventPhoto, readEvents, readNoticeEvents, readRow, writeRow,
 } from "./festival.queries";
 import {
   announcementSchema, artistSchema, eventSchema, photoUrl, sessionsSchema,
@@ -37,19 +37,21 @@ export async function workspace(role: StaffRole): Promise<StaffWorkspace> {
   return { events, artists: artists.map(staffArtist), announcements, noticeEvents };
 }
 
-export async function saveEvent(id: number | null, input: EventInput & { slug?: string }): Promise<EventRecord> {
+export async function saveEvent(id: number | null, input: EventInput & { slug?: string }, photo: FestivalPhoto | null = null): Promise<EventRecord> {
+  await ensureEventStorage();
+  const { removePhoto, ...fields } = input;
   return write(async (connection) => {
     const existing = id === null ? null : eventRecord(await readRow(connection, "events", id));
-    const patch = existing ? input : null;
+    const patch = existing ? fields : null;
     if (patch && (patch.updatedAtMs !== undefined || patch.sessions !== undefined) && patch.updatedAtMs !== existing?.updatedAtMs) {
       throw new ApiError(409, "This event changed. Reload the workspace and review your edits.");
     }
-    const event = eventSchema.parse(existing ? { ...existing, ...patch } : input);
+    const event = eventSchema.parse(existing ? { ...existing, ...patch } : fields);
     if (categories.some((category) => category.slug === event.slug) || await hasEventSlug(connection, event.slug, id)) {
       throw new ApiError(422, "That event slug is already in use.");
     }
     return eventRecord(await writeRow(connection, "events", id, {
-      slug: event.slug, name: event.name, category: event.category, club: event.club,
+      ...photoFields(photo, removePhoto), slug: event.slug, name: event.name, category: event.category, club: event.club,
       summary: event.summary, description: event.description, entry: event.entry,
       group_label: event.groupLabel, prize_rupees: event.prizeRupees, is_archived: Number(event.isArchived),
       sessions_json: JSON.stringify(event.sessions), updated_at_ms: nextUpdatedAt(existing?.updatedAtMs),
@@ -73,11 +75,13 @@ async function writeAnnouncement(connection: DatabaseTransaction, id: number | n
   }));
 }
 
-export function saveAnnouncement(id: number | null, input: AnnouncementInput): Promise<Announcement> {
+export async function saveAnnouncement(id: number | null, input: AnnouncementInput): Promise<Announcement> {
+  await ensureEventStorage();
   return write((connection) => writeAnnouncement(connection, id, input));
 }
 
-export function saveSession(eventId: number, sessionId: string, input: SessionInput): Promise<{ event: EventRecord; announcement: Announcement | null }> {
+export async function saveSession(eventId: number, sessionId: string, input: SessionInput): Promise<{ event: EventRecord; announcement: Announcement | null }> {
+  await ensureEventStorage();
   const { updatedAtMs, announcement, ...changes } = input;
   return write(async (connection) => {
     const event = eventRecord(await readRow(connection, "events", eventId));
@@ -94,7 +98,8 @@ export function saveSession(eventId: number, sessionId: string, input: SessionIn
   });
 }
 
-export function shiftSchedule({ sessions }: ShiftInput): Promise<{ events: EventRecord[] }> {
+export async function shiftSchedule({ sessions }: ShiftInput): Promise<{ events: EventRecord[] }> {
+  await ensureEventStorage();
   const groups = new Map<number, Map<string, (typeof sessions)[number]>>();
   for (const change of sessions) {
     const eventChanges = groups.get(change.eventId) ?? new Map();
@@ -124,24 +129,27 @@ export function shiftSchedule({ sessions }: ShiftInput): Promise<{ events: Event
   });
 }
 
-export async function saveArtist(id: number | null, input: ArtistInput, photo: ArtistPhoto | null): Promise<StaffArtist> {
+export async function saveArtist(id: number | null, input: ArtistInput, photo: FestivalPhoto | null): Promise<StaffArtist> {
   const { removePhoto, ...fields } = input;
   return write(async (connection) => {
     const previous = id === null ? null : artistRecord(await readRow(connection, "artist_reveals", id));
     const artist = artistSchema.parse(previous ? { ...previous, ...fields } : fields);
-    const media: Record<string, DatabaseValue> = photo ? { photo_key: photo.key, photo_webp: photo.bytes }
-      : removePhoto ? { photo_key: null, photo_webp: null } : {};
     return staffArtist(artistRecord(await writeRow(connection, "artist_reveals", id, {
-      ...media, name: artist.name, role: artist.role, badge: artist.badge, reveal_at_ms: artist.revealAtMs,
+      ...photoFields(photo, removePhoto), name: artist.name, role: artist.role, badge: artist.badge, reveal_at_ms: artist.revealAtMs,
       is_active: Number(artist.isActive), sort_order: artist.sortOrder,
       updated_at_ms: nextUpdatedAt(previous?.updatedAtMs),
     })));
   });
 }
 
-type ArtistPhoto = { key: string; bytes: Uint8Array<ArrayBuffer> };
+type FestivalPhoto = { key: string; bytes: Uint8Array<ArrayBuffer> };
 
-export async function prepareArtistPhoto(file: File): Promise<ArtistPhoto> {
+function photoFields(photo: FestivalPhoto | null, removePhoto?: boolean): Record<string, DatabaseValue> {
+  return photo ? { photo_key: photo.key, photo_webp: photo.bytes }
+    : removePhoto ? { photo_key: null, photo_webp: null } : {};
+}
+
+export async function preparePhoto(file: File): Promise<FestivalPhoto> {
   try {
     const image = sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 20_000_000 });
     const metadata = await image.metadata();
@@ -152,6 +160,13 @@ export async function prepareArtistPhoto(file: File): Promise<ArtistPhoto> {
   } catch {
     throw new ApiError(422, "Choose a smaller JPEG, PNG, or WebP photo.");
   }
+}
+
+export async function getEventPhoto(id: number, version: string | null, staff: boolean): Promise<ArrayBuffer> {
+  if (!staff && !version) throw ApiError.notFound("Photo unavailable.");
+  const photo = await readEventPhoto(id, version, staff);
+  if (!photo) throw ApiError.notFound("Photo unavailable.");
+  return photo;
 }
 
 export async function getArtistPhoto(id: number, version: string | null, staff: boolean): Promise<ArrayBuffer> {
@@ -175,7 +190,7 @@ type ScheduleSnapshot = { events: EventRecord[]; expiresAt: number };
 type PublishedFeed<Item> = { items: Item[]; now: number; expiresAt: number; boundaries: (number | null)[] };
 
 const SEED_EVENTS: EventRecord[] = originalEvents.map((event, index) => ({
-  id: -(index + 1), slug: event.slug, name: event.name, category: event.kind, club: event.club,
+  id: -(index + 1), photoUrl: null, slug: event.slug, name: event.name, category: event.kind, club: event.club,
   summary: event.line, description: event.text, entry: event.entry ?? null, groupLabel: event.group ?? null,
   prizeRupees: event.prize ?? null, isArchived: false, createdAtMs: 0, updatedAtMs: 0,
   sessions: event.sessions.map((slot, order) => ({

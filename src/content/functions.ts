@@ -1,5 +1,3 @@
-// Event categories, Workshops, Artist Lineup and Special Guests. The events themselves are in events.ts.
-
 import { events, type FestEvent, type Kind } from "./events";
 
 const danceArtwork = "/img/new/dance.webp";
@@ -25,20 +23,6 @@ export const countOf = (category: EventCategory, schedule: FestEvent[] = events)
   const count = schedule.filter((item) => item.kind === category.kind).length;
   return `${count} ${count === 1 ? "event" : "events"}`;
 };
-
-export const workshops = [
-  { name: "mehendi", picture: "/img/art.webp", tone: "gold", text: "Cones, patterns and a steady hand. Leave with one palm done and enough practice to do your friend’s.", when: "Day 1, time soon", bring: "Nothing. Cones are on us." },
-  { name: "dhol", picture: "/img/music.webp", tone: "rani", text: "Two sticks, one rhythm, and a neighbour who will forgive you. Learn the beat every baraat walks to.", when: "To be announced", bring: "To be announced" },
-  { name: "bhangra", picture: danceArtwork, tone: "cream", text: "Shoulders first, feet second. Learn a short routine you can use at the next wedding.", when: "To be announced", bring: "To be announced" },
-  { name: "rangoli", picture: "/img/art.webp", tone: "indigo", text: "Colour, chalk and patience. Fill one pattern as a group and leave it at the gate.", when: "To be announced", bring: "To be announced" },
-  { name: "safa tying", picture: musicArtwork, tone: "maroon", text: "Metres of cloth and one good fold. Tie your own turban, then somebody else’s.", when: "To be announced", bring: "To be announced" },
-];
-
-export const workshopSteps = [
-  { title: "Pick one", text: "Each workshop runs in a small group." },
-  { title: "Show your pass", text: "Workshops are for pass holders. Pricing, if any, is to be announced." },
-  { title: "Turn up early", text: "Unclaimed seats go to whoever is at the door." },
-];
 
 export const clues = [
   { seal: "o", title: "Clue one", text: "Sealed until the team releases it." },

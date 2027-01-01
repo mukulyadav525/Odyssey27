@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { setWord } from "@/lib/word";
 
@@ -265,7 +264,6 @@ export function Booth() {
         </section>
         <div className="btns">
           {strip ? <a className="btn btn-gold" href={strip} download="odyssey-strip.jpg">Save the strip</a> : <button type="button" className="btn btn-gold" onClick={shoot}>Take the first photo</button>}
-          <Link className="btn btn-line" href="/guestbook">Write in the guestbook</Link>
         </div>
         <p>Your photo stays on this device. Nothing is uploaded.</p>
       </div>

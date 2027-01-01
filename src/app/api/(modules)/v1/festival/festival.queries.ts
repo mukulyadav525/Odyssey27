@@ -1,13 +1,33 @@
 import type { Client, InValue, Row, Transaction } from "@libsql/client";
 import { database } from "@/app/api/(common)/config/database.config";
 import ApiError from "@/app/api/(common)/utils/api-error.utils";
-import { sessionsSchema, type EventRecord, type ArtistRecord, type Announcement, type NoticeEvent } from "@/lib/fest/model";
+import { eventPhotoUrl, sessionsSchema, type EventRecord, type ArtistRecord, type Announcement, type NoticeEvent } from "@/lib/fest/model";
 
 type Connection = Client | Transaction;
 type Table = "events" | "artist_reveals" | "announcements";
 type Fields = Record<string, InValue>;
 const ARTIST_COLUMNS = "id, name, role, photo_key, badge, reveal_at_ms, is_active, sort_order, created_at_ms, updated_at_ms";
-const columnsFor = (table: Table): string => table === "artist_reveals" ? ARTIST_COLUMNS : "*";
+const EVENT_COLUMNS = "id, slug, name, category, club, summary, description, entry, group_label, prize_rupees, is_archived, sessions_json, created_at_ms, updated_at_ms, photo_key";
+const columnsFor = (table: Table): string => table === "artist_reveals" ? ARTIST_COLUMNS : table === "events" ? EVENT_COLUMNS : "*";
+
+let eventStorageReady: Promise<void> | undefined;
+
+export function ensureEventStorage(): Promise<void> {
+  return eventStorageReady ??= (async () => {
+    const hasColumn = async (column: string) => {
+      const { rows } = await database().execute({ sql: "SELECT 1 FROM pragma_table_info('events') WHERE name = ?", args: [column] });
+      return rows.length > 0;
+    };
+    for (const [column, type] of [["photo_key", "TEXT"], ["photo_webp", "BLOB"]]) {
+      if (await hasColumn(column)) continue;
+      try { await database().execute(`ALTER TABLE events ADD COLUMN ${column} ${type}`); }
+      catch (error) { if (!await hasColumn(column)) throw error; }
+    }
+  })().catch((error: unknown) => {
+    eventStorageReady = undefined;
+    throw error;
+  });
+}
 
 function saved(row: Row): Pick<EventRecord, "id" | "createdAtMs" | "updatedAtMs"> {
   return { id: Number(row.id), createdAtMs: Number(row.created_at_ms), updatedAtMs: Number(row.updated_at_ms) };
@@ -16,6 +36,7 @@ function saved(row: Row): Pick<EventRecord, "id" | "createdAtMs" | "updatedAtMs"
 export function eventRecord(row: Row): EventRecord {
   return {
     ...saved(row), slug: String(row.slug), name: String(row.name),
+    photoUrl: eventPhotoUrl(Number(row.id), typeof row.photo_key === "string" ? row.photo_key : null),
     category: row.category as EventRecord["category"], club: String(row.club),
     summary: String(row.summary), description: String(row.description), entry: row.entry as EventRecord["entry"],
     groupLabel: row.group_label as string | null, prizeRupees: row.prize_rupees === null ? null : Number(row.prize_rupees),
@@ -62,7 +83,8 @@ export async function writeRow(connection: Connection, table: Table, id: number 
 }
 
 export async function readEvents(staff: boolean = false): Promise<EventRecord[]> {
-  const { rows } = await database().execute(`SELECT * FROM events ${staff ? "" : "WHERE is_archived = 0"} ORDER BY id`);
+  await ensureEventStorage();
+  const { rows } = await database().execute(`SELECT ${EVENT_COLUMNS} FROM events ${staff ? "" : "WHERE is_archived = 0"} ORDER BY id`);
   return rows.map(eventRecord);
 }
 
@@ -81,6 +103,15 @@ export async function hasEventSlug(transaction: Transaction, slug: string, id: n
     sql: "SELECT id FROM events WHERE slug = ? AND id != ?", args: [slug, id ?? 0],
   });
   return rows.length > 0;
+}
+
+export async function readEventPhoto(id: number, version: string | null, staff: boolean): Promise<ArrayBuffer | null> {
+  await ensureEventStorage();
+  const { rows: [row] } = await database().execute({
+    sql: `SELECT photo_key, photo_webp FROM events WHERE id = ? ${staff ? "" : "AND photo_key = ? AND is_archived = 0"}`,
+    args: staff ? [id] : [id, version],
+  });
+  return row?.photo_key && row.photo_webp instanceof ArrayBuffer ? row.photo_webp : null;
 }
 
 export async function readArtistPhoto(id: number, version: string | null, staff: boolean, now: number): Promise<ArrayBuffer | null> {

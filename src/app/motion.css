@@ -1,13 +1,5 @@
 /* Movement that belongs to the whole site. Only opacity, transforms and clips move, and nobody who asked for less motion sees it. */
 
-/* The marigold string under the menu fills as the page is read */
-.nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.25rem; height: .5rem; background: radial-gradient(circle at 50% 50%, var(--gold) 0 .2rem, transparent .22rem) 0 0 / .7rem 100%; clip-path: inset(0 100% 0 0); opacity: 0; transition: opacity .25s; }
-.nav-shown::after { opacity: 1; }
-@supports (animation-timeline: scroll()) {
-  .nav::after { animation: string-up linear both; animation-timeline: scroll(root); }
-}
-@keyframes string-up { to { clip-path: inset(0 0 0 0); } }
-
 /* Between pages: the next page opens through the design's arch */
 ::view-transition-group(root) { animation-duration: .78s; }
 ::view-transition-old(root) { animation: step-back .78s var(--inout) both; mix-blend-mode: normal; }
@@ -20,7 +12,11 @@
 
 /* Cards under the pointer */
 .tilt { transform: perspective(70rem) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg)); transition: transform .35s var(--out); }
-.umbrella { position: absolute; z-index: 1; top: 1.5rem; right: 0; width: 9rem; }
+.odometer { font-variant-numeric: tabular-nums; }
+.wheel { display: inline-block; height: 1lh; overflow: hidden; vertical-align: top; padding-right: .045em; margin-right: -.045em; }
+.wheel > span { display: block; white-space: pre; text-align: center; }
+.wheel-suffix { display: inline-block; vertical-align: top; }
+.umbrella { --umbrella-width: 8rem; position: absolute; z-index: 4; top: calc(var(--umbrella-width) * -.9); right: 0; width: var(--umbrella-width); }
 .umbrella-left { right: auto; left: 0; transform: scaleX(-1); }
 @media (hover: hover) and (pointer: fine) {
   .btn { transition: transform .16s var(--out), translate .2s var(--out), background-color .2s, color .2s; }
@@ -30,8 +26,8 @@
   a:hover .arch-pic, .slot:hover .slot-pic img { scale: 1.05; }
   .footer-cols a { transition: translate .2s var(--out); }
   .footer-cols a:hover { translate: .3rem 0; }
-  .h-photos .stamp, .past-row .stamp, .tier .stamp, .pins li, .luggage article { transition: translate .25s var(--out); }
-  .h-photos .stamp:hover, .past-row .stamp:hover, .tier .stamp:hover, .pins li:hover, .luggage article:hover { translate: 0 -.5rem; }
+  .h-photos .stamp, .past-row .stamp, .tier .stamp, .luggage article { transition: translate .25s var(--out), rotate .25s var(--out); }
+  .h-photos .stamp:hover, .past-row .stamp:hover, .tier .stamp:hover, .luggage article:hover { translate: 0 -.5rem; }
   .envelope:not(.opened):hover .env-flap { transform: rotateX(24deg); }
 }
 
@@ -51,12 +47,12 @@
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   /* Coming into view. Entrances.tsx marks each piece with data-seen. Its list and this one must match. */
-  main:not(.calm) :is(.card, .ticket, .slots li, .comp, .facts div, .event-list a, .more-doors a, .people figure, .pins li, .book, .podium li, .ranks li, .feed li, .steps li, .ruled li, .grew li, .ticks li, .tag, .film, .gallery .stamp, .past-row p, .strips, .table li, .route-how li, .accordion > div, .mypass > div, .envelopes > *, .amounts button, .swatches > *, .live-now, .campus-view, .reach div, .about-numbers div, .they li, .lanyard, .helplines a, .luggage article, .umbrella):not([data-seen], .reveal *, .calm *, dialog *) { opacity: 0; }
+  main:not(.calm) :is(.card, .ticket, .slots li, .facts div, .event-list a, .more-doors a, .people figure, .podium li, .ranks li, .feed li, .steps li, .grew li, .ticks li, .tag, .film, .gallery .stamp, .past-row p, .table li, .route-how li, .accordion > div, .mypass > div, .envelopes > *, .amounts button, .swatches > *, .live-now, .campus-view, .reach div, .about-numbers div, .they li, .lanyard, .helplines a, .luggage article, .umbrella):not([data-seen], .reveal *, .calm *, dialog *) { opacity: 0; }
   main:not(.calm) [data-seen] { animation: var(--come, come-up) var(--come-for, .75s) var(--out) var(--wait, 0ms) backwards; }
 
-  .comp, .ticks li, .ranks li, .feed li, .route-how li, .accordion > div { --come: come-left; }
-  .slots li:nth-child(even), .comp:nth-of-type(even) { --come: come-right; }
-  .pins li, .gallery .stamp, .podium li, .swatches > *, .table li, .amounts button { --come: come-stamp; --come-for: .55s; }
+  .ticks li, .ranks li, .feed li, .route-how li, .accordion > div { --come: come-left; }
+  .slots li:nth-child(even) { --come: come-right; }
+  .gallery .stamp, .podium li, .swatches > *, .table li, .amounts button { --come: come-stamp; --come-for: .55s; }
   .they li { --come: come-stamp; --come-for: .5s; }
   .people figure, .more-doors a { --come: come-raise; --come-for: .9s; }
   .lanyard { --come: come-swing; --come-for: 1.9s; transform-origin: 50% 0; }
@@ -101,4 +97,4 @@
 @keyframes open-out-left { from { transform: translateX(-9rem) rotate(-24deg) scaleX(-1); } to { transform: scaleX(-1); } }
 @keyframes roofs-up { from { translate: 0 5rem; } }
 
-@media (max-width: 860px) { .umbrella { width: 5rem; } }
+@media (max-width: 860px) { .umbrella { --umbrella-width: 4rem; } }

@@ -4,6 +4,7 @@ export type UserRole = (typeof USER_ROLES)[number];
 export type StaffRole = (typeof STAFF_ROLES)[number];
 
 export const STAFF_SECTIONS = {
+  Events: ["events"],
   Schedule: ["events"],
   Artists: ["events"],
   Notices: ["events", "marketing"],
@@ -29,7 +30,7 @@ export function getStaffSections(role: StaffRole): StaffSection[] {
 }
 
 export const STAFF_RESOURCES = {
-  events: "Schedule", schedule: "Schedule", artists: "Artists", announcements: "Notices",
+  events: "Events", schedule: "Schedule", artists: "Artists", announcements: "Notices",
   newsletter: "Newsletter", passes: "Passes", users: "Staff access", audit: "Audit log",
   "accommodation-requests": "Submissions", "ambassador-applications": "Submissions", "press-requests": "Submissions",
   "lost-reports": "Submissions", "found-items": "Submissions", feedback: "Submissions",

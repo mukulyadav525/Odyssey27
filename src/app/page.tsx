@@ -4,7 +4,6 @@ import { EventsWalk } from "@/components/home/EventsWalk";
 import { Hero } from "@/components/home/Hero";
 import { PastNames } from "@/components/home/PastNames";
 import { Heading } from "@/components/Heading";
-import { Rooftops } from "@/components/Page";
 import { PopupCard } from "@/components/PopupCard";
 import { Reveal } from "@/components/Reveal";
 import { Typed } from "@/components/Typed";
@@ -14,8 +13,6 @@ export default function Home() {
   return (
     <main className="home">
       <Hero />
-      <HomeAnnouncements />
-
       <section className="h-about">
         <div className="wrap h-about-grid">
           <div className="stack">
@@ -39,6 +36,7 @@ export default function Home() {
         </dl>
       </section>
 
+      <HomeAnnouncements />
       <PastNames />
       <ArtistLineup compact />
       <EventsWalk />
@@ -46,10 +44,9 @@ export default function Home() {
       <section className="h-inside">
         <div className="wrap h-inside-head">
           <Heading text="step inside" />
-          <p>Every page of the wedding, inside one pop-up card. Turn it to find your room.</p>
+          <p>Turn the card to find a room. Select a link to open a page.</p>
         </div>
         <PopupCard />
-        <Rooftops />
       </section>
     </main>
   );

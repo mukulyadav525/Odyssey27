@@ -117,8 +117,9 @@ export function GalleryInfiniteGrid({ photos, viewerOpen, onPick }: Props) {
     function drift(time: number) {
       const elapsed = lastTime ? Math.min(time - lastTime, 32) : 0;
       lastTime = time;
-      const steerX = pointer ? (pointer.x / width - .5) * .09 : 0;
-      const steerY = pointer ? (pointer.y / height - .5) * .09 : 0;
+      const cursorSensitivity = .18;
+      const steerX = pointer ? (pointer.x / width - .5) * cursorSensitivity : 0;
+      const steerY = pointer ? (pointer.y / height - .5) * cursorSensitivity : 0;
       offset.x -= elapsed * (.014 + steerX);
       offset.y -= elapsed * (.008 + steerY);
       paint();

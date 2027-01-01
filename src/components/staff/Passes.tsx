@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactElement } from "react";
 import { PASS_LABELS, PASS_STATUSES, passTypesLabel, type PassCategory, type PassDashboard, type PassHistory, type PassReport, type PassStatus } from "@/app/api/(modules)/v1/passes/passes.types";
 import { usePassAdmin, type StaffRequest } from "@/hooks/use-pass-admin";
+import { site } from "@/content/site";
 import { Actions, Check, Field, Select, festivalTimestamp, string, toFestivalInput } from "./fields";
 import { PassScanner } from "./PassScanner";
 
@@ -182,13 +183,14 @@ function CategoryForm({ category, panel, version, onCancel }: {
     void panel.save("passes/settings", {
       action: category ? "edit category" : "add category", version,
       slug: category?.slug ?? string(data, "slug"), name: string(data, "name"),
-      days: string(data, "days"), text: string(data, "text"),
+      days: string(data, "days"), text: string(data, "text"), registrationUrl: string(data, "registrationUrl"),
     });
   }}>
     <Field label="Pass name" name="name" required maxLength={70} defaultValue={category?.name} />
     {!category && <Field label="Pass ID (e.g. campus-open-mic)" name="slug" required maxLength={64} pattern="[a-z0-9]+(-[a-z0-9]+)*" />}
     <Field label="Day or event" name="days" required maxLength={90} defaultValue={category?.days} />
     <Field label="What this pass includes" name="text" required maxLength={180} defaultValue={category?.text} />
+    <Field label="Registration URL" name="registrationUrl" type="url" required maxLength={2048} defaultValue={category?.registrationUrl ?? site.registration} />
     <Actions>
       <button className="odd-primary" disabled={disabled}>{category ? "Save category" : "Add category"}</button>
       {onCancel && <button type="button" disabled={disabled} onClick={onCancel}>Close editor</button>}
@@ -247,7 +249,8 @@ function Registration({ panel, dashboard }: PassWorkspace): ReactElement {
       <section className="odd-editor">
         <div className="odd-pass-heading">
           <div>
-            <h3>Registration</h3>
+            <h3>Internal registration</h3>
+            <p className="odd-caption">These settings do not control external registration.</p>
             <p className="odd-caption">{settings.open && !ended ? "Open" : "Closed"} · Round {settings.round}</p>
           </div>
           <button disabled={disabled || (ended && !settings.open)} onClick={(): void => {
